@@ -59,6 +59,15 @@ function IndiaClock() {
   return <span className="tabular-nums">{now ?? "--:--"} IST</span>;
 }
 
+/* Directory badges: plain followed links, only for listings that exist or are submitted. */
+const LISTED_ON: { name: string; href: string; src: string; alt: string; w: number; h: number; srcSet?: string }[] = [
+  { name: "Best-AI.org", href: "https://best-ai.org", src: "https://best-ai.org/images/badge-best-ai-org.png", srcSet: "https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x", alt: "Listed on Best-AI.org", w: 200, h: 48 },
+  { name: "TechBehemoths", href: "https://techbehemoths.com/company/vaslix", src: "https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg", alt: "Vaslix on TechBehemoths", w: 150, h: 40 },
+  { name: "ToolPilot", href: "https://www.toolpilot.ai", src: "https://www.toolpilot.ai/cdn/shop/files/f-w.png", alt: "Featured on ToolPilot", w: 182, h: 40 },
+  { name: "Dang.ai", href: "https://dang.ai", src: "https://assets.dang.ai/badges/dang-verified-light.png", alt: "Verified on DANG!", w: 111, h: 40 },
+  { name: "Fazier", href: "https://fazier.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light", alt: "Featured on Fazier", w: 169, h: 40 },
+];
+
 export default function LuxFooter() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -217,6 +226,25 @@ export default function LuxFooter() {
         ))}
       </div>
 
+      {/* Listed on / Featured on */}
+      <section aria-labelledby="listed-on-heading" className="relative mx-auto max-w-6xl px-6 pb-12 sm:px-8">
+        <div className="border-t border-line pt-8">
+          <h3 id="listed-on-heading" className="text-[12px] font-bold uppercase tracking-[0.16em] text-ink-mute">
+            Listed on / Featured on
+          </h3>
+          <ul className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-5">
+            {LISTED_ON.map((b) => (
+              <li key={b.name}>
+                <a href={b.href} target="_blank" rel="noopener" className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.src} srcSet={b.srcSet} alt={b.alt} width={b.w} height={b.h} loading="lazy" className="h-10 w-auto" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Giant wordmark rising on scroll */}
       <div className="relative overflow-hidden">
         <motion.div
@@ -238,18 +266,6 @@ export default function LuxFooter() {
 
       <div className="relative mx-auto flex max-w-6xl flex-col gap-3 px-6 pb-8 text-[13px] text-ink-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <span>© {new Date().getFullYear()} Vaslix. All rights reserved.</span>
-        {/* Best-AI.org directory badge: plain followed link, light badge for the light footer */}
-        <a href="https://best-ai.org" target="_blank" rel="noopener" className="inline-block self-start sm:self-auto">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://best-ai.org/images/badge-best-ai-org.png"
-            srcSet="https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x"
-            alt="Listed on Best-AI.org"
-            width={200}
-            height={48}
-            loading="lazy"
-          />
-        </a>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
