@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ai-agents',
     '/automation',
     '/software',
+    '/tools',
     '/work',
     '/about',
     '/insights',
@@ -23,4 +24,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1 : 0.8,
   }))
 }
-
