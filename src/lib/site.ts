@@ -7,7 +7,7 @@ export const BUSINESS = {
   name: "Vaslix",
   legalName: "Vaslix",
   tagline: "Website Design, Software Development & AI Automation in Kanpur",
-  email: "tasmiya@vaslinq.com",
+  email: "tasmiya@vaslix.com",
   personalEmail: "tasmiyasiddiqui457@gmail.com",
   phone: "+91-9453283929",
   phoneDisplay: "+91 94532 83929",

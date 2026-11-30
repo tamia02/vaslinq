@@ -1,6 +1,6 @@
 export const CALENDLY = "https://calendly.com/tasmiyasiddiqui457/quick-discovery-call";
 export const WHATSAPP = "https://wa.me/919453283929";
-export const EMAIL = "tasmiya@vaslinq.com";
+export const EMAIL = "tasmiya@vaslix.com";
 export const PERSONAL_EMAIL = "tasmiyasiddiqui457@gmail.com";
 
 // Vaslix AI (voice-agent SaaS) lives at ai.vaslix.com. Flip AI_APP_LIVE to
