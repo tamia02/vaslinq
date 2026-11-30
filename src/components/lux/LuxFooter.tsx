@@ -33,7 +33,7 @@ const COLUMNS = [
       { href: "/contact", label: "Contact" },
       { href: "/privacy-policy", label: "Privacy Policy" },
       { href: "/terms", label: "Terms & Conditions" },
-      { href: "/vaslix-ai", label: "Vaslix AI · soon" },
+
     ],
   },
   {
@@ -238,6 +238,18 @@ export default function LuxFooter() {
 
       <div className="relative mx-auto flex max-w-6xl flex-col gap-3 px-6 pb-8 text-[13px] text-ink-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <span>© {new Date().getFullYear()} Vaslix. All rights reserved.</span>
+        {/* Best-AI.org directory badge: plain followed link, light badge for the light footer */}
+        <a href="https://best-ai.org" target="_blank" rel="noopener" className="inline-block self-start sm:self-auto">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://best-ai.org/images/badge-best-ai-org.png"
+            srcSet="https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x"
+            alt="Listed on Best-AI.org"
+            width={200}
+            height={48}
+            loading="lazy"
+          />
+        </a>
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -250,3 +262,4 @@ export default function LuxFooter() {
     </footer>
   );
 }
+

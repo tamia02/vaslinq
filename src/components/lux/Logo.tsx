@@ -1,36 +1,26 @@
 "use client";
 
-import { useId, type SVGProps } from "react";
-import { MARK_LEFT, MARK_RIGHT, WORDMARK_PATH, WORDMARK_VIEWBOX } from "./brandPaths";
+import type { SVGProps } from "react";
+import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./brandPaths";
+
+const MARK_VIOLET = "M13 8.1 13 17.4 9.3 17.5 8 15.4 4 8.1zM13.8 17.4 13.8 8.1 14.7 8 15 8.4 19.9 17.4zM19.6 23.7 12.8 23.7 9.8 18.4 19.7 18.3zM20.6 23.6 20.6 18.7 22.2 21.1 23.5 23.6zM23.5 30.2 16.5 30.2 13.3 24.8 23.5 24.6z";
+const MARK_MINT = "M34.7 8.1 34.6 17.4 28.1 17.5 29.1 15.4 33.2 8.1zM35.4 17.4 35.4 8 43.6 7.9 44 8.1 43.8 8.4 38.9 17.3zM35.3 23.8 28.4 23.8 28.4 18.4 38.3 18.3zM27.6 19.3 27.6 23.7 24.5 23.8 24.6 23.2 27.4 18.4zM27.6 24.6 27.6 30.2 24.4 30.2 24.3 24.6zM31.8 30.2 28.4 30.2 28.4 24.6 34.8 24.5zM31.3 31 26.9 39 24.4 40.1 24.4 31.1zM16.9 31.1 23.5 31.1 23.4 40 21.4 39z";
 
 type MarkProps = { size?: number; variant?: "color" | "white" | "ink"; tile?: boolean } & SVGProps<SVGSVGElement>;
 
-// Vaslix mark: two ribbons folding into a V — two paths merging into one
-// system. `tile` renders the ink app-icon version.
+// Vaslix mark: tiled V in violet and mint (traced from the approved Sketchly
+// logo, 30 Nov 2026). `tile` renders the ink app-icon version.
 export function LogoMark({ size = 36, variant = "color", tile = false, ...rest }: MarkProps) {
-  const id = useId().replace(/:/g, "");
-  const grad = variant === "color";
+  const color = variant === "color";
   const solid = variant === "white" ? "#FFFFFF" : "#110E24";
   const paths = (
     <>
-      <path d={MARK_RIGHT} fill={grad ? `url(#${id}r)` : solid} fillOpacity={grad ? 1 : 0.62} />
-      <path d={MARK_LEFT} fill={grad ? `url(#${id}l)` : solid} />
+      <path d={MARK_MINT} fill={color ? "#A3E4C6" : solid} fillOpacity={color ? 1 : 0.62} />
+      <path d={MARK_VIOLET} fill={color ? "#8F4AC0" : solid} />
     </>
   );
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true" {...rest}>
-      {grad && (
-        <defs>
-          <linearGradient id={`${id}l`} x1="6" y1="8" x2="26" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#8B6DFF" />
-            <stop offset="1" stopColor="#4B2FE0" />
-          </linearGradient>
-          <linearGradient id={`${id}r`} x1="42" y1="8" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#B9A8FF" />
-            <stop offset="1" stopColor="#6D4DFF" />
-          </linearGradient>
-        </defs>
-      )}
       {tile ? (
         <>
           <rect width="48" height="48" rx="13" fill="#110E24" />
@@ -61,3 +51,4 @@ export function Wordmark({ className = "", ...rest }: { className?: string } & S
     </svg>
   );
 }
+

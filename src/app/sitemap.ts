@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/software',
     '/website-design-kanpur',
     '/website-design-uttar-pradesh',
+    '/tools',
     '/work',
     '/about',
     '/insights',
@@ -20,11 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/privacy-policy',
     '/terms',
-    '/vaslix-ai',
+
     ...ARTICLES.map((a) => `/insights/${a.slug}`)
   ]
 
-  return routes.map((route) => ({
+  return [...new Set(routes)].map((route) => ({
     url: `${baseUrl}${route}`,
     changeFrequency: 'weekly',
     priority: route === '' ? 1 : 0.8,

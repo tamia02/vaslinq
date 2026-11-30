@@ -20,5 +20,5 @@ export const NAV: { href: string; label: string; badge?: string }[] = [
   { href: "/insights", label: "Insights" },
   { href: "/ai-updates", label: "AI Updates" },
   { href: "/contact", label: "Contact" },
-  { href: "/vaslix-ai", label: "Vaslix AI", badge: "Soon" },
 ];
+

@@ -141,6 +141,20 @@ const PROMISES = [
   { big: "3+", label: "Languages our agents speak — Hindi, English, Arabic" },
 ];
 
+const FREE_TOOLS = [
+  { href: "https://seo.vaslix.com/", name: "SEO Article Writer & Checker", desc: "Paste your article and target keyword, get a draft plus an in-browser SEO check." },
+  { href: "https://aeo.vaslix.com/", name: "AI Search Visibility Checker", desc: "Check if ChatGPT, Perplexity and Google AI can technically read your website." },
+  { href: "https://repurpose.vaslix.com/", name: "Content Repurposer", desc: "Turn one article or transcript into drafts for LinkedIn, X and more." },
+  { href: "https://reply.vaslix.com/", name: "Email Reply Drafter", desc: "Paste the email you received, get a draft reply you can edit and copy." },
+  { href: "https://resume.vaslix.com/", name: "Resume & Job Match Helper", desc: "Check how your resume matches a job description and rewrite weak lines." },
+  { href: "https://thumb.vaslix.com/", name: "YouTube Thumbnail Creator", desc: "Type your video title and topic, get a 1280 x 720 thumbnail ready to download." },
+  { href: "https://video.vaslix.com/", name: "Faceless Video Creator", desc: "Turn your notes into a short narrated video, put together in your browser." },
+  { href: "https://invoice.vaslix.com/", name: "Invoice Generator", desc: "Make a clean invoice with optional GST fields and save it as a PDF." },
+  { href: "https://offer.vaslix.com/", name: "Sales Offer Builder", desc: "Turn your freelance service into a clear one-page offer." },
+  { href: "https://outreach.vaslix.com/", name: "Outreach Email Drafter", desc: "Draft a short, honest first cold email and follow-ups." },
+  { href: "https://sales.vaslix.com/", name: "Sales Message Writer", desc: "Write a first sales email and two follow-ups from a few details about your offer." },
+];
+
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -230,7 +244,8 @@ export default function Home() {
             </FadeIn>
             <FadeIn hero delay={1050} className="absolute bottom-12 right-2 hidden sm:block">
               <div className="lux-glass flex items-center gap-3 rounded-2xl px-4 py-3">
-                <span className="relative flex h-2.5 w-2.5">
+              
+  <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-60" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet" />
                 </span>
@@ -345,7 +360,7 @@ export default function Home() {
       </section>
 
       {/* ─────────── Local + product band ─────────── */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-28 sm:px-8 md:grid-cols-2 lg:pt-36">
+      <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-28 sm:px-8 lg:pt-36">
         <FadeIn>
           <Link href="/work" className="lux-card group flex h-full flex-col p-8 sm:p-10">
             <span className="lux-icon">
@@ -362,22 +377,34 @@ export default function Home() {
             </span>
           </Link>
         </FadeIn>
-        <FadeIn delay={90}>
-          <Link href="/vaslix-ai" className="lux-band group flex h-full flex-col !rounded-[28px] p-8 sm:p-10">
-            <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-white/15">
-              <span className="material-symbols-outlined text-[28px]" aria-hidden="true">rocket_launch</span>
-            </span>
-            <p className="relative mt-8 text-[12px] font-bold uppercase tracking-[0.18em] text-white/75">Coming soon · ai.vaslix.com</p>
-            <h2 className="relative mt-3 text-[26px] font-bold tracking-[-0.02em]">Vaslix AI — our platform, self-serve</h2>
-            <p className="relative mt-3 flex-1 leading-[1.65] text-white/85">
-              We&apos;re turning the systems we build for clients into a SaaS you can launch yourself. Join the waitlist for early access.
+      </section>
+
+      {/* ─────────── Free tools ─────────── */}
+      <section id="free-tools" className="mx-auto max-w-6xl px-6 pt-28 sm:px-8 lg:pt-36">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <SectionHead eyebrow="Free tools" lines={["Free tools,", <>no <span key="a" className="serif-accent">sign-up.</span></>]} />
+          </div>
+          <FadeIn delay={100} className="lg:col-span-5">
+            <p className="text-[18px] leading-[1.65] text-ink-soft">
+              Small utilities we built and run ourselves. Free, no account, and we do not store what you type.
             </p>
-            <span className="relative mt-6 inline-flex items-center gap-2 font-semibold">
-              Join the waitlist
-              <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-            </span>
-          </Link>
-        </FadeIn>
+          </FadeIn>
+        </div>
+        <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {FREE_TOOLS.map((tool, i) => (
+            <FadeIn as="li" key={tool.href} delay={i * 60} className="h-full">
+              <a href={tool.href} target="_blank" rel="noopener" className="lux-card group flex h-full flex-col p-7">
+                <h3 className="text-[19px] font-bold tracking-[-0.02em] group-hover:text-violet">{tool.name}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-[1.6] text-ink-mute">{tool.desc}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-violet">
+                  Open free tool
+                  <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                </span>
+              </a>
+            </FadeIn>
+          ))}
+        </ul>
       </section>
 
       <CtaBand />
@@ -419,3 +446,5 @@ export default function Home() {
     </>
   );
 }
+
+
