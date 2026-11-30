@@ -6,6 +6,7 @@ import CtaBand from "@/components/lux/sections/CtaBand";
 import FadeIn from "@/components/lux/FadeIn";
 import TiltCard from "@/components/fx/TiltCard";
 import { LogoMark } from "@/components/lux/Logo";
+import { BUSINESS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About — AI & Software Studio",
@@ -45,6 +46,7 @@ export default function AboutPage() {
           <div className="lux-card relative overflow-hidden !rounded-[36px] p-10 sm:p-16">
             <div aria-hidden="true" className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-violet/10 blur-3xl" />
             <p className="lux-eyebrow">Our mission</p>
+            <p className="relative mt-4 text-[14px] font-semibold text-violet">MSME / Udyam Registered · {BUSINESS.udyamRegistration}</p>
             <p className="display relative mt-6 max-w-4xl text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.15]">
               To eliminate manual busywork and let businesses scale by combining{" "}
               <span className="serif-accent">custom software, human-like AI</span> and interfaces people love to use.
@@ -82,6 +84,7 @@ export default function AboutPage() {
                 <LogoMark size={120} variant="white" className="mx-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]" />
                 <p className="mt-8 font-serif text-[34px] italic text-white">Tasmiya Siddiqui</p>
                 <p className="mt-1 text-[14px] font-medium uppercase tracking-[0.2em] text-white/75">Founder · Vaslix</p>
+                <p className="mt-3 text-[15px] text-white/85">Kanpur, Uttar Pradesh, India</p>
               </div>
             </div>
           </FadeIn>

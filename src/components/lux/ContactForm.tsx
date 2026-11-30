@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { EMAIL } from "./links";
+import Link from "next/link";
 
 const WA_NUMBER = "919453283929";
 
@@ -36,7 +38,7 @@ export default function ContactForm() {
   const viaEmail = (e: React.MouseEvent<HTMLButtonElement>) => {
     const form = e.currentTarget.form;
     if (!form || !form.reportValidity()) return;
-    window.location.href = `mailto:hello@vaslix.com?subject=${encodeURIComponent("Strategy briefing")}&body=${encodeURIComponent(compose(form))}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Strategy briefing")}&body=${encodeURIComponent(compose(form))}`;
   };
 
   return (
@@ -63,12 +65,15 @@ export default function ContactForm() {
         </div>
       </div>
 
+      <p className="mt-6 text-[13px] leading-relaxed text-ink-mute">
+        We use your name, email, company and project details to respond to your enquiry. Sending opens WhatsApp or your email app with these details prefilled; you choose whether to send them. Read our <Link href="/privacy-policy" className="underline">Privacy Policy</Link> and <Link href="/terms" className="underline">Terms &amp; Conditions</Link>. For privacy requests, email {EMAIL}.
+      </p>
       <button type="submit" className="lux-btn lux-btn-primary mt-8 w-full">
         {sent ? "Opening WhatsApp…" : "Send brief on WhatsApp"}
         <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
       </button>
       <button type="button" onClick={viaEmail} className="mt-3 w-full text-center text-[14px] font-medium text-ink-mute transition-colors hover:text-violet">
-        Prefer email? Send it to hello@vaslix.com
+        Prefer email? Send it to {EMAIL}
       </button>
     </form>
   );

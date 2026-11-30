@@ -25,6 +25,7 @@ export default function InsightsPage() {
       />
 
       <section className="mx-auto max-w-6xl px-6 pt-16 sm:px-8">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line p-6"><p className="text-ink-soft">Looking for recent AI announcements and email notes?</p><Link href="/ai-updates" className="font-semibold text-violet underline">Explore AI updates →</Link></div>
         <FadeIn>
           <Link href={`/insights/${featured.slug}`} className="lux-card group grid overflow-hidden lg:grid-cols-12">
             <ParallaxImage src={`/insights/${featured.slug}.webp`} alt={featured.title} className="aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]" />

@@ -7,8 +7,8 @@ import ContactForm from "@/components/lux/ContactForm";
 import FadeIn from "@/components/lux/FadeIn";
 
 export const metadata: Metadata = {
-  title: "Contact — Request a Strategy Briefing",
-  description: "Talk to Vaslix about custom software, AI WhatsApp & voice agents and automation. Email, WhatsApp or book a free discovery call.",
+  title: "Contact Vaslix in Kanpur, Uttar Pradesh",
+  description: "Contact Kanpur-based Vaslix for website design, custom software and AI automation. Call +91 94532 83929 or book a discovery call to discuss your project.",
   alternates: { canonical: "https://www.vaslix.com/contact" },
 };
 

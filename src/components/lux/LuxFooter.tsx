@@ -7,13 +7,15 @@ import { LogoMark, Wordmark } from "./Logo";
 import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./brandPaths";
 import Magnetic from "./motion/Magnetic";
 import { CALENDLY, EMAIL, WHATSAPP } from "./links";
-import { BUSINESS } from "@/lib/site";
+import { addressLine, BUSINESS } from "@/lib/site";
 import { COUNTRIES } from "./countries";
 
 const COLUMNS = [
   {
     title: "Services",
     links: [
+      { href: "/website-design-kanpur", label: "Website Design in Kanpur" },
+      { href: "/website-design-uttar-pradesh", label: "Website Design in Uttar Pradesh" },
       { href: "/software", label: "Custom Software & SaaS" },
       { href: "/ai-agents", label: "AI Chat & Voice Agents" },
       { href: "/automation", label: "Business Automation" },
@@ -24,9 +26,13 @@ const COLUMNS = [
     title: "Studio",
     links: [
       { href: "/work", label: "Work" },
+      { href: "/tools", label: "Free Tools" },
       { href: "/about", label: "About" },
       { href: "/insights", label: "Insights" },
+      { href: "/ai-updates", label: "AI Updates & Newsletter" },
       { href: "/contact", label: "Contact" },
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms & Conditions" },
       { href: "/vaslix-ai", label: "Vaslix AI · soon" },
     ],
   },
@@ -149,7 +155,7 @@ export default function LuxFooter() {
             <Wordmark className="text-[25px] text-ink" />
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed text-ink-mute">
-            AI agency for custom software and AI automation — built in India, shipped worldwide.
+            Website design, custom software and AI automation — based in Kanpur, serving Uttar Pradesh and worldwide.
           </p>
           <ul className="mt-6 flex items-center gap-2" aria-label="Countries we serve">
             {COUNTRIES.map((c) => (
@@ -166,6 +172,13 @@ export default function LuxFooter() {
             ))}
           </ul>
           <address className="mt-5 space-y-1 text-[14px] not-italic leading-relaxed text-ink-soft">
+            <p>{addressLine()}</p>
+            <p>Online services only · No walk-in office</p>
+            <p>Founder: {BUSINESS.founder}</p>
+            <p className="pt-2 font-semibold">MSME / Udyam Registered</p>
+            <p>{BUSINESS.udyamRegistration}</p>
+            <a href={`mailto:${BUSINESS.email}`} className="block break-all hover:text-violet">{BUSINESS.email}</a>
+            <a href={`mailto:${BUSINESS.personalEmail}`} className="block break-all hover:text-violet">{BUSINESS.personalEmail}</a>
             <a href={`tel:${BUSINESS.phone.replace(/-/g, "")}`} className="flex items-center gap-2 hover:text-violet">
               <span className="material-symbols-outlined text-[18px] text-violet" aria-hidden="true">call</span>
               {BUSINESS.phoneDisplay}

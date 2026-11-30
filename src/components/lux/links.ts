@@ -1,6 +1,7 @@
 export const CALENDLY = "https://calendly.com/tasmiyasiddiqui457/quick-discovery-call";
 export const WHATSAPP = "https://wa.me/919453283929";
-export const EMAIL = "hello@vaslix.com";
+export const EMAIL = "tasmiya@vaslinq.com";
+export const PERSONAL_EMAIL = "tasmiyasiddiqui457@gmail.com";
 
 // Vaslix AI (voice-agent SaaS) lives at ai.vaslix.com. Flip AI_APP_LIVE to
 // true once the app is deployed: CTAs switch from "join waitlist" to "open app".
@@ -17,6 +18,7 @@ export const NAV: { href: string; label: string; badge?: string }[] = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
+  { href: "/ai-updates", label: "AI Updates" },
   { href: "/contact", label: "Contact" },
   { href: "/vaslix-ai", label: "Vaslix AI", badge: "Soon" },
 ];

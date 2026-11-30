@@ -21,9 +21,9 @@ import StepTabs, { type Step } from "@/components/lux/sections/StepTabs";
 import { MockCode, MockDashboard, MockShot } from "@/components/lux/demos/Mocks";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vaslix — AI Agency for Custom Software & AI Automation" },
+  title: { absolute: "Website Design & Software Development in Kanpur | Vaslix" },
   description:
-    "Vaslix is an AI agency building AI WhatsApp & voice agents, business automation and custom software for ambitious companies in India and worldwide.",
+    "Kanpur-based Vaslix builds business websites, e-commerce stores, custom software and AI automation. Serving Kanpur and Uttar Pradesh. Discuss your project.",
   alternates: { canonical: "https://www.vaslix.com" },
 };
 
@@ -105,10 +105,37 @@ const PROCESS: Step[] = [
   },
 ];
 
-const TRUSTED = ["launchOS", "Software Hub", "Aandré Amelie", "Kusho", "AARC Bookkeeping", "Laptop House"];
+const TRUSTED = ["GharLeads", "Online Sallutions", "softwarehub.tech", "Aandré Amelie", "Volvoro", "Kusho", "AARC", "Mother India Convent"];
+
+const FAQS = [
+  {
+    q: "Do you offer website design and software development in Kanpur?",
+    a: "Yes. Vaslix is based in Kanpur, Uttar Pradesh and builds business websites, e-commerce stores, custom software and AI automation. We also work remotely with businesses elsewhere in Uttar Pradesh and across India.",
+  },
+  {
+    q: "What does Vaslix build for businesses?",
+    a: "Vaslix builds custom websites, SaaS platforms, e-commerce stores, AI chat and voice agents, and business automations. Each project is scoped around your workflows and the tools your team uses.",
+  },
+  {
+    q: "Can your AI agents connect to our CRM and WhatsApp?",
+    a: "Yes, we build integrations with WhatsApp Business, CRMs, calendars and email tools. We confirm API access and platform requirements during discovery before agreeing on the integration scope.",
+  },
+  {
+    q: "How much does a custom software or AI project cost?",
+    a: "Pricing depends on the features, integrations and support your project needs. After a discovery call, we provide a proposal with the deliverables, price and timeline for your review.",
+  },
+  {
+    q: "How long does it take to launch a project?",
+    a: "Smaller AI agent and automation projects can launch in a matter of weeks. Larger software builds need a timeline based on their scope, integrations and review milestones, which we agree with you before development.",
+  },
+  {
+    q: "Do you provide support after launch?",
+    a: "We can monitor, tune and extend the systems we build after launch. The proposal sets out the support coverage and ongoing work included in your project.",
+  },
+];
 
 const PROMISES = [
-  { big: "9+", label: "Live products & experiences shipped for clients" },
+  { big: "13+", label: "Products & experiences shipped for clients" },
   { big: "7", label: "Industries served — SaaS, retail, finance, health, education & more" },
   { big: "24/7", label: "AI agents that never miss a lead or a customer" },
   { big: "3+", label: "Languages our agents speak — Hindi, English, Arabic" },
@@ -118,11 +145,11 @@ export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    provider: { "@id": "https://www.vaslix.com/#localbusiness" },
+    provider: { "@id": "https://www.vaslix.com/#organization" },
     name: "Custom Software & AI Automation",
     serviceType: "AI agency",
-    areaServed: ["India", "Worldwide"],
-    description: "Custom software, SaaS platforms, AI WhatsApp/voice agents and business automation from Vaslix.",
+    areaServed: ["Kanpur", "Uttar Pradesh", "India", "Worldwide"],
+    description: "Website design, custom software, SaaS platforms and AI automation from Kanpur-based Vaslix, serving Uttar Pradesh and worldwide.",
   };
 
   return (
@@ -146,7 +173,7 @@ export default function Home() {
               delay={0.1}
               lines={[
                 <span key="loc" className="mb-4 block text-[15px] font-semibold tracking-[0.02em] text-violet sm:text-[16px]">
-                  AI agency · Software &amp; automation
+                  Custom software · Websites · AI automation
                 </span>,
                 "Custom software",
                 "& AI that runs",
@@ -155,9 +182,9 @@ export default function Home() {
             />
             <FadeIn hero delay={450}>
               <p className="mt-6 max-w-lg text-[18px] leading-[1.65] text-ink-soft">
-                Vaslix is an AI agency. We design and build SaaS platforms, premium websites, AI chat &amp;
-                voice agents and automation for ambitious brands in India and worldwide — so your team
-                focuses on growth, not busywork.
+                Vaslix builds websites, SaaS platforms and AI systems around how your business works.
+                From your first storefront to agents that answer, qualify and book — we turn ambitious
+                ideas into products your team and customers can use.
               </p>
             </FadeIn>
             <FadeIn hero delay={550} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -232,6 +259,19 @@ export default function Home() {
 
       {/* ─────────── Showreel ─────────── */}
       <Showreel />
+
+      <section aria-labelledby="local-services" className="mx-auto max-w-6xl px-6 pt-20 sm:px-8">
+        <p className="lux-eyebrow">Based in Kanpur · Serving Uttar Pradesh</p>
+        <h2 id="local-services" className="mt-4 text-[clamp(28px,3.5vw,44px)] font-bold tracking-tight">An IT partner for your website and business software.</h2>
+        <p className="mt-5 max-w-3xl leading-relaxed text-ink-soft">From a shop taking its first enquiries online to a business replacing spreadsheets with custom software, we scope the build around how your team works. Start with a website, then connect payments, your CRM or AI follow-ups when you need them.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            { href: "/website-design-kanpur", title: "Website designer in Kanpur", text: "Business websites, storefronts and enquiry flows, built by a Kanpur-based studio." },
+            { href: "/software", title: "Software development in Kanpur", text: "Custom SaaS, dashboards and CRM systems for your business workflows." },
+            { href: "/website-design-uttar-pradesh", title: "Website design across Uttar Pradesh", text: "Remote discovery, design reviews and launches from our Kanpur base." },
+          ].map((service) => <Link key={service.href} href={service.href} className="lux-card p-6 transition-colors hover:border-violet"><h3 className="text-lg font-semibold">{service.title}</h3><p className="mt-3 leading-relaxed text-ink-mute">{service.text}</p><span className="mt-4 block font-semibold text-violet">Explore service →</span></Link>)}
+        </div>
+      </section>
 
       {/* ─────────── What we do ─────────── */}
       <section id="services" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-28 sm:px-8 lg:py-36">
@@ -341,6 +381,24 @@ export default function Home() {
       </section>
 
       <CtaBand />
+
+      <section className="mx-auto max-w-6xl px-6 pb-20 sm:px-8"><div className="lux-card p-8 sm:p-10"><p className="lux-eyebrow">Free tools by Vaslix</p><h2 className="mt-4 text-[30px] font-bold tracking-tight">Try a tool before your next project.</h2><p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">Build a resume, check an article, prepare an invoice or draft your next customer reply. Pick the tool for the task and review the result before sharing it.</p><Link href="/tools" className="lux-btn lux-btn-ghost mt-6">Explore the toolkit →</Link></div></section>
+
+      <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-6 pb-28 sm:px-8 lg:pb-36">
+        <p className="lux-eyebrow">Frequently asked questions</p>
+        <h2 id="faq-heading" className="display mt-4 text-[clamp(32px,4vw,52px)] font-bold">What should you know before we build?</h2>
+        <p className="mt-4 text-[14px] text-ink-mute">
+          Last updated: <time dateTime="2026-11-21">21 November 2026</time>
+        </p>
+        <div className="mt-10 divide-y divide-line border-y border-line">
+          {FAQS.map((faq) => (
+            <article key={faq.q} className="py-7">
+              <h3 className="text-[20px] font-semibold tracking-[-0.02em]">{faq.q}</h3>
+              <p className="mt-3 max-w-3xl leading-[1.7] text-ink-mute">{faq.a}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* ─────────── Contact ─────────── */}
       <section id="contact" className="mx-auto max-w-6xl scroll-mt-28 px-6 pb-28 sm:px-8 lg:pb-36">

@@ -169,7 +169,7 @@ export default function LuxNav() {
                 <Link href="/work" className="group flex flex-col bg-pearl p-6">
                   <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-mute">Latest work</p>
                   <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-white">
-                    <img src={featured.image} alt="" className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                    <img src={featured.image} alt={`${featured.name} website preview`} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="mt-4 text-[16px] font-semibold text-ink">{featured.name}</p>
                   <p className="text-[13px] text-ink-mute">{featured.kind}</p>

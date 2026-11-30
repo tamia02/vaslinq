@@ -173,7 +173,7 @@ export default async function ArticlePage({ params }: Params) {
               <FadeIn key={r.slug} delay={i * 80}>
                 <Link href={`/insights/${r.slug}`} className="lux-card group flex h-full flex-col overflow-hidden !bg-pearl sm:flex-row">
                   <div className="aspect-[16/9] overflow-hidden sm:aspect-auto sm:w-[45%]">
-                    <img src={`/insights/${r.slug}.webp`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={`/insights/${r.slug}.webp`} alt={r.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-violet">{r.category}</span>

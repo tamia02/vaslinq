@@ -1,21 +1,27 @@
 // Single source of truth for business identity (NAP), used by metadata,
-// JSON-LD and the footer. Keep this identical to the Google Business Profile.
+// JSON-LD and the footer. Services are delivered online from a Kanpur home base.
 
 export const SITE_URL = "https://www.vaslix.com";
 
 export const BUSINESS = {
   name: "Vaslix",
   legalName: "Vaslix",
-  tagline: "AI Agency — Custom Software & AI Automation",
-  email: "hello@vaslix.com",
+  tagline: "Website Design, Software Development & AI Automation in Kanpur",
+  email: "tasmiya@vaslinq.com",
+  personalEmail: "tasmiyasiddiqui457@gmail.com",
   phone: "+91-9453283929",
   phoneDisplay: "+91 94532 83929",
   founder: "Tasmiya Siddiqui",
+  udyamRegistration: "UDYAM-UP-43-0193139",
   address: {
+    street: "B-16",
+    postalCode: "208014",
+    city: "Kanpur",
+    region: "Uttar Pradesh",
     country: "IN",
     countryName: "India",
   },
-  areaServed: ["India", "Worldwide"],
+  areaServed: ["Kanpur", "Uttar Pradesh", "India", "Worldwide"],
   sameAs: [
     "https://www.linkedin.com/company/vaslix",
     "https://clutch.co/profile/vaslix",
@@ -23,12 +29,12 @@ export const BUSINESS = {
   ],
 };
 
-export const addressLine = () => BUSINESS.address.countryName;
+export const addressLine = () => `${BUSINESS.address.street}, ${BUSINESS.address.city}, ${BUSINESS.address.region} ${BUSINESS.address.postalCode}, ${BUSINESS.address.countryName}`;
 
-// Site-wide structured data: Organization + LocalBusiness + WebSite.
+// Organization markup describes the online business without implying a walk-in office.
 export function siteJsonLd() {
   const a = BUSINESS.address;
-  const postal = { "@type": "PostalAddress", addressCountry: a.country };
+  const postal = { "@type": "PostalAddress", streetAddress: a.street, postalCode: a.postalCode, addressLocality: a.city, addressRegion: a.region, addressCountry: a.country };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -37,31 +43,24 @@ export function siteJsonLd() {
         "@id": `${SITE_URL}/#organization`,
         name: BUSINESS.name,
         url: SITE_URL,
-        logo: `${SITE_URL}/logo.png`,
-        email: BUSINESS.email,
-        telephone: BUSINESS.phone,
-        address: postal,
-        founder: { "@type": "Person", name: BUSINESS.founder, jobTitle: "Founder & AI Strategist" },
-        sameAs: BUSINESS.sameAs,
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": `${SITE_URL}/#localbusiness`,
-        name: `${BUSINESS.name} — AI Agency`,
-        url: SITE_URL,
         image: `${SITE_URL}/og.png`,
         logo: `${SITE_URL}/logo.png`,
         description:
-          "Vaslix is an AI agency building custom software, SaaS platforms, AI WhatsApp and voice agents, and business automation for companies in India and worldwide.",
+          "Vaslix is a Kanpur-based website design and software development studio serving Uttar Pradesh, India and worldwide with business websites, SaaS, CRM systems and AI automation.",
         telephone: BUSINESS.phone,
         email: BUSINESS.email,
         address: postal,
+        founder: { "@type": "Person", name: BUSINESS.founder, jobTitle: "Founder & AI Strategist" },
         areaServed: [
+          { "@type": "City", name: "Kanpur" },
+          { "@type": "AdministrativeArea", name: "Uttar Pradesh" },
           { "@type": "Country", name: "India" },
           { "@type": "Place", name: "Worldwide" },
         ],
-        parentOrganization: { "@id": `${SITE_URL}/#organization` },
         knowsAbout: [
+          "Website design",
+          "Website development",
+          "E-commerce development",
           "Artificial intelligence",
           "AI agents",
           "WhatsApp chatbots",

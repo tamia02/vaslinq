@@ -99,7 +99,7 @@ export default function ClientStories() {
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-6 pt-10">
                   <div className="flex items-center gap-4">
                     <div className="h-14 w-20 overflow-hidden rounded-xl border border-line">
-                      <img src={s.image} alt="" className="h-full w-full object-cover object-top" />
+                      <img src={s.image} alt={`${s.name} website preview`} className="h-full w-full object-cover object-top" />
                     </div>
                     <div>
                       <div className="text-[17px] font-bold tracking-[-0.01em]">{s.quote ? s.quote.author : s.name}</div>

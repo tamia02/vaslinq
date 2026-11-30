@@ -14,9 +14,9 @@ import PillMarquee from "@/components/lux/sections/PillMarquee";
 import { MockShot } from "@/components/lux/demos/Mocks";
 
 export const metadata: Metadata = {
-  title: "Custom Software, SaaS Platforms & 3D Websites",
+  title: "Software Development Company in Kanpur",
   description:
-    "Custom web applications, SaaS platforms, premium e-commerce, interactive 3D websites, CRM systems and AI-driven Meta Ads for startups and brands.",
+    "Custom software development in Kanpur, Uttar Pradesh: SaaS platforms, CRM systems, business dashboards and e-commerce. Explore Vaslix projects and request a scope.",
   alternates: { canonical: "https://www.vaslix.com/software" },
 };
 
@@ -123,9 +123,10 @@ export default function SoftwarePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    provider: { "@type": "Organization", name: "Vaslix", url: "https://www.vaslix.com" },
-    name: "Custom Software, SaaS Platforms & 3D Websites",
-    description: "Custom web applications, SaaS platforms, interactive 3D websites, CRM systems and AI-driven Meta Ads.",
+    provider: { "@id": "https://www.vaslix.com/#organization" },
+    name: "Custom Software Development in Kanpur",
+    areaServed: [{ "@type": "City", name: "Kanpur" }, { "@type": "AdministrativeArea", name: "Uttar Pradesh" }],
+    description: "Custom software development from Kanpur: web applications, SaaS platforms, dashboards, CRM systems and e-commerce for businesses across Uttar Pradesh and India.",
   };
 
   return (
@@ -135,8 +136,8 @@ export default function SoftwarePage() {
         eyebrow="Custom Software"
         shape="block"
         sceneLabel="Glass cube representing a software product"
-        lines={["Software built", <>around <span key="a" className="serif-accent">your business.</span></>]}
-        sub="From AI SaaS platforms to premium storefronts and 3D experiences — we design and engineer products that command attention and scale with you."
+        lines={["Software development", <span key="a" className="serif-accent">in Kanpur.</span>]}
+        sub="Vaslix develops custom software from Kanpur, Uttar Pradesh — SaaS platforms, dashboards, CRMs and e-commerce systems built around your operations. We work with businesses across Uttar Pradesh and remotely across India."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Magnetic>
@@ -254,6 +255,16 @@ export default function SoftwarePage() {
       </section>
 
       <KineticBand words={["SaaS", "Marketplaces", "Storefronts", "3D web"]} />
+
+      <section className="mx-auto max-w-6xl px-6 py-16 sm:px-8">
+        <h2 className="text-[30px] font-bold tracking-tight">Choosing a software developer in Kanpur</h2>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <article><h3 className="text-xl font-semibold">What can you build for our business?</h3><p className="mt-3 leading-relaxed text-ink-soft">We build custom web applications, SaaS platforms, staff dashboards and CRM workflows. Start with the process you want to improve, the systems you use today and who needs access; we turn that into a scoped plan.</p></article>
+          <article><h3 className="text-xl font-semibold">Do we need software or a business website?</h3><p className="mt-3 leading-relaxed text-ink-soft">A website can be enough for presenting services and receiving enquiries. Staff roles, approvals, reporting or complex customer accounts may need custom software. For a public-facing site, explore our <Link href="/website-design-kanpur" className="font-semibold text-violet underline">website design services in Kanpur</Link>.</p></article>
+          <article><h3 className="text-xl font-semibold">Can you work with an existing system?</h3><p className="mt-3 leading-relaxed text-ink-soft">We review the current code, documentation and available APIs before agreeing to an integration or extension. Access, security requirements and third-party restrictions determine what can be included.</p></article>
+          <article><h3 className="text-xl font-semibold">Do you work outside Kanpur?</h3><p className="mt-3 leading-relaxed text-ink-soft">Yes, our Kanpur-based studio works remotely with businesses across Uttar Pradesh and India. Reviews, demonstrations and delivery milestones are agreed with your team before development begins.</p></article>
+        </div>
+      </section>
 
       <CtaBand title={<>Have a product in mind? <span className="font-serif font-normal italic">Let&apos;s ship it.</span></>} />
     </>

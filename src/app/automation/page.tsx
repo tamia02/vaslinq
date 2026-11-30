@@ -238,7 +238,7 @@ export default function AutomationPage() {
             <FadeIn key={e.title} delay={i * 100}>
               <article className="lux-card group h-full overflow-hidden">
                 <div className="h-56 overflow-hidden">
-                  <img src={e.image} alt="" loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+                  <img src={e.image} alt={`${e.title} illustration`} loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
                 </div>
                 <div className="p-8 sm:p-9">
                   <div className="flex items-center gap-3">
