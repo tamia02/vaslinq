@@ -61,9 +61,9 @@ function IndiaClock() {
 
 /* Directory badges: plain followed links, only for listings that exist or are submitted. */
 const LISTED_ON: { name: string; href: string; src: string; alt: string; w: number; h: number; srcSet?: string }[] = [
-  // Best-AI.org badge hidden 1 Dec 2026 until the listing is confirmed. Re-add: { name: "Best-AI.org", href: "https://best-ai.org", src: "https://best-ai.org/images/badge-best-ai-org.png", srcSet: "https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x", alt: "Listed on Best-AI.org", w: 200, h: 48 },
+  { name: "Best-AI.org", href: "https://best-ai.org", src: "https://best-ai.org/images/badge-best-ai-org.png", srcSet: "https://best-ai.org/images/badge-best-ai-org.png 1x, https://best-ai.org/images/badge-best-ai-org@2x.png 2x", alt: "Listed on Best-AI.org", w: 200, h: 48 },
   { name: "TechBehemoths", href: "https://techbehemoths.com/company/vaslix", src: "https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg", alt: "Vaslix on TechBehemoths", w: 150, h: 40 },
-  // ToolPilot badge hidden 1 Dec 2026 until the listing is confirmed. Re-add: { name: "ToolPilot", href: "https://www.toolpilot.ai", src: "https://www.toolpilot.ai/cdn/shop/files/f-w.png", alt: "Featured on ToolPilot", w: 182, h: 40 },
+  { name: "ToolPilot", href: "https://www.toolpilot.ai", src: "https://www.toolpilot.ai/cdn/shop/files/f-w.png", alt: "Featured on ToolPilot", w: 182, h: 40 },
   { name: "Dang.ai", href: "https://dang.ai", src: "https://assets.dang.ai/badges/dang-verified-light.png", alt: "Verified on DANG!", w: 111, h: 40 },
   { name: "Fazier", href: "https://fazier.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light", alt: "Featured on Fazier", w: 169, h: 40 },
 ];
