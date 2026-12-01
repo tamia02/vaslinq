@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "anthropic-frontier-safety-pacing-november-2026", date: "2026-11-30", source: "Dario Amodei / Anthropic",
+    title: "Anthropic CEO describes a safety-led delay to next-model training",
+    summary: "In a new essay, Dario Amodei says Anthropic delayed pretraining its next frontier model by at least six weeks, from November to January, to strengthen alignment and model-weight security. He describes a proactive decision rather than a response to an incident, alongside proposals for independent testing and oversight. This is a research and governance update, not a new product release.",
+    takeaway: "Our take: keep business automations tied to tested model versions rather than assumed launch dates. Before upgrading, check permissions, failure handling and human approval for sensitive actions; maintain a fallback for essential workflows.",
+    url: "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+  },
+  {
     slug: "anthropic-messages-api-rust-migration-november-2026", date: "2026-11-25", source: "Anthropic Engineering",
     title: "Anthropic shares verification lessons from an AI-assisted API rewrite",
     summary: "Anthropic described migrating its Messages API from Python to Rust with Claude assisting development. The team compared the replacement against the existing production system, including intermediate processing steps, because passing tests alone missed important differences. The article emphasises verification as a central challenge in changing live software.",
