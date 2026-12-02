@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "anthropic-server-firmware-security-november-2026", date: "2026-11-30", source: "Anthropic Research",
+    title: "Anthropic shows why AI bug discovery still needs a patch-delivery plan",
+    summary: "Anthropic published a case study of an internal research model finding an 18-year-old flaw in EDK II server firmware. Researchers verified a model-generated fix, refined by maintainers and merged in October. The November disclosure stresses that an upstream fix can still take months to reach deployed devices. The reported exposure concerns network boot, not systems that boot exclusively from local disk.",
+    takeaway: "Our take: treat AI-assisted security review as one step in a complete maintenance workflow. Keep a hardware and software inventory, follow vendor advisories and confirm fixes actually reach the systems you operate; finding a bug is not the same as protecting customers.",
+    url: "https://www.anthropic.com/research/server-firmware-vulnerability",
+  },
+  {
+    slug: "google-search-history-training-control-november-2026", date: "2026-11-30", source: "Google",
+    title: "Google separates Search history retention from future AI training",
+    summary: "Google announced a setting that will let users retain Search Services History while opting out of future activity being used to train generative AI. The announcement includes Search, Maps and Shopping and says rollout will happen globally over the coming months. It does not promise immediate availability for every account or a change to past training.",
+    takeaway: "Our take: review data settings for each tool your business uses instead of assuming one privacy choice covers every service. Check whether the control has reached your account, and keep confidential customer information out of consumer workflows unless their terms and your business policy allow it.",
+    url: "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+  },
+  {
     slug: "anthropic-frontier-safety-pacing-november-2026", date: "2026-11-30", source: "Dario Amodei / Anthropic",
     title: "Anthropic CEO describes a safety-led delay to next-model training",
     summary: "In a new essay, Dario Amodei says Anthropic delayed pretraining its next frontier model by at least six weeks, from November to January, to strengthen alignment and model-weight security. He describes a proactive decision rather than a response to an incident, alongside proposals for independent testing and oversight. This is a research and governance update, not a new product release.",
