@@ -353,3 +353,6 @@ export const ARTICLES: Article[] = [
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
+
+import { MORE_ARTICLES } from "./insights-more";
+ARTICLES.push(...MORE_ARTICLES);
