@@ -63,4 +63,59 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Try the free invoice generator", href: "https://invoice.vaslix.com/" },
   },
+  {
+    slug: "can-ai-search-read-your-website-robots-txt",
+    title: "Can AI search read your website? Check robots.txt and a few basics",
+    category: "Free tools",
+    excerpt: "Which AI crawlers your robots.txt lets in, what a page needs so a machine can read it, and a free check that shows both in a few seconds.",
+    description:
+      "Can AI crawlers from OpenAI, Google, Anthropic and Perplexity read your site? Check your robots.txt rules and a few on-page basics with a free AI search visibility checker. No sign-up.",
+    published: "2026-12-03",
+    readMins: 5,
+    icon: "travel_explore",
+    takeaways: [
+      "A robots.txt rule can block an AI crawler from your pages without you noticing.",
+      "Readable page text, clear headings and structured data make a page easier for a machine to read.",
+      "No tool can promise an AI will mention you. A check can only show what stands in the way of reading your page.",
+    ],
+    sections: [
+      {
+        id: "robots-first",
+        heading: "Start with robots.txt",
+        paragraphs: [
+          "Your robots.txt file tells crawlers which parts of your site they may fetch. It sits at the root of your domain, for example yoursite.com/robots.txt. If a crawler is blocked there, it is not expected to read your pages at all.",
+          "Many sites block a crawler by accident, for example with a broad rule copied from a template. It is worth a two minute look.",
+        ],
+      },
+      {
+        id: "two-kinds-of-bots",
+        heading: "Search bots and training bots are different choices",
+        paragraphs: [
+          "Some crawlers fetch pages so an AI search tool can show or cite them. Others collect text to train models. You can allow one kind and block the other.",
+          "Training bots are your call. Blocking a search bot means that tool is not expected to show your pages. Also keep in mind that allowed in robots.txt does not prove a bot can actually reach your site. A firewall or login wall can still stop it.",
+        ],
+      },
+      {
+        id: "page-basics",
+        heading: "What a page needs to be readable",
+        paragraphs: ["Once crawlers are allowed in, the page itself has to make sense to a machine. A few plain things help:"],
+        bullets: [
+          "Real text in the page, not only text inside images.",
+          "Headings that say what each section covers.",
+          "Structured data where it fits, such as article or organization details.",
+          "A page that loads without needing a login.",
+        ],
+      },
+      {
+        id: "free-check",
+        heading: "Run a free check",
+        paragraphs: [
+          "The Vaslix AI search visibility checker does this in a few seconds. Paste the address of a public page. It fetches that page once, reads your robots.txt, and runs a checklist on the page text, headings, structured data and crawler rules.",
+          "You get a score, a view of which crawlers from OpenAI, Google, Anthropic and Perplexity your robots.txt allows or blocks, and a short list of fixes in priority order. Nothing you enter is stored by Vaslix.",
+          "Be clear about what the score is. It is Vaslix's own checklist weighting, a rough guide to technical readiness. It does not measure traffic, rankings or backlinks, does not test how an AI answers questions, and does not change your site. Fixing the issues is up to you.",
+        ],
+      },
+    ],
+    cta: { label: "Try the free AI search visibility checker", href: "https://aeo.vaslix.com/" },
+  },
 ];
