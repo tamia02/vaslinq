@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "gemini-live-audio-december-2026", date: "2026-12-02", source: "Google DeepMind",
+    title: "Google rolls out Gemini 4 Live and Live Translate for real-time audio",
+    summary: "Google announced new models for voice interaction and live speech translation, rolling out through Google AI Studio and the Gemini Live API. The release adds a larger preset voice library and adjustable thinking for voice tasks; Google says translation supports more than 70 languages. Availability varies by product, with enterprise API access described as coming soon.",
+    takeaway: "Our take: pilot voice support with real customer accents, interruptions and background noise before adopting a new model. Measure response delay and successful task completion in your own workflow, and keep a clear handoff to a person when the agent cannot resolve a request.",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+  },
+  {
+    slug: "claude-managed-agents-aws-december-2026", date: "2026-12-02", source: "Anthropic",
+    title: "Claude Managed Agents enters public preview on Amazon Bedrock",
+    summary: "Anthropic announced an AWS-operated service for running long-duration Claude agents under existing Bedrock governance controls, including IAM access management and CloudTrail logging. It also described Claude deployment in customer data centers through AWS AI Factories. These are different deployment options: the Bedrock agent service is in public preview, while on-premises arrangements require engagement with AWS or Anthropic.",
+    takeaway: "Our take: choose an agent platform around permissions, audit logs and data location as well as model quality. Begin with a bounded task, save checkpoints and require human approval before an agent changes important business records or takes external actions.",
+    url: "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+  },
+  {
     slug: "anthropic-server-firmware-security-november-2026", date: "2026-11-30", source: "Anthropic Research",
     title: "Anthropic shows why AI bug discovery still needs a patch-delivery plan",
     summary: "Anthropic published a case study of an internal research model finding an 18-year-old flaw in EDK II server firmware. Researchers verified a model-generated fix, refined by maintainers and merged in October. The November disclosure stresses that an upstream fix can still take months to reach deployed devices. The reported exposure concerns network boot, not systems that boot exclusively from local disk.",
