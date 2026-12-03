@@ -62,7 +62,7 @@ function BrowserCard({ p, index, wide = false }: { p: Project; index: number; wi
           </a>
         )}
       </div>
-      {!wide && <p className="mt-3 max-w-xl px-1 leading-[1.65] text-ink-mute">{p.blurb}</p>}
+
     </article>
   );
 }
@@ -73,7 +73,8 @@ export default function WorkShowcase({ heading = true }: { heading?: boolean }) 
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${(FEATURED.length - 1) * 100 / FEATURED.length}%`]);
+  const projects = FEATURED.slice(0, 3);
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${(projects.length - 1) * 100 / projects.length}%`]);
   const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   const head = heading && (
@@ -98,7 +99,7 @@ export default function WorkShowcase({ heading = true }: { heading?: boolean }) 
       <div className={`mx-auto max-w-6xl px-6 py-24 sm:px-8 ${reduced ? "" : "lg:hidden"}`}>
         {head}
         <div className="mt-14 flex flex-col gap-20">
-          {FEATURED.map((p, i) => (
+          {projects.map((p, i) => (
             <BrowserCard key={p.slug} p={p} index={i} />
           ))}
         </div>
@@ -106,12 +107,12 @@ export default function WorkShowcase({ heading = true }: { heading?: boolean }) 
 
       {/* Desktop pinned rail */}
       {!reduced && (
-        <div ref={ref} className="relative hidden lg:block" style={{ height: `${FEATURED.length * 85}vh` }}>
+        <div ref={ref} className="relative hidden lg:block" style={{ height: `${projects.length * 85}vh` }}>
           <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
             <div className="mx-auto w-full max-w-6xl px-8">{head}</div>
-            <motion.div className="mt-10 flex will-change-transform" style={{ x, width: `${FEATURED.length * 100}%` }}>
-              {FEATURED.map((p, i) => (
-                <div key={p.slug} className="flex justify-center px-8 xl:px-0" style={{ width: `${100 / FEATURED.length}%` }}>
+            <motion.div className="mt-10 flex will-change-transform" style={{ x, width: `${projects.length * 100}%` }}>
+              {projects.map((p, i) => (
+                <div key={p.slug} className="flex justify-center px-8 xl:px-0" style={{ width: `${100 / projects.length}%` }}>
                   <div className="w-full max-w-6xl">
                     <BrowserCard p={p} index={i} wide />
                   </div>

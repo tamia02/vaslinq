@@ -2,7 +2,8 @@
 
 import { AnimatePresence, LayoutGroup, animate, motion, useMotionTemplate, useMotionValue, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
-import { MARK_LEFT, MARK_RIGHT, WORDMARK_PATH, WORDMARK_VIEWBOX } from "../brandPaths";
+import { LogoMark } from "../Logo";
+import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "../brandPaths";
 
 const EXPO = [0.16, 1, 0.3, 1] as const;
 const PORTAL = [0.7, 0, 0.2, 1] as const;
@@ -214,35 +215,7 @@ export default function Preloader() {
                       animate={zoom ? { scale: 1.35, boxShadow: "0 0 90px 20px rgba(124,92,255,0.55)" } : { scale: 1 }}
                       transition={{ duration: zoom ? 0.35 : 0.7, ease: EXPO }}
                     >
-                      <svg width="112" height="112" viewBox="0 0 48 48" fill="none">
-                        <defs>
-                          <linearGradient id="pl-l" x1="6" y1="8" x2="26" y2="40" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#8B6DFF" />
-                            <stop offset="1" stopColor="#4B2FE0" />
-                          </linearGradient>
-                          <linearGradient id="pl-r" x1="42" y1="8" x2="24" y2="40" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#B9A8FF" />
-                            <stop offset="1" stopColor="#6D4DFF" />
-                          </linearGradient>
-                        </defs>
-                        <g transform="translate(5.2 5.6) scale(0.79)">
-                          {/* two ribbons fold in, one after the other */}
-                          <motion.path
-                            d={MARK_RIGHT}
-                            fill="url(#pl-r)"
-                            initial={{ opacity: 0, x: 10, y: -12 }}
-                            animate={{ opacity: 1, x: 0, y: 0 }}
-                            transition={{ duration: 0.55, ease: EXPO, delay: 0.45 }}
-                          />
-                          <motion.path
-                            d={MARK_LEFT}
-                            fill="url(#pl-l)"
-                            initial={{ opacity: 0, x: -10, y: -12 }}
-                            animate={{ opacity: 1, x: 0, y: 0 }}
-                            transition={{ duration: 0.55, ease: EXPO, delay: 0.3 }}
-                          />
-                        </g>
-                      </svg>
+                      <LogoMark size={112} tile />
                     </motion.div>
 
                     {/* Spark burst from the tip of the V */}

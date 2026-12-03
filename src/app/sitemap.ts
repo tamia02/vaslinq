@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { ARTICLES } from '@/content/insights'
+import { AI_UPDATES } from '@/content/ai-updates'
 import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy-policy',
     '/terms',
 
+    ...AI_UPDATES.map((u) => `/ai-updates/${u.slug}`),
     ...ARTICLES.map((a) => `/insights/${a.slug}`)
   ]
 

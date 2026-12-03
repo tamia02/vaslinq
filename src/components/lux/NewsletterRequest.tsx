@@ -15,12 +15,12 @@ export default function NewsletterRequest() {
   }
   return <form onSubmit={request} className="lux-card p-7 sm:p-10">
     <h2 className="text-[28px] font-bold tracking-tight">Get AI notes in your inbox</h2>
-    <p className="mt-3 leading-relaxed text-ink-soft">Request occasional AI updates and practical ideas for your business. Your email app opens with a request for our team; send it to complete the request. This form does not automatically subscribe you.</p>
+    <p className="mt-3 leading-relaxed text-ink-soft">Occasional AI notes for your business. Opens your email app—send the request to our team.</p>
     <label htmlFor="newsletter-email" className="mt-6 block text-sm font-semibold">Email address</label>
     <input id="newsletter-email" name="email" type="email" autoComplete="email" required placeholder="you@company.com" className="lux-field mt-2 w-full" />
     <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed text-ink-soft"><input type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-[#5b3df5]" /><span>I want AI email updates from Vaslix. I can unsubscribe by reply or email. Read the <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.</span></label>
     <button type="submit" className="lux-btn lux-btn-primary mt-6">Request email updates</button>
     {opened && <p role="status" className="mt-4 text-sm leading-relaxed text-ink-soft">Please send the request from your email app. If it did not open, email {EMAIL} with the subject “AI updates”.</p>}
-    <p className="mt-4 text-xs leading-relaxed text-ink-mute">No fixed sending schedule. We use your email for these updates and subscription administration; you can withdraw consent at any time.</p>
+    <p className="mt-4 text-xs leading-relaxed text-ink-mute">Subscription is handled by our team. No fixed sending schedule.</p>
   </form>;
 }

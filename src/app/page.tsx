@@ -9,13 +9,9 @@ import Magnetic from "@/components/lux/motion/Magnetic";
 import WorkShowcase from "@/components/lux/sections/WorkShowcase";
 import Showreel from "@/components/lux/sections/Showreel";
 import GlobalHello from "@/components/lux/sections/GlobalHello";
-import Worldwide from "@/components/lux/sections/Worldwide";
 import ClientStories from "@/components/lux/sections/ClientStories";
 import SectionHead from "@/components/lux/sections/SectionHead";
-import CtaBand from "@/components/lux/sections/CtaBand";
 import ContactLinks from "@/components/lux/sections/ContactLinks";
-import CountUp from "@/components/lux/motion/CountUp";
-import KineticBand from "@/components/lux/motion/KineticBand";
 import { CALENDLY } from "@/components/lux/links";
 import StepTabs, { type Step } from "@/components/lux/sections/StepTabs";
 import { MockCode, MockDashboard, MockShot } from "@/components/lux/demos/Mocks";
@@ -45,7 +41,7 @@ const PILLARS = [
     title: "Custom Software & SaaS",
     cta: "Explore software",
     icon: "deployed_code",
-    desc: "Web apps, SaaS platforms, dashboards and premium storefronts — engineered around how your business actually works.",
+    desc: "Websites, storefronts and software built for your business.",
     points: ["SaaS & dashboards", "E-commerce", "3D websites"],
   },
   {
@@ -54,7 +50,7 @@ const PILLARS = [
     title: "AI Chat & Voice Agents",
     cta: "Explore AI agents",
     icon: "graphic_eq",
-    desc: "WhatsApp, website and voice agents that answer, qualify and book around the clock — in Hindi, English, Arabic and more.",
+    desc: "AI agents that answer enquiries and book appointments.",
     points: ["WhatsApp AI", "Voice calling", "Website chatbot"],
   },
   {
@@ -63,7 +59,7 @@ const PILLARS = [
     title: "Business Automation",
     cta: "Explore automation",
     icon: "account_tree",
-    desc: "Follow-ups, CRM sync, onboarding, lead pipelines and reporting — the busywork, handled by systems instead of people.",
+    desc: "Connect your tools. Automate follow-ups and everyday tasks.",
     points: ["CRM & pipelines", "Lead gen", "AI content"],
   },
 ];
@@ -134,13 +130,6 @@ const FAQS = [
   },
 ];
 
-const PROMISES = [
-  { big: "13+", label: "Products & experiences shipped for clients" },
-  { big: "7", label: "Industries served — SaaS, retail, finance, health, education & more" },
-  { big: "24/7", label: "AI agents that never miss a lead or a customer" },
-  { big: "3+", label: "Languages our agents speak — Hindi, English, Arabic" },
-];
-
 const FREE_TOOLS = [
   { href: "https://seo.vaslix.com/", name: "SEO Article Writer & Checker", desc: "Paste your article and target keyword, get a draft plus an in-browser SEO check." },
   { href: "https://aeo.vaslix.com/", name: "AI Search Visibility Checker", desc: "Check if ChatGPT, Perplexity and Google AI can technically read your website." },
@@ -196,9 +185,7 @@ export default function Home() {
             />
             <FadeIn hero delay={450}>
               <p className="mt-6 max-w-lg text-[18px] leading-[1.65] text-ink-soft">
-                Vaslix builds websites, SaaS platforms and AI systems around how your business works.
-                From your first storefront to agents that answer, qualify and book — we turn ambitious
-                ideas into products your team and customers can use.
+                Websites, software and AI agents that make work simpler. Built around your business.
               </p>
             </FadeIn>
             <FadeIn hero delay={550} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -277,14 +264,14 @@ export default function Home() {
 
       <section aria-labelledby="local-services" className="mx-auto max-w-6xl px-6 pt-20 sm:px-8">
         <p className="lux-eyebrow">Based in Kanpur · Serving Uttar Pradesh</p>
-        <h2 id="local-services" className="mt-4 text-[clamp(28px,3.5vw,44px)] font-bold tracking-tight">An IT partner for your website and business software.</h2>
-        <p className="mt-5 max-w-3xl leading-relaxed text-ink-soft">From a shop taking its first enquiries online to a business replacing spreadsheets with custom software, we scope the build around how your team works. Start with a website, then connect payments, your CRM or AI follow-ups when you need them.</p>
+        <h2 id="local-services" className="mt-4 text-[clamp(28px,3.5vw,44px)] font-bold tracking-tight">Built in Kanpur. Working everywhere.</h2>
+        <p className="mt-5 max-w-3xl leading-relaxed text-ink-soft">Website design, software and AI automation for businesses in Kanpur and across Uttar Pradesh.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             { href: "/website-design-kanpur", title: "Website designer in Kanpur", text: "Business websites, storefronts and enquiry flows, built by a Kanpur-based studio." },
             { href: "/software", title: "Software development in Kanpur", text: "Custom SaaS, dashboards and CRM systems for your business workflows." },
             { href: "/website-design-uttar-pradesh", title: "Website design across Uttar Pradesh", text: "Remote discovery, design reviews and launches from our Kanpur base." },
-          ].map((service) => <Link key={service.href} href={service.href} className="lux-card p-6 transition-colors hover:border-violet"><h3 className="text-lg font-semibold">{service.title}</h3><p className="mt-3 leading-relaxed text-ink-mute">{service.text}</p><span className="mt-4 block font-semibold text-violet">Explore service →</span></Link>)}
+          ].map((service) => <Link key={service.href} href={service.href} className="lux-card p-6 transition-colors hover:border-violet"><h3 className="text-lg font-semibold">{service.title}</h3><span className="mt-4 block font-semibold text-violet">Explore service →</span></Link>)}
         </div>
       </section>
 
@@ -296,8 +283,7 @@ export default function Home() {
           </div>
           <FadeIn delay={100} className="lg:col-span-5">
             <p className="text-[18px] leading-[1.65] text-ink-soft">
-              We build systems that save time, increase revenue and automate operations — engineered for
-              your workflows, never templates.
+              Choose what your business needs next.
             </p>
           </FadeIn>
         </div>
@@ -314,11 +300,7 @@ export default function Home() {
                 </div>
                 <h3 className="mt-10 text-[24px] font-bold tracking-[-0.02em]">{s.title}</h3>
                 <p className="mt-3 flex-1 leading-[1.65] text-ink-mute">{s.desc}</p>
-                <ul className="mt-6 flex flex-wrap gap-2">
-                  {s.points.map((pt) => (
-                    <li key={pt} className="rounded-full bg-pearl px-3 py-1 text-[12px] font-medium text-ink-soft">{pt}</li>
-                  ))}
-                </ul>
+
                 <Link href={s.href} className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-violet">
                   {s.cta}
                   <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
@@ -332,22 +314,6 @@ export default function Home() {
       {/* ─────────── Work (pinned horizontal rail) ─────────── */}
       <WorkShowcase />
 
-      {/* ─────────── Promises strip ─────────── */}
-      <section aria-label="What you can expect" className="mx-auto max-w-6xl px-6 py-24 sm:px-8">
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
-          {PROMISES.map((p, i) => (
-            <FadeIn as="li" key={p.big} delay={i * 70} className="border-l border-line pl-6">
-              <div className="display text-[clamp(40px,4.5vw,60px)] font-bold text-ink"><CountUp value={p.big} /></div>
-              <p className="mt-3 max-w-[220px] text-[15px] leading-[1.55] text-ink-mute">{p.label}</p>
-            </FadeIn>
-          ))}
-        </ul>
-      </section>
-
-      <Worldwide />
-
-      <KineticBand words={["Design", "Build", "Automate", "Scale"]} />
-
       {/* ─────────── Client stories ─────────── */}
       <ClientStories />
 
@@ -359,26 +325,6 @@ export default function Home() {
         </FadeIn>
       </section>
 
-      {/* ─────────── Local + product band ─────────── */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-28 sm:px-8 lg:pt-36">
-        <FadeIn>
-          <Link href="/work" className="lux-card group flex h-full flex-col p-8 sm:p-10">
-            <span className="lux-icon">
-              <span className="material-symbols-outlined text-[28px]" aria-hidden="true">rocket_launch</span>
-            </span>
-            <p className="lux-eyebrow mt-8">Proof, not promises</p>
-            <h2 className="mt-3 text-[26px] font-bold tracking-[-0.02em]">Every product we build is live</h2>
-            <p className="mt-3 flex-1 leading-[1.65] text-ink-mute">
-              SaaS platforms, marketplaces, storefronts and AI agents — see what we&apos;ve shipped for founders and brands.
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 font-semibold text-violet">
-              View our work
-              <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-            </span>
-          </Link>
-        </FadeIn>
-      </section>
-
       {/* ─────────── Free tools ─────────── */}
       <section id="free-tools" className="mx-auto max-w-6xl px-6 pt-28 sm:px-8 lg:pt-36">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -387,12 +333,12 @@ export default function Home() {
           </div>
           <FadeIn delay={100} className="lg:col-span-5">
             <p className="text-[18px] leading-[1.65] text-ink-soft">
-              Small utilities we built and run ourselves. Free, no account, and we do not store what you type.
+              Useful tools for your everyday work.
             </p>
           </FadeIn>
         </div>
         <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FREE_TOOLS.map((tool, i) => (
+          {FREE_TOOLS.slice(0, 3).map((tool, i) => (
             <FadeIn as="li" key={tool.href} delay={i * 60} className="h-full">
               <a href={tool.href} target="_blank" rel="noopener" className="lux-card group flex h-full flex-col p-7">
                 <h3 className="text-[19px] font-bold tracking-[-0.02em] group-hover:text-violet">{tool.name}</h3>
@@ -405,11 +351,8 @@ export default function Home() {
             </FadeIn>
           ))}
         </ul>
+        <Link href="/tools" className="lux-btn lux-btn-ghost mt-8">View all free tools →</Link>
       </section>
-
-      <CtaBand />
-
-      <section className="mx-auto max-w-6xl px-6 pb-20 sm:px-8"><div className="lux-card p-8 sm:p-10"><p className="lux-eyebrow">Free tools by Vaslix</p><h2 className="mt-4 text-[30px] font-bold tracking-tight">Try a tool before your next project.</h2><p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">Build a resume, check an article, prepare an invoice or draft your next customer reply. Pick the tool for the task and review the result before sharing it.</p><Link href="/tools" className="lux-btn lux-btn-ghost mt-6">Explore the toolkit →</Link></div></section>
 
       <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-6 pb-28 sm:px-8 lg:pb-36">
         <p className="lux-eyebrow">Frequently asked questions</p>
@@ -419,10 +362,7 @@ export default function Home() {
         </p>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {FAQS.map((faq) => (
-            <article key={faq.q} className="py-7">
-              <h3 className="text-[20px] font-semibold tracking-[-0.02em]">{faq.q}</h3>
-              <p className="mt-3 max-w-3xl leading-[1.7] text-ink-mute">{faq.a}</p>
-            </article>
+            <details key={faq.q} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold"><h3>{faq.q}</h3><span aria-hidden="true" className="text-violet group-open:rotate-45">+</span></summary><p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-soft">{faq.a}</p></details>
           ))}
         </div>
       </section>
@@ -434,7 +374,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Contact"
               lines={["Let's build your", <span key="a" className="serif-accent">unfair advantage.</span>]}
-              sub="Ready to transform your business with custom software and AI? Let's discuss your roadmap."
+              sub="Tell us what you want to build."
             />
             <ContactLinks />
           </div>
