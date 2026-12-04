@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-joint-post-quantum-cryptography-december-2026", date: "2026-12-02", source: "OpenAI / Joint statement",
+    title: "OpenAI and seven tech companies back faster post-quantum security migration",
+    summary: "A joint statement published by OpenAI calls for organizations to accelerate adoption of NIST post-quantum cryptography standards. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support the US government guidance and say they are helping implement the transition. This is a security migration call, not a new AI product announcement.",
+    takeaway: "Our take: ask your hosting, payment and software providers about their cryptography migration plans. Map systems holding long-lived sensitive data and assign an owner for vendor updates; plan and test changes rather than replacing production security settings without specialist review.",
+    url: "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+  },
+  {
     slug: "gemini-live-audio-december-2026", date: "2026-12-02", source: "Google DeepMind",
     title: "Gemini 4 Live and Live Translate: what is new?",
     summary: "Google announced new models for voice interaction and live speech translation, rolling out through Google AI Studio and the Gemini Live API. The release adds a larger preset voice library and adjustable thinking for voice tasks; Google says translation supports more than 70 languages. Availability varies by product, with enterprise API access described as coming soon.",
