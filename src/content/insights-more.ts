@@ -118,4 +118,75 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Try the free AI search visibility checker", href: "https://aeo.vaslix.com/" },
   },
+  {
+    slug: "save-resume-as-pdf-ats-readable",
+    title: "How to save your resume as a PDF that screening software can read",
+    category: "Careers",
+    excerpt: "A resume can look fine and still be hard for software to read. Here is how to save a PDF with real text, and a short check to run before you apply.",
+    description:
+      "How to save a resume as a PDF with real, selectable text. Plain steps for the print box settings, what to avoid in the layout, and a free resume maker with 10 single-column templates. No sign-up.",
+    published: "2026-12-05",
+    readMins: 5,
+    icon: "picture_as_pdf",
+    takeaways: [
+      "Save the PDF from text, not from a picture of text, so the words can be selected and copied.",
+      "A plain single-column layout is the easiest kind for screening software to read.",
+      "No format can promise to pass an employer's screening. Each employer sets up their own software.",
+    ],
+    sections: [
+      {
+        id: "why-pdf-text",
+        heading: "Why the text inside the PDF matters",
+        paragraphs: [
+          "Many employers run resumes through software before a person reads them. That software needs to pull the words out of your file. A PDF that holds real text works. A PDF that is only a scan or a screenshot holds a picture, and the words may not be read at all.",
+          "A quick test: open your PDF, try to select a line with your mouse and paste it into a notes app. If the words come out, the text is real.",
+        ],
+      },
+      {
+        id: "layout",
+        heading: "Keep the layout simple",
+        paragraphs: ["Layout choices that make a resume harder for software to read:"],
+        bullets: [
+          "Tables and text boxes that split your content into pieces.",
+          "Two or three columns, which can scramble the reading order.",
+          "Photos, icons and graphics that carry information.",
+          "Unusual fonts that may not embed properly.",
+        ],
+      },
+      {
+        id: "save-steps",
+        heading: "Save the PDF from the print box",
+        paragraphs: [
+          "If you build your resume in a browser, the print box is a simple way to get a PDF with real text. The steps in the Vaslix resume maker are:",
+        ],
+        bullets: [
+          "Press Download PDF so your browser opens its print box.",
+          "Choose Save as PDF as the printer.",
+          "Set Margins to None.",
+          "Untick Headers and footers, so no date, page title or web address prints on your resume.",
+        ],
+      },
+      {
+        id: "check",
+        heading: "A short check before you apply",
+        paragraphs: ["Run these four checks on the saved file:"],
+        bullets: [
+          "Select and copy a few lines. Do the words come out in the right order?",
+          "Is your name and contact line plain text near the top?",
+          "Does every section have a clear heading, such as Experience and Education?",
+          "Are the keywords from the job post that are true for you actually in the resume?",
+        ],
+      },
+      {
+        id: "free-tool",
+        heading: "Build and save it free",
+        paragraphs: [
+          "The Vaslix resume maker has 10 templates. All of them are single column, use standard fonts and real text, with no tables, photos or graphics. It also has a keyword finder: paste a job post and it lists the skills and repeated terms the post asks for, so you can check that the ones true for you appear in your resume.",
+          "It is free, with no sign-up. What you type is saved only in your browser. The keyword finder catches common skill words and can miss niche ones, so read the job post yourself too.",
+          "Be clear about what it cannot do. No template can guarantee passing any employer's screening, and the tool does not promise interviews or job offers. Only add skills you really have, and read every line before you send it.",
+        ],
+      },
+    ],
+    cta: { label: "Make your resume free", href: "https://resume.vaslix.com/" },
+  },
 ];
