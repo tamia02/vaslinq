@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "gemini-api-durable-caching-december-2026", date: "2026-12-04", source: "Google",
+    title: "Gemini API durable caching: what changed for Gemini 4 developers?",
+    summary: "Google’s December 4 release notes say Gemini 4 models can retain evicted implicit cache prefixes in encrypted SSD storage for up to 12 hours, with no extra storage fee. Projects with an approved zero-data-retention exception remain on in-memory caching. Separately, the December 3 preview lets supported Gemini 4 conversations update instructions and function tools without invalidating the prompt cache.",
+    takeaway: "Our take: review retention settings before sending business documents to an API. Measure cache hits and real request costs rather than assuming a maximum retention window guarantees savings, and test instruction changes before using the preview in a customer workflow.",
+    url: "https://aistudio.google.com/docs/changelog#12-04-2026",
+  },
+  {
+    slug: "sierra-codex-internal-platform-case-study-december-2026", date: "2026-12-04", source: "OpenAI",
+    title: "How Sierra used Codex for an internal AI platform and permission controls",
+    summary: "OpenAI published a customer case study describing Sierra’s internal AI platform, Pinecone, built around the Codex app server. Sierra’s engineer reports completing a role-based access overhaul in two days, compared with his estimate of at least a quarter without Codex. This is a customer-reported example, not an independent benchmark or a guaranteed timeline for other teams.",
+    takeaway: "Our take: reuse established infrastructure where it fits, but keep people responsible for the permission model and rollout. Check who can access each data source, test denied-access scenarios and review changes before employees depend on an internal agent.",
+    url: "https://openai.com/business/customer-stories/sierra-internal-ai-codex/",
+  },
+  {
     slug: "openai-joint-post-quantum-cryptography-december-2026", date: "2026-12-02", source: "OpenAI / Joint statement",
     title: "OpenAI and seven tech companies back faster post-quantum security migration",
     summary: "A joint statement published by OpenAI calls for organizations to accelerate adoption of NIST post-quantum cryptography standards. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle support the US government guidance and say they are helping implement the transition. This is a security migration call, not a new AI product announcement.",
