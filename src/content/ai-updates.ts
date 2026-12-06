@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-anthropic-cryptography-migration-update-december-2026", date: "2026-12-05", source: "OpenAI / Joint statement",
+    title: "OpenAI and Anthropic cryptography update: what should businesses know?",
+    summary: "In a follow-up to the December 2 industry statement, OpenAI and Anthropic say research with unreleased models identified mathematical weaknesses in some existing cryptography. They say the findings are not an immediate public threat and do not affect NIST post-quantum standards. Both companies are accelerating their own migration to the first half of 2027, with critical systems moving earlier.",
+    takeaway: "Our take: use this update to request concrete migration plans from infrastructure providers, not to assume every encrypted service is broken. Prioritize long-lived sensitive data and test vendor-supported upgrades with security specialists before changing production systems.",
+    url: "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+  },
+  {
+    slug: "claude-enterprise-file-checks-beta-december-2026", date: "2026-12-04", source: "Anthropic",
+    title: "Claude Enterprise file checks: how does the new upload beta work?",
+    summary: "Anthropic added beta file checks to Inference hooks for Claude Enterprise. An organization’s endpoint can allow or deny covered uploads in claude.ai chats and classic projects using file details, content or Microsoft sensitivity labels before Claude stores the file. The feature is off by default and an organization Owner must enable it.",
+    takeaway: "Our take: if your team handles confidential documents, test the upload policy with both allowed and blocked examples before wider rollout. Confirm which upload paths are covered and who maintains the checking endpoint; a beta control should support, not replace, your broader data-handling policy.",
+    url: "https://claude.com/changelog/inference-hooks-check-uploaded-files",
+  },
+  {
     slug: "gemini-api-durable-caching-december-2026", date: "2026-12-04", source: "Google",
     title: "Gemini API durable caching: what changed for Gemini 4 developers?",
     summary: "Google’s December 4 release notes say Gemini 4 models can retain evicted implicit cache prefixes in encrypted SSD storage for up to 12 hours, with no extra storage fee. Projects with an approved zero-data-retention exception remain on in-memory caching. Separately, the December 3 preview lets supported Gemini 4 conversations update instructions and function tools without invalidating the prompt cache.",
