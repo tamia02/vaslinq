@@ -189,4 +189,68 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Make your resume free", href: "https://resume.vaslix.com/" },
   },
+  {
+    slug: "how-long-should-a-resume-be",
+    title: "How long should a resume be? The one-page rule and when to break it",
+    category: "Careers",
+    excerpt: "One page fits most resumes. Here is the simple rule for freshers and experienced professionals, what to cut when you run over, and what deserves the space.",
+    description:
+      "How long a resume should be: the one-page rule for freshers, when two pages make sense, what to cut, what to keep, and a free resume maker with 10 templates and no sign-up.",
+    published: "2026-12-06",
+    readMins: 4,
+    icon: "description",
+    takeaways: [
+      "One page fits most people with under ten years of experience. Freshers almost always need only one page.",
+      "Two pages are fine for long careers when every line is recent, relevant and provable.",
+      "No length rule wins an interview. Relevance decides; length only keeps the resume readable.",
+    ],
+    sections: [
+      {
+        id: "why-length",
+        heading: "Why length matters at all",
+        paragraphs: [
+          "A recruiter gives a resume a short first look, often well under a minute. A tight page makes the best lines easy to find. A long, padded resume buries them.",
+          "Screening software does not reject a resume for being two pages. Length is a human problem: it decides how quickly a person can see why you fit the role.",
+        ],
+      },
+      {
+        id: "the-rule",
+        heading: "The simple rule",
+        paragraphs: [
+          "If you are a fresher or have under ten years of experience, aim for one page. Most resumes fit this group, and one page forces you to keep only what helps this application.",
+          "Use two pages only when the career is long and the second page is as strong as the first: leadership roles, a long project list, or publications the job actually asks for. If page two holds filler, cut the filler instead.",
+        ],
+      },
+      {
+        id: "what-to-cut",
+        heading: "What to cut when you run over",
+        paragraphs: ["These take space and rarely help:"],
+        bullets: [
+          "Roles or projects from many years ago that no longer match the work you want.",
+          "The line about references being available on request. It is assumed.",
+          "An objective paragraph that only says you are hardworking and motivated.",
+          "Your full postal address. City and email are enough.",
+          "School marks once you have a degree and real work to show.",
+          "Duties repeated under every role. Say each thing once, where it fits best.",
+        ],
+      },
+      {
+        id: "what-to-keep",
+        heading: "What earns its space",
+        paragraphs: [
+          "Keep recent and relevant work, and say what changed because you were there. Numbers help: sales closed, tickets resolved, money saved, time cut.",
+          "Keep the skills the job post asks for that are true for you. The Vaslix resume maker has a keyword finder: paste the job post and it lists the skills and repeated terms in it, so you can check your resume mentions the ones you genuinely have.",
+        ],
+      },
+      {
+        id: "free-tool",
+        heading: "Rebuild it tight, free",
+        paragraphs: [
+          "The Vaslix resume maker has 10 single-column templates with standard fonts and real, selectable text, so a one-page layout stays clean instead of cramped. It is free, needs no sign-up, and what you type is saved only in your browser.",
+          "What it does not do: it cannot decide what matters in your career, and no template or length can promise an interview. Cut honestly, keep only what you can back up, and read every line before you send it.",
+        ],
+      },
+    ],
+    cta: { label: "Make your resume free", href: "https://resume.vaslix.com/" },
+  },
 ];
