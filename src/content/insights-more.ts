@@ -253,4 +253,69 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Make your resume free", href: "https://resume.vaslix.com/" },
   },
+  {
+    slug: "find-keywords-in-job-description",
+    title: "How to find the keywords in a job description (and use them honestly)",
+    category: "Free tools",
+    excerpt: "Job posts hide the exact words screeners and software look for. Here is how to pull them out in minutes and check your resume against them, free.",
+    description:
+      "How to find the keywords in a job description: read for must-haves, repeated terms and tool names, or paste the post into a free keyword finder and check your resume against the list.",
+    published: "2026-12-07",
+    readMins: 4,
+    icon: "manage_search",
+    takeaways: [
+      "The skills and repeated terms in a job post are the keywords your resume gets checked against, by software and by busy recruiters.",
+      "You can find them by reading closely, or paste the whole post into a keyword finder and get the list in seconds.",
+      "Use only the keywords that are true for you, in your own sentences. Copy-pasting the job post backfires.",
+    ],
+    sections: [
+      {
+        id: "why-keywords",
+        heading: "Software and recruiters scan for the same words",
+        paragraphs: [
+          "Most companies that collect applications online use software to sort them, and the people who read resumes after that spend seconds on the first pass. Both are looking for the same thing: does this resume mention the skills, tools and experience the job post asks for?",
+          "That is what people mean by resume keywords. They are not magic. They are simply the words of the job post: the skills it lists, the tools it names, the qualifications it repeats. If those words are true for you and your resume never says them, you can be filtered out before anyone reads a line.",
+        ],
+      },
+      {
+        id: "find-by-hand",
+        heading: "How to spot the keywords by reading",
+        paragraphs: [
+          "You can do this with a careful read. Open the job post and look for:",
+        ],
+        bullets: [
+          "The must-haves. Words near \"required\", \"must have\" or \"minimum\" carry the most weight.",
+          "Repeated terms. A skill mentioned three times matters more than one mentioned once.",
+          "Named tools, languages and certifications. These are exact-match words, so use the same spelling the post uses.",
+          "The job title itself and its close synonyms. If the post says \"customer support associate\" and your resume only says \"client servicing\", both of you mean the same thing and neither of you can tell.",
+          "The nice-to-haves. Words near \"preferred\" or \"a plus\" are worth including only if they are true for you.",
+        ],
+      },
+      {
+        id: "faster-way",
+        heading: "The faster way: paste the post into a keyword finder",
+        paragraphs: [
+          "Reading by hand works, but it is slow when you apply to many jobs. The Vaslix resume maker has a keyword finder built in: paste the full job post and it lists the skills and repeated terms it finds, so you can see at a glance what the post emphasizes.",
+          "It runs entirely in your browser, it is free, and it needs no sign-up. The job post you paste is not uploaded anywhere.",
+        ],
+      },
+      {
+        id: "use-honestly",
+        heading: "Use the keywords without stuffing",
+        paragraphs: [
+          "Take the list and check it against your resume. Where a keyword is true for you, make sure it appears in your own sentences: in your summary, your skills list, or next to the role where you actually used it. Same meaning, same words.",
+          "Two things not to do. First, never claim a skill you do not have; a keyword that gets you an interview you cannot survive costs more than it earns. Second, skip the old tricks, like pasting the whole job post into the resume in white text. Modern screening software strips formatting, recruiters have seen it for years, and it reads exactly like what it is.",
+        ],
+      },
+      {
+        id: "limits",
+        heading: "What keywords cannot do",
+        paragraphs: [
+          "Keywords get your resume read. They do not get you the job. Once a person opens it, the substance has to hold: what you did, where, and what changed because you were there.",
+          "So match honestly, then spend your real effort on the lines that prove the keywords true. No tool, including ours, can promise an interview, and you should be suspicious of any that does.",
+        ],
+      },
+    ],
+    cta: { label: "Try the keyword finder free", href: "https://resume.vaslix.com/" },
+  },
 ];
