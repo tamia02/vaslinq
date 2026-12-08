@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-tag-read-only-github-december-2026", date: "2026-12-07", source: "Anthropic",
+    title: "Claude Tag read-only GitHub access: what can teams do from Slack?",
+    summary: "Anthropic added a repository-level read-only option for Claude Tag on Team and Enterprise plans. Admins can let people in Slack ask how a GitHub codebase works without granting changes through that permission. The announcement notes that Claude cannot push changes or open pull requests unless another grant allows it, so existing access still matters.",
+    takeaway: "Our take: start repository assistants with the narrowest access your support or sales team needs. Review all grants together, test a denied write action and check which Slack channels can request code information before expanding access.",
+    url: "https://claude.com/changelog/claude-tag-read-only-github-access",
+  },
+  {
     slug: "openai-anthropic-cryptography-migration-update-december-2026", date: "2026-12-05", source: "OpenAI / Joint statement",
     title: "OpenAI and Anthropic cryptography update: what should businesses know?",
     summary: "In a follow-up to the December 2 industry statement, OpenAI and Anthropic say research with unreleased models identified mathematical weaknesses in some existing cryptography. They say the findings are not an immediate public threat and do not affect NIST post-quantum standards. Both companies are accelerating their own migration to the first half of 2027, with critical systems moving earlier.",
