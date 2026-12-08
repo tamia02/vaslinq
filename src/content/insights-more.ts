@@ -318,4 +318,59 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Try the keyword finder free", href: "https://resume.vaslix.com/" },
   },
+  {
+    slug: "free-resume-builders-2027-what-free-means",
+    title: "Free resume builders in 2027: what \"free\" actually means",
+    category: "Free tools",
+    excerpt: "Some resume builders are free to start, free with a watermark, or free until the download button. Here is how to tell which is which before you spend an hour in one.",
+    description:
+      "Free resume builder can mean four different things: free to start, free with a watermark, free with an account, or fully free. A short checklist to tell them apart in 2027, and where Vaslix fits.",
+    published: "2026-12-08",
+    readMins: 4,
+    icon: "description",
+    takeaways: [
+      "\u201cFree resume builder\u201d covers everything from fully free tools to trials that renew at $25.95 every four weeks. The pricing page, not the homepage, tells you which one you are on.",
+      "Before you spend an hour building, check three things: can you download without paying, is there a watermark, and do you need an account.",
+      "Vaslix Resume Maker is fully free with no sign-up at any step; your information stays in your browser.",
+    ],
+    sections: [
+      {
+        id: "four-kinds-of-free",
+        heading: "\u201cFree\u201d means at least four different things",
+        paragraphs: [
+          "Search for a free resume builder and you will find tools using the word for very different deals. Some are free to start: you can type your whole resume in, and the paywall appears at the download button. Some are free with a catch: the PDF carries the builder\u2019s logo or watermark. Some are free with an account: genuinely no charge, but you register first, and the free tier keeps one resume while paid plans keep several. And a few are simply free.",
+          "None of these are scams, except the ones that hide it. But they cost you different things: money, a branded resume, your email address, or nothing at all. Knowing which deal you are taking before you invest an hour is the whole game.",
+        ],
+      },
+      {
+        id: "check-before-you-build",
+        heading: "Three things to check before you spend an hour",
+        paragraphs: [
+          "You can find all three answers on the builder\u2019s pricing page in about a minute. It is worth the minute.",
+        ],
+        bullets: [
+          "Can you download the PDF without paying? Look for the words on the pricing page, not the homepage. \u201cStart for free\u201d often means the download is paid. As of December 2026, one well-known builder shows a 14-day trial at $5.95 that renews at $25.95 every four weeks.",
+          "Is there a watermark? Some free tiers stamp the builder\u2019s brand on the file you send to employers.",
+          "Do you need an account, and at which step? Some tools let you build first and ask at download. A very few ask for nothing at all.",
+        ],
+      },
+      {
+        id: "where-vaslix-fits",
+        heading: "Where our own tool fits",
+        paragraphs: [
+          "Full disclosure: we make one of these tools, so read this paragraph the way you would read any maker talking about itself. The Vaslix resume maker is free, all of it, with no sign-up at any step including the PDF download. It offers ten single-column templates, exports a PDF with real selectable text, and includes a keyword finder that reads a pasted job post. Your information stays in your browser; it is not uploaded to a server.",
+          "If you want to check us against others, we published a short comparative review of five free resume builders on Zenodo, the CERN research repository, with the method and sources listed: doi.org/10.5281/zenodo.24948859. It covers what each tool\u2019s own site says about its free tier, and it names its conflict of interest on the first page.",
+        ],
+      },
+      {
+        id: "which-one-to-pick",
+        heading: "Picking the right kind of free for you",
+        paragraphs: [
+          "If you prefer open-source software, Reactive Resume is free and open source with PDF and Word export. If you are comfortable registering and want a polished editor, FlowCV\u2019s free plan keeps one resume forever with no watermark. If you want to build and download without creating any account, that is the gap our tool was built to fill.",
+          "Whatever you pick, the builder only formats the document. What gets you the interview is still the substance: what you did, where, and what changed because you were there.",
+        ],
+      },
+    ],
+    cta: { label: "Build your resume free", href: "https://resume.vaslix.com/" },
+  },
 ];
