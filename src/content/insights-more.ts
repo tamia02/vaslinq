@@ -373,4 +373,136 @@ export const MORE_ARTICLES: Article[] = [
     ],
     cta: { label: "Build your resume free", href: "https://resume.vaslix.com/" },
   },
+  {
+    "slug": "resume-hiring-job-market-statistics-2027",
+    "title": "Resume, Hiring and Job Market Statistics for 2027 (With Sources)",
+    "category": "Free tools",
+    "excerpt": "12 verified numbers on resumes, applicant tracking systems, hiring, freelancing and the job market in India and the US, each with a question, a one-line answer and a link to the original source.",
+    "description": "Resume length, ATS use, recruiter screening time, US job openings and India youth unemployment: 12 statistics from original sources like MoSPI, BLS, Criteria and Jobscan, each with a link.",
+    "published": "2026-12-08",
+    "readMins": 6,
+    "icon": "query_stats",
+    "takeaways": [
+      "Almost every large US employer uses an applicant tracking system: 97.4% of the Fortune 500 in 2026, by Jobscan's count.",
+      "Hiring professionals are split on resume length: 53% say two pages, 43% say one.",
+      "In India, youth unemployment was 9.9% in 2025, and 25.0% of people aged 15 to 29 were not in work, school or training."
+    ],
+    "sections": [
+      {
+        "id": "how-we-built-this",
+        "heading": "How we built this page",
+        "paragraphs": [
+          "Every number below comes from the original publisher: a government statistics office, a company filing or a named study. We opened each source and read the figure there. We did not copy it from another roundup. Where a source sells a product, or the data is old, we say so. If we could not verify a number at its source, we left it out.",
+          "We update this page when sources publish new data. Last checked: December 8, 2026. If you spot a number that has changed, tell us at tasmiya@vaslix.com."
+        ]
+      },
+      {
+        "id": "stat-1",
+        "heading": "How long do recruiters spend on a resume at first glance?",
+        "paragraphs": [
+          "7.4 seconds on the first screen, in the 2018 update of an eye-tracking study.",
+          "The Ladders eye-tracking study measured the average initial screen at 7.4 seconds in 2018, up from 6 seconds in the earlier study. It is the most-quoted number on this topic and it is now several years old, so treat it as a sense of scale, not a current average. Source: [The Ladders, Eye-Tracking Study 2018](https://www.theladders.com/static/images/basicSite/pdfs/TheLadders-EyeTracking-StudyC2.pdf)."
+        ]
+      },
+      {
+        "id": "stat-2",
+        "heading": "What share of Fortune 500 companies use an applicant tracking system?",
+        "paragraphs": [
+          "97.4%, or 487 of 500, in 2026.",
+          "Jobscan checked the career pages of every company on the Fortune 500 list and detected an ATS for 487 of 500. The other 13 may use an in-house system. Jobscan's own count has stayed between 97% and 99% since 2018. Source: [Jobscan, 2026 ATS Usage Report](https://www.jobscan.co/blog/fortune-500-use-applicant-tracking-systems/)."
+        ]
+      },
+      {
+        "id": "stat-3",
+        "heading": "How many pages should a resume be?",
+        "paragraphs": [
+          "53% of hiring professionals say two pages in most cases; 43% say one.",
+          "In Criteria's 2024 survey, 4% said more than two pages. Our own take on what this means for you is in [how long a resume should be](https://www.vaslix.com/insights/how-long-should-a-resume-be). Source: [Criteria Corp, 2024-25 Benchmark Report](https://www.criteriacorp.com/files/Criteria-Research-2024-2025BenchmarkReport.pdf)."
+        ]
+      },
+      {
+        "id": "stat-4",
+        "heading": "Do recruiters prefer two-page resumes over one-page resumes?",
+        "paragraphs": [
+          "In one simulation, 2.3 times as often, and 1.4 times as often for entry-level roles.",
+          "ResumeGo had 482 recruiters, hiring managers, HR staff and executives screen resumes in a hiring simulation. They chose 5,375 two-page resumes out of 7,712 selections. ResumeGo sells resume writing, and this was a simulation, so read it as one data point. Source: [ResumeGo, one or two page resumes study](https://www.resumego.net/research/one-or-two-page-resumes/)."
+        ]
+      },
+      {
+        "id": "stat-5",
+        "heading": "How many job openings are there in the US right now?",
+        "paragraphs": [
+          "7.7 million in October 2026.",
+          "The US Bureau of Labor Statistics reported 7.7 million job openings, 5.4 million hires and 3.3 million quits for October 2026. That page updates every month, so it may show a newer month when you open it. Source: [US Bureau of Labor Statistics, JOLTS](https://www.bls.gov/news.release/jolts.nr0.htm)."
+        ]
+      },
+      {
+        "id": "stat-6",
+        "heading": "How many Americans freelance?",
+        "paragraphs": [
+          "64 million in 2023, which Upwork put at 38% of the US workforce.",
+          "This comes from Upwork's Freelance Forward 2023 survey of 3,000 US working adults, run by Edelman Data & Intelligence. Upwork sells to freelancers and clients, so the number reflects its own definition of freelancing. Source: [Upwork Inc., Freelance Forward 2023](https://investors.upwork.com/news-releases/news-release-details/upwork-study-finds-64-million-americans-freelanced-2023-adding)."
+        ]
+      },
+      {
+        "id": "stat-7",
+        "heading": "What share of people in India are in the labour force?",
+        "paragraphs": [
+          "59.3% of people aged 15 and above in 2025, unchanged from 2024.",
+          "The figure is the labour force participation rate in usual status (ps+ss). It was 79.1% for men and 40.0% for women. The worker population ratio was 57.4%. Source: [MoSPI, Annual Report PLFS 2025 (press note)](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf)."
+        ]
+      },
+      {
+        "id": "stat-8",
+        "heading": "What is the youth unemployment rate in India?",
+        "paragraphs": [
+          "9.9% for ages 15 to 29 in 2025, down from 10.3% in 2024.",
+          "It was 8.3% for rural youth and 13.6% for urban youth. If you are a student or fresher looking for a first job, our guide to a [resume with no work experience](https://www.vaslix.com/insights/resume-for-freshers-no-work-experience) is for you. Source: [MoSPI, Annual Report PLFS 2025 (press note)](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf)."
+        ]
+      },
+      {
+        "id": "stat-9",
+        "heading": "How many young people in India are not in work, school or training?",
+        "paragraphs": [
+          "25.0% of people aged 15 to 29 in 2025.",
+          "The survey puts the share not in employment, education or training at 21.0% for ages 15 to 24 and 25.0% for ages 15 to 29. Only 5.0% of people aged 15 to 29 reported formal vocational or technical training. Source: [MoSPI, Annual Report PLFS 2025 (press note)](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf)."
+        ]
+      },
+      {
+        "id": "stat-10",
+        "heading": "What is the unemployment rate for educated people in India?",
+        "paragraphs": [
+          "6.5% for people with secondary education or above in 2025, down from 7.0%.",
+          "The same report gives an overall unemployment rate of 3.1% for people aged 15 and above. Unemployment is higher among the educated than the overall rate, which is one reason a clear resume matters at the start of a career. Source: [MoSPI, Annual Report PLFS 2025 (press note)](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf)."
+        ]
+      },
+      {
+        "id": "stat-11",
+        "heading": "How employable are Indian graduates?",
+        "paragraphs": [
+          "54.81% of test takers were rated employable in 2025, up from 51.25% in 2024.",
+          "The India Skills Report 2025 reports an employability rate of 54.81%, up from 50.3% in 2023. It is based on candidates who took the Global Employability Test (over 6.5 lakh) and a hiring-intent survey of over 1,000 companies, so it describes test takers, not every graduate. Source: [Wheebox (ETS), India Skills Report 2025](https://www.in.ets.org/content/dam/ets-india/pdfs/ISR_Report_2025.pdf)."
+        ]
+      },
+      {
+        "id": "stat-12",
+        "heading": "How big is freelance and gig work in India?",
+        "paragraphs": [
+          "12 to 15 million freelancers today, and a gig workforce that is 16% of India's workforce.",
+          "The CII ETS India Skills Report 2026 projects freelance workers will reach 23.5 million by 2029-30. It puts the broader gig economy at nearly 60 million workers today. Our [freelancer invoice guide](https://www.vaslix.com/insights/freelancer-invoice-india-gst-fields) covers the paperwork side. Source: [CII Skills, India Skills Report 2026](https://ciiskills.in/blog/gig-workforce-is-projected-to-reach-24-million-by-2030-india-skills-report-2026)."
+        ]
+      },
+      {
+        "id": "use-the-numbers",
+        "heading": "What to do with these numbers",
+        "paragraphs": [
+          "If you are writing a resume now, the practical takeaways are small. Keep it readable, use text an ATS can read, and match the words in the job post. Our free tools do this without a sign-up: the [keyword finder](https://resume.vaslix.com/) shows which words from a job post your resume is missing, and the resume maker saves a plain PDF. Nothing here guarantees interviews or ATS results."
+        ]
+      }
+    ],
+    "cta": {
+      "label": "Build your resume free",
+      "href": "https://resume.vaslix.com/"
+    }
+  },
 ];
