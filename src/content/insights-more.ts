@@ -505,4 +505,100 @@ export const MORE_ARTICLES: Article[] = [
       "href": "https://resume.vaslix.com/"
     }
   },
+  {
+    "slug": "what-to-put-on-a-resume-with-no-experience",
+    "title": "What to Put on a Resume With No Experience: A Student Guide for 2027",
+    "category": "Free tools",
+    "excerpt": "A section-by-section guide for students and freshers: what to put on a resume when you have no job experience, from coursework and projects to skills, and what to leave out.",
+    "description": "What to put on a resume with no experience: education first, projects, coursework, volunteering, activities and skills matched to the job post. A student guide with a free resume builder, no sign-up.",
+    "published": "2026-12-09",
+    "readMins": 6,
+    "icon": "school",
+    "takeaways": [
+      "No job experience does not mean an empty resume. Education, projects, coursework, volunteering and activities all count.",
+      "Put your strongest section first. For most students that is education, not a blank work history.",
+      "Match your skills and project words to the job post. Never invent experience to fill the page."
+    ],
+    "sections": [
+      {
+        "id": "you-have-more-than-you-think",
+        "heading": "No experience does not mean nothing to say",
+        "paragraphs": [
+          "Most students write their first resume before their first job. Recruiters hiring for entry-level roles and internships know this. They are not looking for a work history you do not have. They are looking for signs you can learn, finish things and work with other people.",
+          "You already have material: your degree, your courses, class and personal projects, competitions, clubs, volunteering, and any part-time or family work. The sections below show what to put where, in the order that works for a student resume."
+        ]
+      },
+      {
+        "id": "contact-and-summary",
+        "heading": "Start with your details and two lines about you",
+        "paragraphs": [
+          "At the top: your name, phone number, email, city, and a link to your LinkedIn, GitHub or portfolio if you have one that is up to date. Use an email address you actually check, and keep it plain.",
+          "Under that, write a two or three line objective. Say what you are studying, what you are looking for, and one thing you bring. For example: \"Final-year B.Com student looking for an accounting internship. Comfortable with Excel and Tally from coursework and a college fest finance team.\" Skip lines like \"hardworking and passionate\". They take space and say nothing specific."
+        ],
+        "bullets": [
+          "Name, phone, email, city.",
+          "A link to your work or profile, only if it is current.",
+          "A two or three line objective that names your study, your target role and one concrete strength."
+        ]
+      },
+      {
+        "id": "education-first",
+        "heading": "Make education your main section",
+        "paragraphs": [
+          "With no work history, education goes first. List your degree or current course, the institution, and your years. Add your percentage or CGPA if it is strong. If it is not, leave it out; you are not required to show it.",
+          "Then add two or three relevant courses or subjects under the degree, chosen for the job you want. Applying for a data internship? Name your statistics and programming courses. This is how coursework does the work that a job title would do for someone older."
+        ]
+      },
+      {
+        "id": "projects",
+        "heading": "Turn projects into experience",
+        "paragraphs": [
+          "Class projects, final-year projects, hackathon entries and personal builds are the closest thing you have to work experience, so treat them like jobs. Give each one a name, your role, the dates, and two or three bullets.",
+          "Write bullets the way working people do: what you did, how, and what came of it. \"Built an attendance tracker in Python used by 40 classmates\" says far more than \"worked on a Python project\". Numbers help wherever they are real: team size, users, marks, rankings.",
+          "If you have never built anything outside class, start now. One small finished project, even a simple one, gives this section something real."
+        ],
+        "bullets": [
+          "Name the project and your role in it.",
+          "Two or three bullets: what you did, how, and the result.",
+          "Real numbers only: users, team size, marks, rankings."
+        ]
+      },
+      {
+        "id": "activities-and-volunteering",
+        "heading": "Count activities, volunteering and part-time work",
+        "paragraphs": [
+          "Volunteering, NSS or club work, organising a college event, playing a sport seriously, tutoring juniors, helping in a family shop: all of it shows reliability and effort. A section called \"Activities\" or \"Volunteering\" is a normal part of a student resume.",
+          "Describe these like work. \"Handled registrations for a 300-person college fest\" is experience, even though nobody paid you. If you did part-time or freelance work of any kind, it belongs on the resume under a work or experience heading, with dates."
+        ]
+      },
+      {
+        "id": "skills-matched-to-the-job",
+        "heading": "List skills the job post actually asks for",
+        "paragraphs": [
+          "A skills section works when it matches the role. Read the job post, note the skills and tools it names, and list the ones you genuinely have, split into groups like technical skills, tools and languages.",
+          "Our guide on [finding keywords in a job description](https://www.vaslix.com/insights/find-keywords-in-job-description) shows how to pull those words out, and the free [keyword finder](https://resume.vaslix.com/) checks which of them your resume is missing. Only list what you could discuss in an interview. A long list of half-known tools gets found out in the first ten minutes."
+        ]
+      },
+      {
+        "id": "what-to-leave-out",
+        "heading": "What to leave out",
+        "paragraphs": [
+          "Do not pad. No invented jobs, no inflated titles, no skills you cannot back up. Entry-level screening is short, and a claim that falls apart in one question costs you the interview.",
+          "Skip a photo unless the employer asks, skip personal details like date of birth or marital status, and keep it to one page. Hiring professionals are split on length, but for a student resume one page is the safe choice; the numbers are in our [resume statistics page](https://www.vaslix.com/insights/resume-hiring-job-market-statistics-2027). For more on length, see [how long a resume should be](https://www.vaslix.com/insights/how-long-should-a-resume-be)."
+        ]
+      },
+      {
+        "id": "build-it-free",
+        "heading": "Put it together for free",
+        "paragraphs": [
+          "Open the [free resume builder](https://resume.vaslix.com/), pick one of the 10 single-column templates, and fill in the sections above. The builder saves a clean PDF with selectable text and no watermark, which is what applicant tracking systems read best; why that matters is in [how to save a resume as an ATS-readable PDF](https://www.vaslix.com/insights/save-resume-as-pdf-ats-readable).",
+          "There is no sign-up and nothing is uploaded; your details stay in your browser. If you want a fuller walkthrough of the same ground, our [resume for freshers with no work experience](https://www.vaslix.com/insights/resume-for-freshers-no-work-experience) goes step by step. A clean format helps, but what gets you the interview is still what you put in the sections."
+        ]
+      }
+    ],
+    "cta": {
+      "label": "Build your resume free",
+      "href": "https://resume.vaslix.com/"
+    }
+  }
 ];
