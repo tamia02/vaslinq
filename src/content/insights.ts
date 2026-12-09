@@ -314,7 +314,7 @@ export const ARTICLES: Article[] = [
         heading: "Put the strongest section first",
         paragraphs: [
           "With no work history, lead with projects or internships instead of a long education block. Keep education short: degree, college, year.",
-          "Keep it to one page and one column. Plain layouts are easier to read for people and for any software that reads text from the page.",
+          "Keep it to one page and one column. Plain layouts are easier to read for people and for any software that reads text from the page. If you are not sure whether yours should be one page or two, read our guide on [how long a resume should be](https://www.vaslix.com/insights/how-long-should-a-resume-be).",
         ],
       },
       {
@@ -330,7 +330,7 @@ export const ARTICLES: Article[] = [
         heading: "Check your resume against the job post",
         paragraphs: [
           "Different job posts name different skills. After writing your base resume, compare it with each post you apply to and see which of its skills your resume already mentions.",
-          "The free Vaslix Resume Job Match Helper does this word matching in your browser. It shows which job terms your resume covers, which bullets look weak, and can suggest rewrites for up to five bullets using a free AI model. The AI can get details wrong, so read every line and delete anything untrue. The tool says plainly that it is a rough guide and does not guarantee interviews.",
+          "The free [Vaslix Resume Job Match Helper](https://resume.vaslix.com/) does this word matching in your browser. It shows which job terms your resume covers, which bullets look weak, and can suggest rewrites for up to five bullets using a free AI model. The AI can get details wrong, so read every line and delete anything untrue. The tool says plainly that it is a rough guide and does not guarantee interviews.",
           "The tool says nothing is stored by Vaslix. It also advises removing your phone number, address and email from what you paste in.",
         ],
       },
