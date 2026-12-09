@@ -181,7 +181,7 @@ export const MORE_ARTICLES: Article[] = [
         id: "free-tool",
         heading: "Build and save it free",
         paragraphs: [
-          "The Vaslix resume maker has 10 templates. All of them are single column, use standard fonts and real text, with no tables, photos or graphics. It also has a keyword finder: paste a job post and it lists the skills and repeated terms the post asks for, so you can check that the ones true for you appear in your resume.",
+          "The [Vaslix resume maker](https://resume.vaslix.com/) has 10 templates. All of them are single column, use standard fonts and real text, with no tables, photos or graphics. It also has a keyword finder: paste a job post and it lists the skills and repeated terms the post asks for, so you can check that the ones true for you appear in your resume.",
           "It is free, with no sign-up. What you type is saved only in your browser. The keyword finder catches common skill words and can miss niche ones, so read the job post yourself too.",
           "Be clear about what it cannot do. No template can guarantee passing any employer's screening, and the tool does not promise interviews or job offers. Only add skills you really have, and read every line before you send it.",
         ],
@@ -246,7 +246,7 @@ export const MORE_ARTICLES: Article[] = [
         id: "free-tool",
         heading: "Rebuild it tight, free",
         paragraphs: [
-          "The Vaslix resume maker has 10 single-column templates with standard fonts and real, selectable text, so a one-page layout stays clean instead of cramped. It is free, needs no sign-up, and what you type is saved only in your browser.",
+          "The [Vaslix resume maker](https://resume.vaslix.com/) has 10 single-column templates with standard fonts and real, selectable text, so a one-page layout stays clean instead of cramped. It is free, needs no sign-up, and what you type is saved only in your browser.",
           "What it does not do: it cannot decide what matters in your career, and no template or length can promise an interview. Cut honestly, keep only what you can back up, and read every line before you send it.",
         ],
       },
@@ -295,7 +295,7 @@ export const MORE_ARTICLES: Article[] = [
         id: "faster-way",
         heading: "The faster way: paste the post into a keyword finder",
         paragraphs: [
-          "Reading by hand works, but it is slow when you apply to many jobs. The Vaslix resume maker has a keyword finder built in: paste the full job post and it lists the skills and repeated terms it finds, so you can see at a glance what the post emphasizes.",
+          "Reading by hand works, but it is slow when you apply to many jobs. The Vaslix resume maker has a [keyword finder](https://resume.vaslix.com/) built in: paste the full job post and it lists the skills and repeated terms it finds, so you can see at a glance what the post emphasizes.",
           "It runs entirely in your browser, it is free, and it needs no sign-up. The job post you paste is not uploaded anywhere.",
         ],
       },
