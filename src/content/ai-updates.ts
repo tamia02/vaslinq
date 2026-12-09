@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "google-nano-banana-3-image-editing-december-2026", date: "2026-12-08", source: "Google DeepMind",
+    title: "Nano Banana 3: what is new in Google’s image editing model?",
+    summary: "Google introduced Nano Banana 3 with more precise object editing, transparent backgrounds and improved consistency across repeated edits. The announcement describes separating visuals into editable layers and adjusting individual elements while preserving the scene. Rollout spans Gemini and developer or creative tools, with specific capabilities varying by product.",
+    takeaway: "Our take: test it on a small set of real product images or campaign assets. Check text, brand colors, product details and transparency before publishing; a convincing generated picture still needs someone to verify that it represents what your business actually sells.",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+  },
+  {
+    slug: "claude-intuit-quickbooks-plugin-december-2026", date: "2026-12-08", source: "Anthropic",
+    title: "Intuit QuickBooks in Claude: who can use the new plugin?",
+    summary: "Anthropic announced an Intuit QuickBooks plugin for tasks including transaction categorization, account reconciliation and bill management. Its December 8 announcement lists availability on all Claude plans in the US, on web and desktop. Approval settings matter: some configurations allow changes in QuickBooks without asking first. This announcement does not establish availability in India.",
+    takeaway: "Our take: confirm regional access and review write permissions before connecting business records. Begin with reports or a small reviewed task, keep an audit trail and have the person responsible for your accounts check changes before relying on automated bookkeeping.",
+    url: "https://claude.com/changelog/intuit-quickbooks-in-claude",
+  },
+  {
     slug: "claude-tag-read-only-github-december-2026", date: "2026-12-07", source: "Anthropic",
     title: "Claude Tag read-only GitHub access: what can teams do from Slack?",
     summary: "Anthropic added a repository-level read-only option for Claude Tag on Team and Enterprise plans. Admins can let people in Slack ask how a GitHub codebase works without granting changes through that permission. The announcement notes that Claude cannot push changes or open pull requests unless another grant allows it, so existing access still matters.",
