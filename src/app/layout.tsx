@@ -45,6 +45,11 @@ export const metadata: Metadata = {
     images: ["/og.png"],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+  },
 };
 
 // Runs before paint: skip the intro curtain for visitors who already saw it
