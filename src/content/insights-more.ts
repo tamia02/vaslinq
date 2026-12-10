@@ -592,6 +592,7 @@ export const MORE_ARTICLES: Article[] = [
         "heading": "Put it together for free",
         "paragraphs": [
           "Open the [free resume builder](https://resume.vaslix.com/), pick one of the 10 single-column templates, and fill in the sections above. The builder saves a clean PDF with selectable text and no watermark, which is what applicant tracking systems read best; why that matters is in [how to save a resume as an ATS-readable PDF](https://www.vaslix.com/insights/save-resume-as-pdf-ats-readable).",
+          "If you are a student with no work history, our [resume builder for students](https://resume.vaslix.com/resume-builder-for-students/) walks through three worked examples and offers a free sample resume PDF and an editable template.",
           "There is no sign-up and nothing is uploaded; your details stay in your browser. If you want a fuller walkthrough of the same ground, our [resume for freshers with no work experience](https://www.vaslix.com/insights/resume-for-freshers-no-work-experience) goes step by step. A clean format helps, but what gets you the interview is still what you put in the sections."
         ]
       }
