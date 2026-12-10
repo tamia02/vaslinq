@@ -338,6 +338,7 @@ export const ARTICLES: Article[] = [
         id: "before-you-send",
         heading: "Before you send it",
         paragraphs: [
+          "If you have no work history at all, start from the [student resume builder](https://resume.vaslix.com/resume-builder-for-students/): it shows three worked student examples, a sample PDF and an editable template.",
           "Read it once out loud. Fix spelling, make the dates consistent and save it as a PDF. Then send a version that fits the job, not one copy to everyone.",
         ],
         bullets: [
