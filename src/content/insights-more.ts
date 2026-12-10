@@ -600,5 +600,133 @@ export const MORE_ARTICLES: Article[] = [
       "label": "Build your resume free",
       "href": "https://resume.vaslix.com/"
     }
+  },
+{
+  "slug": "how-to-list-college-projects-on-resume",
+  "title": "No Work Experience? How to Turn College Projects Into Resume Bullets",
+  "category": "Free tools",
+  "excerpt": "Your college projects can do the job a work history does, if you describe them properly. Here is where to put them, a simple bullet formula, five worked examples, and the mistakes that make a project read as filler.",
+  "description": "How to list college projects on a resume: where they go, a bullet formula that works, five worked examples across fields, group-project honesty, and a free resume maker with no sign-up.",
+  "published": "2026-12-10",
+  "readMins": 7,
+  "icon": "assignment",
+  "takeaways": [
+    "College projects can carry the weight a work section carries, but only when each one is written as a result, not as a topic.",
+    "One line with what you built, the tools you used and something real about the outcome beats a paragraph describing the assignment.",
+    "Describe group work honestly and only what you did. Invented numbers and borrowed credit are the fastest way to lose an interview."
+  ],
+  "sections": [
+    {
+      "id": "why-projects-count",
+      "heading": "Why projects do the work of experience",
+      "paragraphs": [
+        "A recruiter reading a student resume is not checking for a job you have not had yet. They are looking for evidence that you can finish something, use the tools the role needs, and work with other people. A college project is exactly that evidence, if it is written so a stranger can see it.",
+        "The problem is how most students write them. \"Worked on a website project\" names an activity. It tells the reader nothing about what you can do. The same project, written as \"Built a four-page site for a college club in HTML and CSS, used by about 60 members\", gives a stranger something to judge.",
+        "This guide covers where projects belong, how to write them, and how to keep them honest. For the wider picture of a first resume, our [guide to what to put on a resume with no experience](https://www.vaslix.com/insights/what-to-put-on-a-resume-with-no-experience) covers the other sections."
+      ]
+    },
+    {
+      "id": "when-they-belong",
+      "heading": "When a project belongs on your resume",
+      "paragraphs": [
+        "Not every project earns space. A resume for a student is usually one page, so every line has a cost. A project belongs when it shows something the job asks for, or when it is the only proof you have of a skill you are claiming."
+      ],
+      "bullets": [
+        "It uses tools or methods named in the job post: a language, a spreadsheet, a design tool, a research method.",
+        "It has an outcome you can describe: users, marks, a competition placing, a club that adopted it, a process that got faster.",
+        "It is recent enough to talk about in an interview without straining to remember it.",
+        "It shows work you did, not a group's work you watched happen."
+      ]
+    },
+    {
+      "id": "where-to-put-them",
+      "heading": "Where college projects go on the page",
+      "paragraphs": [
+        "For a student with no job history, put a Projects section directly under Education, or above Education if your projects are stronger than your degree for this role. Order is a judgement call: lead with whichever section makes the better case for the job you are applying to.",
+        "Each entry needs four things: a name, your role if it was a team, the dates, and one to three bullets. Keep the name plain and specific (\"Attendance tracker for a 40-student class\" rather than \"Minor Project II\"). If the project is online, link it in the name.",
+        "Keep the whole resume to one page while you are a student. If you are unsure whether yours has grown too long, our guide on [how long a resume should be](https://www.vaslix.com/insights/how-long-should-a-resume-be) has the short version of the rule."
+      ]
+    },
+    {
+      "id": "the-formula",
+      "heading": "A simple formula for a project bullet",
+      "paragraphs": [
+        "Write each bullet as: what you built, with what, and what came of it. That is it. You do not need a clever verb, and you should avoid the empty ones (\"worked on\", \"was responsible for\", \"helped with\").",
+        "Start with a verb that describes the action: built, analysed, designed, tested, organised, wrote, automated, presented. Then name the tool or method. Then add the outcome, with a number only if the number is true."
+      ],
+      "bullets": [
+        "Weak: Worked on a machine learning project.",
+        "Better: Built a classifier in Python that sorted 500 survey responses into three categories, cutting manual coding time for the team.",
+        "Weak: Made posters for a college fest.",
+        "Better: Designed 12 posters and a 40-page sponsor deck for a college fest in Canva and Illustrator, used across the club's social accounts.",
+        "Weak: Did a data analysis project on sales.",
+        "Better: Analysed two years of a family shop's sales in Excel, found the three products with the thinnest margins, and recommended a price change the shop adopted."
+      ]
+    },
+    {
+      "id": "five-examples",
+      "heading": "Five worked examples across different fields",
+      "paragraphs": [
+        "The five bullets below are illustrations, not real candidates, and the numbers are placeholders. Copy the shape, then replace every detail with something true from your own work."
+      ],
+      "bullets": [
+        "Software: Built a library seat-booking page in React and Node for a college library, handling about 120 bookings a week during exams, with a simple admin view for the librarian.",
+        "Marketing: Ran a three-week Instagram campaign for a college society, wrote 14 posts and tracked reach in the platform's own insights, and grew followers from 300 to about 900.",
+        "Data analysis: Cleaned and analysed a public transport dataset of 20,000 trips in Python and pandas, and presented three findings on peak-hour gaps to a class panel.",
+        "Graphic design: Rebuilt a local coaching centre's admission flyer and a four-page brochure, and the centre used the new set for its next intake without changes.",
+        "Business or operations: Mapped a small shop's order process, found that two steps were repeated by different people, and proposed a single checklist that the owner adopted."
+      ]
+    },
+    {
+      "id": "group-projects",
+      "heading": "Group projects: say what you did",
+      "paragraphs": [
+        "Most college projects are team projects, and most students either claim the whole thing or write nothing. Both lose you the point of the section. Write your part, and say it was a team where that matters.",
+        "\"As part of a four-person team, built the data-cleaning script and wrote the results section of the final report\" is honest, specific and still impressive. If you were the lead, say what you led: coordination, review, the parts you owned.",
+        "Expect the interview to test this. Anyone can claim a team's outcome, so interviewers ask what you personally did, what broke, and what you would change. If the answer is thin, the resume line has done you more harm than good."
+      ]
+    },
+    {
+      "id": "match-the-job",
+      "heading": "Match project wording to the job post",
+      "paragraphs": [
+        "A project only helps if the reader can see it connects to their job. Before you send an application, read the post and note the tools, methods and words it repeats. Then check that your project bullets use the same words where they are true.",
+        "If the post says \"stakeholder communication\" and your project involved presenting to a panel, that is the same thing and worth saying in their words. If it says \"SQL\" and you used spreadsheets, do not write SQL. Our guide on [finding the keywords in a job description](https://www.vaslix.com/insights/find-keywords-in-job-description) shows how to pull that list out in a few minutes.",
+        "Keep a master resume with every project and bullet you might use, then cut a version per application. One page, tailored, always beats one page sent everywhere."
+      ]
+    },
+    {
+      "id": "no-projects",
+      "heading": "What if you have no projects yet",
+      "paragraphs": [
+        "You do not need an impressive project. You need a finished one. A small thing you completed and can explain is worth more than an ambitious thing you started and abandoned.",
+        "Pick something tied to the jobs you want and keep it small enough to finish in a weekend: a spreadsheet that answers a real question, a simple page for a club or family business, a cleaned dataset with three findings, a redesigned flyer that someone actually used.",
+        "Coursework counts too. A lab report, a survey you designed, a case study you wrote: if it has a method and a result, it can be written as a project bullet."
+      ]
+    },
+    {
+      "id": "build-and-download",
+      "heading": "Build the resume and download it free",
+      "paragraphs": [
+        "The [Vaslix resume maker](https://resume.vaslix.com/) has 10 single-column templates with standard fonts and real, selectable text, plus a keyword finder: paste a job post and it lists the skills and repeated terms in it, so you can check your project bullets mention the ones you genuinely have.",
+        "It is free, with no sign-up and no watermark. What you type stays in your browser. The PDF comes from your browser's print box, so save it from there and check the file after: the steps are in our guide on [saving a resume as a PDF that screening software can read](https://www.vaslix.com/insights/save-resume-as-pdf-ats-readable).",
+        "What it cannot do: it will not write your projects for you, and no template or keyword list can promise an interview. Only describe work you actually did, and read every line before you send it."
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Questions students ask",
+      "paragraphs": [
+        "How many projects should I list? Two or three strong ones. If you have five, keep the three closest to the job and mention the rest in one line, or leave them out.",
+        "Should I include a project I did not finish? Only if what you finished is useful and you can describe it without overclaiming. Say what exists, not what was planned.",
+        "Do school projects count? Yes, if they are the closest evidence you have. Label them so the reader knows the level: school, college, personal.",
+        "Can I list a project from a course I took online? Yes. Say where it came from and what you built, and do not describe it as work experience."
+      ]
+    }
+  ],
+  "cta": {
+    "label": "Build your resume free",
+    "href": "https://resume.vaslix.com/"
   }
+}
 ];
