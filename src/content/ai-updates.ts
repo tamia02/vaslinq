@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-async-tools-december-2026", date: "2026-12-09", source: "Anthropic",
+    title: "Claude async tools: how can agents keep working during slow tasks?",
+    summary: "Anthropic announced asynchronous tools that let an application report a tool as still running and deliver its final result later, while Claude continues other work. The feature is generally available on the Messages API and in public beta on Claude Managed Agents, with Claude Opus 4.8 and newer models. Batch requests and some organizations or platforms are excluded.",
+    takeaway: "Our take: use this pattern for independent work such as parallel lookups or reports, but keep dependent actions waiting for verified results. Give each job a clear identifier, timeout and failure path, and avoid retrying an action that could create duplicate bookings or payments.",
+    url: "https://claude.com/changelog/async-tools-keep-claude-working",
+  },
+  {
     slug: "google-nano-banana-3-image-editing-december-2026", date: "2026-12-08", source: "Google DeepMind",
     title: "Nano Banana 3: what is new in Google’s image editing model?",
     summary: "Google introduced Nano Banana 3 with more precise object editing, transparent backgrounds and improved consistency across repeated edits. The announcement describes separating visuals into editable layers and adjusting individual elements while preserving the scene. Rollout spans Gemini and developer or creative tools, with specific capabilities varying by product.",
