@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-duet-research-preview-ends-december-2026", date: "2026-12-10", source: "Anthropic",
+    title: "Claude Duet leaves research preview: who can use the proactive agent?",
+    summary: "Anthropic opened Claude Duet without a waitlist for Pro, Max, Ultra and Team subscribers, with regional exclusions for the EEA, UK and Switzerland. The agent can monitor connected email and calendars and pick up tasks proactively. Team access switches on December 17 unless owners enable it earlier or keep it off. Anthropic says important actions usually require approval, but scheduled tasks may run without another prompt.",
+    takeaway: "Our take: begin with a narrow briefing or reminder workflow before connecting sensitive business systems. Review app permissions and scheduled tasks, and confirm which actions need approval so an assistant’s proactive behavior matches your team’s expectations.",
+    url: "https://claude.com/changelog/claude-duet-out-of-research-preview",
+  },
+  {
     slug: "claude-async-tools-december-2026", date: "2026-12-09", source: "Anthropic",
     title: "Claude async tools: how can agents keep working during slow tasks?",
     summary: "Anthropic announced asynchronous tools that let an application report a tool as still running and deliver its final result later, while Claude continues other work. The feature is generally available on the Messages API and in public beta on Claude Managed Agents, with Claude Opus 4.8 and newer models. Batch requests and some organizations or platforms are excluded.",
