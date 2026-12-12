@@ -2,6 +2,120 @@ import type { Article } from "./insights";
 
 export const MORE_ARTICLES: Article[] = [
   {
+      "slug": "cold-email-that-gets-a-reply",
+      "title": "Cold email that gets a reply: the one line most drafts are missing",
+      "category": "Free tools",
+      "excerpt": "Most cold emails fail before the pitch, because nothing in them proves the sender picked this person for a real reason. Here is the shape that gets replies, the lines the law expects, and how to draft one free in your browser.",
+      "description": "How to write a cold outreach email that gets a reply: lead with one honest, specific observation, keep the body short, use a plain subject line, send two follow-ups, and include the identity and opt-out lines marketing email rules require. Free browser tool, no sign-up.",
+      "published": "2026-12-12",
+      "readMins": 7,
+      "icon": "mail",
+      "takeaways": [
+            "A cold email gets a reply when the first two lines prove you chose this person for a real, checkable reason.",
+            "Keep the body to four short parts: who you are, what you noticed, what changes for them, and one clear ask.",
+    "Marketing email rules in many countries expect your real identity, a postal address and a working opt-out. Short does not exempt you.",
+    "Send two follow-ups, then stop. A third and fourth rarely change the answer."
+  ],
+  "sections": [
+    {
+      "id": "what-competes",
+      "heading": "What your email is actually competing with",
+      "paragraphs": [
+        "A cold email is not competing with other cold emails. It is competing with the twelve other things in that inbox that are more urgent than you: a supplier, a client, a bill, a colleague who needs an answer in ten minutes.",
+        "That changes what the email has to do. It does not need to be persuasive in the abstract. It needs to survive the two seconds before someone decides whether this is worth reading now. Those two seconds are decided almost entirely by the first two lines, and by whether the reader believes you know who they are.",
+        "So the question is not 'how do I sound professional'. It is 'what can I say in two lines that only makes sense because I looked at this specific person's work'."
+      ]
+    },
+    {
+      "id": "the-observation",
+      "heading": "Start with one honest observation",
+      "paragraphs": [
+        "The line most drafts are missing is a real observation about the recipient. Not a compliment, not a guess about their problems, and not a sentence that would work for any other company with the name swapped.",
+        "An observation is something you saw and can point to: a page on their site that has no prices on it, a service they list that has no example of the work, a job posting that has been open for two months, a blog that stopped in the spring, a product page whose demo link goes nowhere.",
+        "It has to be true when you write it. If you claim you read their latest report and you did not, the reply you get will be short and it will be the last one. If you cannot find anything specific, that is information too: either you have not looked properly, or this is not a good prospect today.",
+        "One observation is enough. Three reads as research performed on the reader rather than interest in them."
+      ]
+    },
+    {
+      "id": "the-shape",
+      "heading": "The shape of a first email that gets read",
+      "paragraphs": [
+        "Four parts, in this order, in as few words as each part needs.",
+        "Who you are, in one line. Not a job title paragraph: what you do and who you do it for, in the words a person would use out loud.",
+        "What you noticed, in one or two sentences, specific enough that they know it came from their own site or their own posting.",
+        "What changes for them, in one sentence, and only if you can say it without inventing a result. If the honest version is 'I do not know yet', say what you would need to find out instead.",
+        "One ask, small and concrete. A reply, a yes to a fifteen-minute call, or permission to send one example. Not a calendar link, a price list and a proposal in the same breath.",
+        "That is the whole email. Most first emails that get replies are under 150 words, because there is nothing left to say once those four parts are in."
+      ]
+    },
+    {
+      "id": "subject",
+      "heading": "Subject lines: plain beats clever",
+      "paragraphs": [
+        "The subject line has one job: get the first line read. Clever subject lines compete with the reader's memory of every other clever subject line they have deleted this week.",
+        "Plain and specific works better than clever and vague. Say what the email is about, in the reader's language, without urgency you have not earned: 'your pricing page', 'the analytics role you posted', 'your Shopify checkout'. Lowercase is fine. Emoji is not.",
+        "Avoid anything that looks automated: no 'Quick question', no 'Following up', no 'Partnership opportunity', and nothing with a first name filled in twice. Those phrases are the ones people have learned to skip."
+      ]
+    },
+    {
+      "id": "follow-ups",
+      "heading": "Follow-ups: two, then stop",
+      "paragraphs": [
+        "Most replies to cold email do not come from the first email. They come from the second, because the first arrived on a bad day.",
+        "Send one follow-up three or four working days later, in the same thread, adding something rather than repeating: a worked example, a link to the thing you mentioned, or one more observation you did not include.",
+        "Send a second follow-up about a week after that, short, and give them an easy exit: 'If this is not a priority, tell me and I will stop.' Then stop. A fourth and fifth message does not usually change the answer, and it does change what the person thinks of you.",
+        "Keep the follow-ups in the same thread. Starting a new thread for each nudge makes the sender look like a sequence and the recipient's inbox look messy."
+      ]
+    },
+    {
+      "id": "legal",
+      "heading": "The lines people forget, and the rules that expect them",
+      "paragraphs": [
+        "Commercial email rules in many countries, including CAN-SPAM in the United States, expect the sender to include a real identity, a physical postal address, and a working way to opt out of future messages. The rules do not exempt short emails, and they do not exempt emails that were written by hand.",
+        "Practically that means: your real name or business name, a real reply-to address, a postal address you can receive mail at, and one sentence saying they can reply 'stop' and you will not write again. It costs one line and it is the difference between a professional email and a liability.",
+        "Rules differ by country and by whether the recipient is a business or an individual, and India's rules are not identical to the American ones. If you send at volume, or to consumers rather than businesses, check the current rule for the country you are sending into. This article is a description of what good cold email usually includes, not legal advice."
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "heading": "What to leave out",
+      "paragraphs": [
+        "Attachments in a first email. They make the message look like work, they trip spam filters, and nobody asked for the file yet.",
+        "Invented proof. 'We helped a client increase revenue by 300%' is a claim a stranger cannot check and will not believe. One real, small, specific result, or none.",
+        "Fake personalisation: 'I loved your recent post about leadership' with no post named. Anyone who writes cold email has seen that sentence, and it does the opposite of what it is meant to do.",
+        "Long paragraphs on a phone. Four lines is the limit before a paragraph becomes a wall.",
+        "Pricing in the first email unless you were asked for it. It answers a question the reader has not asked yet, and it closes the conversation before it starts."
+      ]
+    },
+    {
+      "id": "write-it",
+      "heading": "Draft it free in the browser",
+      "paragraphs": [
+        "The [Vaslix outreach email drafter](https://outreach.vaslix.com/) takes the parts above and lays them into a short first email plus optional follow-ups you can copy. You fill in one honest observation about the prospect, one line on what you do, the outcome for them, and an optional proof point that must be real.",
+        "Be clear about what it does. It places your own words into a fixed template. It does not write or invent anything for you, and it does not send email. You review and edit every line, then copy it into your own mail app.",
+        "It is free and needs no sign-up, and what you type is saved only in that browser on your device. It also puts your sender details into the signature block, which is where the identity, address and opt-out lines belong.",
+        "If you are writing to a business about a project, the next document after a reply is usually a proposal. Our [free website design proposal template](https://www.vaslix.com/insights/website-design-proposal-template) shows one filled in end to end, including the exclusions and payment terms that keep a small project from growing."
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Questions about cold email",
+      "paragraphs": [
+        "How many emails should I send a week? Fewer than you think, if each one needs a real observation. Ten emails that each took five minutes to research will usually beat a hundred sent from a list.",
+        "Should I use an email finder and send to a role address? A role address such as info@ is fine for a small business. If you cannot find a real person and a real reason, the observation is the thing you are missing, not the address.",
+        "Do open rates tell me anything? Less than they used to. Many mail apps now load images automatically or block them, so opens are an unreliable signal. Judge by replies and by whether the right people answer.",
+        "What if they say no? Thank them in one line and stop. A no today is often a yes in eight months, and the person who was gracious about a no is the one who gets remembered.",
+        "Can I write this by hand without the tool? Yes, and you should be able to. The tool is a template and a checklist, not a substitute for having something true to say."
+      ]
+    }
+  ],
+  "cta": {
+    "label": "Draft a cold email free",
+    "href": "https://outreach.vaslix.com/"
+  }
+},
+
+  {
     slug: "freelancer-invoice-india-gst-fields",
     title: "A freelancer invoice for India: the fields to fill, GST or not",
     category: "Free tools",
