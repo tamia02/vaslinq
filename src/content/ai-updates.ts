@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-status-request-based-uptime-december-2026", date: "2026-12-11", source: "Anthropic",
+    title: "Claude status page changes: how is request-based uptime measured?",
+    summary: "Anthropic is rolling out uptime reporting based on successful requests in five-minute windows, rather than only posted incidents. Figures are separated by Claude API model class, claude.ai and Claude Code. Server errors, including 529, count as failures; client errors such as 429 are excluded. Incident-based figures remain available, and customer SLAs are unchanged.",
+    takeaway: "Our take: compare the provider’s status with your own application logs. Track rate limits, retries and completed customer tasks separately, because a healthy aggregate status does not guarantee that a particular business workflow succeeded.",
+    url: "https://claude.com/changelog/status-page-uptime-from-requests",
+  },
+  {
     slug: "claude-duet-research-preview-ends-december-2026", date: "2026-12-10", source: "Anthropic",
     title: "Claude Duet leaves research preview: who can use the proactive agent?",
     summary: "Anthropic opened Claude Duet without a waitlist for Pro, Max, Ultra and Team subscribers, with regional exclusions for the EEA, UK and Switzerland. The agent can monitor connected email and calendars and pick up tasks proactively. Team access switches on December 17 unless owners enable it earlier or keep it off. Anthropic says important actions usually require approval, but scheduled tasks may run without another prompt.",
