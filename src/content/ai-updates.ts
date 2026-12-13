@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-gpt-6-3-astra-release-december-2026", date: "2026-12-11", source: "OpenAI",
+    title: "GPT-6.3 Astra: what changed for coding, design and video analysis?",
+    summary: "OpenAI introduced GPT-6.3 Astra with improvements to coding, visual design and analysis, alongside native audio and video understanding. Official release notes describe staged access for eligible ChatGPT accounts and availability in the API; Codex users can select the model where enabled. Availability and supported features depend on the product, account and deployment, so a release announcement does not mean every workspace has access immediately.",
+    takeaway: "Our take: compare the new model on an existing business task before changing a production workflow. For websites, test mobile layouts and real interactions; for audio or video analysis, check the result against the recording rather than treating a confident summary as verification.",
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+  },
+  {
     slug: "claude-status-request-based-uptime-december-2026", date: "2026-12-11", source: "Anthropic",
     title: "Claude status page changes: how is request-based uptime measured?",
     summary: "Anthropic is rolling out uptime reporting based on successful requests in five-minute windows, rather than only posted incidents. Figures are separated by Claude API model class, claude.ai and Claude Code. Server errors, including 529, count as failures; client errors such as 429 are excluded. Incident-based figures remain available, and customer SLAs are unchanged.",
