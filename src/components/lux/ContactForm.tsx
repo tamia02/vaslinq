@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { EMAIL } from "./links";
 import Link from "next/link";
 
-const WA_NUMBER = "919453283929";
+const WA_NUMBER = "919236793349";
 
 // Delivers the brief over WhatsApp (instant, always reaches the team) with the
 // details pre-filled. Email is offered as a secondary route.
