@@ -10,7 +10,7 @@ export default function ContactLinks() {
         { icon: "alternate_email", k: "Founder email", v: PERSONAL_EMAIL, href: `mailto:${PERSONAL_EMAIL}` },
         { icon: "call", k: "Call us", v: BUSINESS.phoneDisplay, href: `tel:${BUSINESS.phone.replace(/-/g, "")}` },
         { icon: "calendar_month", k: "Schedule a call", v: "Quick discovery call", href: CALENDLY },
-        { icon: "chat", k: "WhatsApp", v: "+91 94532 83929", href: WHATSAPP },
+        { icon: "chat", k: "WhatsApp", v: "+91 92367 93349", href: WHATSAPP },
       ].map((c, i) => (
         <FadeIn as="li" key={c.k} delay={i * 80}>
           <a
