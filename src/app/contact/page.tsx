@@ -8,7 +8,7 @@ import FadeIn from "@/components/lux/FadeIn";
 
 export const metadata: Metadata = {
   title: "Contact Vaslix in Kanpur, Uttar Pradesh",
-  description: "Contact Kanpur-based Vaslix for website design, custom software and AI automation. Call +91 94532 83929 or book a discovery call to discuss your project.",
+  description: "Contact Kanpur-based Vaslix for website design, custom software and AI automation. Call +91 92367 93349 or book a discovery call to discuss your project.",
   alternates: { canonical: "https://www.vaslix.com/contact" },
 };
 
