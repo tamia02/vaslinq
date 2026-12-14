@@ -9,8 +9,8 @@ export const BUSINESS = {
   tagline: "Website Design, Software Development & AI Automation in Kanpur",
   email: "tasmiya@vaslix.com",
   personalEmail: "tasmiyasiddiqui457@gmail.com",
-  phone: "+91-9453283929",
-  phoneDisplay: "+91 94532 83929",
+  phone: "+91-9236793349",
+  phoneDisplay: "+91 92367 93349",
   founder: "Tasmiya Siddiqui",
   udyamRegistration: "UDYAM-UP-43-0193139",
   address: {
