@@ -102,3 +102,10 @@ export default function ToolsPage() {
     </>
   );
 }
+
+// The student resume builder belongs in the same group as the resume maker above.
+GROUPS.find((g) => g.title === "Careers")?.tools.push({
+    name: "Resume Builder for Students",
+    href: "https://resume.vaslix.com/resume-builder-for-students/",
+    desc: "A guided start for students and freshers with no work experience: education, projects and skills first, then a clean single-column PDF. Free, no account needed.",
+});
