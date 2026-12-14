@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-code-vscode-terminal-context-december-2026", date: "2026-12-13", source: "Anthropic",
+    title: "Claude Code in VS Code: can it explain terminal build errors directly?",
+    summary: "Anthropic’s VS Code extension can now look up recent integrated-terminal commands and their output, as well as open file tabs, without users pasting that context into a prompt. Lookup approval depends on the permission mode; rules can require approval or disable terminal and tab access. The announcement excludes some setups, including third-party providers and configurations with telemetry off.",
+    takeaway: "Our take: this can shorten debugging handoffs, but terminal output may contain customer data or credentials. Review access settings, keep secrets out of logs and confirm a proposed fix with the project’s build or tests before applying it to a live business site.",
+    url: "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+  },
+  {
     slug: "openai-gpt-6-3-astra-release-december-2026", date: "2026-12-11", source: "OpenAI",
     title: "GPT-6.3 Astra: what changed for coding, design and video analysis?",
     summary: "OpenAI introduced GPT-6.3 Astra with improvements to coding, visual design and analysis, alongside native audio and video understanding. Official release notes describe staged access for eligible ChatGPT accounts and availability in the API; Codex users can select the model where enabled. Availability and supported features depend on the product, account and deployment, so a release announcement does not mean every workspace has access immediately.",
