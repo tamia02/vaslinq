@@ -357,3 +357,6 @@ export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug
 
 import { MORE_ARTICLES } from "./insights-more";
 ARTICLES.push(...MORE_ARTICLES);
+
+import { LATEST_ARTICLES } from "./insights-2026-12-14";
+ARTICLES.push(...LATEST_ARTICLES);
