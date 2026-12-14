@@ -1,5 +1,5 @@
 export const CALENDLY = "https://calendly.com/tasmiyasiddiqui457/quick-discovery-call";
-export const WHATSAPP = "https://wa.me/919453283929";
+export const WHATSAPP = "https://wa.me/919236793349";
 export const EMAIL = "tasmiya@vaslix.com";
 export const PERSONAL_EMAIL = "tasmiyasiddiqui457@gmail.com";
 
@@ -21,4 +21,3 @@ export const NAV: { href: string; label: string; badge?: string }[] = [
   { href: "/ai-updates", label: "AI Updates" },
   { href: "/contact", label: "Contact" },
 ];
-
