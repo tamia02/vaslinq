@@ -1,5 +1,23 @@
 export const AI_UPDATES = [
   {
+    "slug": "google-gemini-agent-rollout-december-2026",
+    "date": "2026-12-14",
+    "source": "Google",
+    "title": "Google Gemini agent: what can it do, and is it available in India?",
+    "summary": "Google introduced a free Agent tab that combines ongoing conversation with background tasks across connected apps and the web. Initial rollout covers the US, Canada, Australia and South Korea; India is not in this launch group. The agent can surface inbox and calendar updates, with approval for important actions such as messages and purchases. Separately, new Gemini Live agent capabilities are rolling out globally in more than 70 languages.",
+    "takeaway": "Our take: distinguish the new Agent rollout from existing Gemini features before planning a business workflow. Review connected-app access and approval controls, then test a low-risk task with someone checking the result.",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+  },
+  {
+    "slug": "openai-skydive-macos-computer-use-december-2026",
+    "date": "2026-12-14",
+    "source": "OpenAI",
+    "title": "OpenAI Skydive: who can use the new ChatGPT desktop computer assistant?",
+    "summary": "OpenAI launched Skydive in ChatGPT for macOS, letting users direct desktop actions by voice or text while watching and interrupting the work. Rollout includes Pro users outside the EEA, UK and Switzerland, and Business Premium users globally. Windows support is planned rather than available at launch. Skydive shares existing ChatGPT and Codex usage limits, and slow apps or websites can still delay tasks.",
+    "takeaway": "Our take: try a supervised, reversible desktop task first. Check the selected plan’s allowance and review sensitive actions yourself before using an assistant with customer records, payments or business communications.",
+    "url": "https://openai.com/index/meet-skydive/"
+  },
+  {
     slug: "claude-code-vscode-terminal-context-december-2026", date: "2026-12-13", source: "Anthropic",
     title: "Claude Code in VS Code: can it explain terminal build errors directly?",
     summary: "Anthropic’s VS Code extension can now look up recent integrated-terminal commands and their output, as well as open file tabs, without users pasting that context into a prompt. Lookup approval depends on the permission mode; rules can require approval or disable terminal and tab access. The announcement excludes some setups, including third-party providers and configurations with telemetry off.",
