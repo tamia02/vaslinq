@@ -6,7 +6,7 @@ export const LATEST_ARTICLES = [
     excerpt:
       "A career gap is not the problem. The silence around it is. Here is what to put on the page for the months you were not employed, and the one line that stops the question before it is asked.",
     description:
-      "How to show an employment gap on a resume without hiding it: what to write for each month, what to leave out, and one sentence that answers the question before it is asked.",
+      "How to show an employment gap on a resume without hiding it: what to write for each month, what to leave out, and the sentence that ends the question.",
     published: "2026-12-15",
     readMins: 7,
     icon: "work_history",
