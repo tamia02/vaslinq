@@ -5,7 +5,8 @@ import FadeIn from "@/components/lux/FadeIn";
 import RevealLines from "@/components/lux/motion/RevealLines";
 import CtaBand from "@/components/lux/sections/CtaBand";
 import ArticleToc from "@/components/lux/sections/ArticleToc";
-import ParallaxImage from "@/components/lux/sections/ParallaxImage";
+import { guideTopic } from "@/content/guideTopic";
+import GuideCover from "@/components/lux/GuideCover";
 import { ARTICLES, getArticle } from "@/content/insights";
 import { BUSINESS, SITE_URL } from "@/lib/site";
 
@@ -57,7 +58,7 @@ export default async function ArticlePage({ params }: Params) {
   const a = getArticle(slug);
   if (!a) notFound();
   const url = `${SITE_URL}/insights/${a.slug}`;
-  const related = ARTICLES.filter((x) => x.slug !== a.slug);
+  const related = ARTICLES.filter((x) => x.slug !== a.slug && guideTopic(x.slug) === guideTopic(a.slug)).slice(0,2);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -111,7 +112,7 @@ export default async function ArticlePage({ params }: Params) {
         </header>
 
         <FadeIn hero delay={300} className="mx-auto mt-10 max-w-6xl px-4 sm:px-8">
-          <ParallaxImage src={`/insights/${a.slug}.webp`} alt={a.title} priority className="aspect-[16/9] rounded-[28px] border border-white shadow-[0_30px_60px_-30px_rgba(58,34,199,0.45)] sm:rounded-[36px]" />
+          <div className="article-art entry-plate"><GuideCover slug={a.slug} /></div>
         </FadeIn>
 
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 sm:px-8 lg:grid-cols-12 lg:py-24">
@@ -180,13 +181,16 @@ export default async function ArticlePage({ params }: Params) {
 
       <section className="bg-paper py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
-          <p className="lux-eyebrow">Keep reading</p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 className="lux-eyebrow">Keep reading</h2>
+            <Link href="/insights" className="font-semibold text-violet">All guides ↗</Link>
+          </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {related.map((r, i) => (
               <FadeIn key={r.slug} delay={i * 80}>
                 <Link href={`/insights/${r.slug}`} className="lux-card group flex h-full flex-col overflow-hidden !bg-pearl sm:flex-row">
                   <div className="aspect-[16/9] overflow-hidden sm:aspect-auto sm:w-[45%]">
-                    <img src={`/insights/${r.slug}.webp`} alt={r.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <GuideCover slug={r.slug} />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-violet">{r.category}</span>

@@ -1,18 +1,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Stage3D from "@/components/lux/Stage3D";
+import PrismStage from "@/components/lux/PrismStage";
+import ServiceSculpture from "@/components/lux/ServiceSculpture";
+import "./studio.css";
 import FadeIn from "@/components/lux/FadeIn";
 import ContactForm from "@/components/lux/ContactForm";
-import TiltCard from "@/components/fx/TiltCard";
-import RevealLines from "@/components/lux/motion/RevealLines";
-import Magnetic from "@/components/lux/motion/Magnetic";
 import WorkShowcase from "@/components/lux/sections/WorkShowcase";
 import Showreel from "@/components/lux/sections/Showreel";
-import GlobalHello from "@/components/lux/sections/GlobalHello";
-import ClientStories from "@/components/lux/sections/ClientStories";
 import SectionHead from "@/components/lux/sections/SectionHead";
 import ContactLinks from "@/components/lux/sections/ContactLinks";
-import { CALENDLY } from "@/components/lux/links";
 import StepTabs, { type Step } from "@/components/lux/sections/StepTabs";
 import { MockCode, MockDashboard, MockShot } from "@/components/lux/demos/Mocks";
 
@@ -23,46 +19,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.vaslix.com" },
 };
 
-const CAPABILITIES = [
-  "Custom Software",
-  "SaaS Platforms",
-  "AI WhatsApp Agents",
-  "AI Voice Agents",
-  "CRM Automation",
-  "E-commerce Builds",
-  "Lead Generation",
-  "3D Web Experiences",
-];
-
 const PILLARS = [
   {
-    n: "01",
     href: "/software",
     title: "Custom Software & SaaS",
     cta: "Explore software",
-    icon: "deployed_code",
+    shape: "block",
     desc: "Websites, storefronts and software built for your business.",
-    points: ["SaaS & dashboards", "E-commerce", "3D websites"],
   },
   {
-    n: "02",
     href: "/ai-agents",
     title: "AI Chat & Voice Agents",
     cta: "Explore AI agents",
-    icon: "graphic_eq",
+    shape: "crystal",
     desc: "AI agents that answer enquiries and book appointments.",
-    points: ["WhatsApp AI", "Voice calling", "Website chatbot"],
   },
   {
-    n: "03",
     href: "/automation",
     title: "Business Automation",
     cta: "Explore automation",
-    icon: "account_tree",
+    shape: "ring",
     desc: "Connect your tools. Automate follow-ups and everyday tasks.",
-    points: ["CRM & pipelines", "Lead gen", "AI content"],
   },
-];
+] as const;
 
 const PROCESS: Step[] = [
   {
@@ -159,184 +138,71 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ─────────── Hero ─────────── */}
-      <section className="relative isolate pt-32 sm:pt-36 lg:min-h-[100svh] lg:pt-28">
-        <div aria-hidden="true" className="lux-halo -z-10" />
-        <div aria-hidden="true" className="lux-grid -z-10" />
-
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-6 sm:px-8 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <FadeIn hero>
-              <GlobalHello />
-            </FadeIn>
-            <RevealLines
-              hero
-              as="h1"
-              className="display mt-7 text-[clamp(44px,6.2vw,84px)] font-bold"
-              delay={0.1}
-              lines={[
-                <span key="loc" className="mb-4 block text-[15px] font-semibold tracking-[0.02em] text-violet sm:text-[16px]">
-                  Custom software · Websites · AI automation
-                </span>,
-                "Custom software",
-                "& AI that runs",
-                <span key="a" className="serif-accent text-[1.08em]">while you sleep.</span>,
-              ]}
-            />
-            <FadeIn hero delay={450}>
-              <p className="mt-6 max-w-lg text-[18px] leading-[1.65] text-ink-soft">
-                Websites, software and AI agents that make work simpler. Built around your business.
-              </p>
-            </FadeIn>
-            <FadeIn hero delay={550} className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Magnetic>
-                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary w-full sm:w-auto">
-                  Book a discovery call
-                  <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
-                </a>
-              </Magnetic>
-              <Link href="/work" className="lux-btn lux-btn-ghost">
-                View our work
-              </Link>
-            </FadeIn>
-            <FadeIn hero delay={650} className="mt-10">
-              <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-ink-mute">Trusted by founders &amp; brands</p>
-              <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-                {TRUSTED.map((n) => (
-                  <li key={n} className="text-[16px] font-bold tracking-[-0.02em] text-ink/70 transition-colors hover:text-violet">
-                    {n}
-                  </li>
-                ))}
-              </ul>
-            </FadeIn>
+      <section className="studio-hero" aria-labelledby="studio-heading">
+        <div className="studio-intro">
+          <div className="studio-copy">
+            <p className="studio-label">Design &amp; development studio</p>
+            <h1 id="studio-heading">Software &amp; AI<br />that work<br /><em>while you sleep.</em></h1>
+            <p className="studio-description">We build custom websites, software and AI agents that answer enquiries, book calls and keep sales moving.</p>
+            <div className="studio-actions">
+              <a href="#contact" aria-label="Start a project" className="lux-btn lux-btn-primary">
+                Start a project
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg>
+              </a>
+              <Link href="/work" className="lux-btn lux-btn-ghost">View our work</Link>
+            </div>
           </div>
-
-          <div className="relative order-first -mb-4 h-[300px] sm:h-[420px] lg:order-none lg:col-span-6 lg:mb-0 lg:h-[640px]">
-            <Stage3D
-              scene="hero"
-              shape="knot"
-              className="absolute inset-0 lg:-left-10 lg:-right-10"
-              label="Iridescent glass sculpture with orbiting spheres representing AI agents"
-            />
-            <FadeIn hero delay={900} className="absolute left-0 top-10 hidden sm:block">
-              <div className="lux-glass flex items-center gap-3 rounded-2xl px-4 py-3">
-                <span className="lux-icon !h-10 !w-10 !rounded-xl">
-                  <span className="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
-                </span>
-                <div>
-                  <div className="text-[13px] text-ink-mute">New lead</div>
-                  <div className="text-[15px] font-semibold">Qualified &amp; booked</div>
-                </div>
-              </div>
-            </FadeIn>
-            <FadeIn hero delay={1050} className="absolute bottom-12 right-2 hidden sm:block">
-              <div className="lux-glass flex items-center gap-3 rounded-2xl px-4 py-3">
-              
-  <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet opacity-60" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet" />
-                </span>
-                <div className="text-[14px] font-semibold">Voice agent · live call</div>
-              </div>
-            </FadeIn>
-          </div>
+          <PrismStage />
+        </div>
+        <div className="studio-clients">
+          <p>Selected clients</p>
+          <ul>{TRUSTED.map((name) => <li key={name}>{name}</li>)}</ul>
         </div>
       </section>
 
-      {/* ─────────── Capability marquee ─────────── */}
-      <section aria-label="Capabilities" className="border-y border-line bg-paper/60 py-7">
-        <div className="lux-marquee">
-          {[0, 1].map((k) => (
-            <ul key={k} className="lux-marquee-track" aria-hidden={k === 1}>
-              {CAPABILITIES.map((c) => (
-                <li key={c} className="flex items-center gap-4 whitespace-nowrap text-[17px] font-semibold tracking-[-0.01em] text-ink-soft">
-                  <span className="text-violet" aria-hidden="true">✦</span>
-                  {c}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-
-      {/* ─────────── Showreel ─────────── */}
-      <Showreel />
-
-      <section aria-labelledby="local-services" className="mx-auto max-w-6xl px-6 pt-20 sm:px-8">
-        <p className="lux-eyebrow">Based in Kanpur · Serving Uttar Pradesh</p>
-        <h2 id="local-services" className="mt-4 text-[clamp(28px,3.5vw,44px)] font-bold tracking-tight">Built in Kanpur. Working everywhere.</h2>
-        <p className="mt-5 max-w-3xl leading-relaxed text-ink-soft">Website design, software and AI automation for businesses in Kanpur and across Uttar Pradesh.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            { href: "/website-design-kanpur", title: "Website designer in Kanpur", text: "Business websites, storefronts and enquiry flows, built by a Kanpur-based studio." },
-            { href: "/software", title: "Software development in Kanpur", text: "Custom SaaS, dashboards and CRM systems for your business workflows." },
-            { href: "/website-design-uttar-pradesh", title: "Website design across Uttar Pradesh", text: "Remote discovery, design reviews and launches from our Kanpur base." },
-          ].map((service) => <Link key={service.href} href={service.href} className="lux-card p-6 transition-colors hover:border-violet"><h3 className="text-lg font-semibold">{service.title}</h3><span className="mt-4 block font-semibold text-violet">Explore service →</span></Link>)}
-        </div>
-      </section>
-
-      {/* ─────────── What we do ─────────── */}
-      <section id="services" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-28 sm:px-8 lg:py-36">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHead eyebrow="What we do" lines={["One studio.", <>Three ways we <span key="a" className="serif-accent">multiply</span> you.</>]} />
-          </div>
-          <FadeIn delay={100} className="lg:col-span-5">
-            <p className="text-[18px] leading-[1.65] text-ink-soft">
-              Choose what your business needs next.
-            </p>
-          </FadeIn>
-        </div>
-
-        <ul className="mt-16 grid gap-6 md:grid-cols-3">
+      <section id="services" className="studio-services mx-auto max-w-[1280px] scroll-mt-20 px-6 sm:px-8">
+        <SectionHead eyebrow="Services" lines={[<span key="services">What we <span className="serif-accent">build.</span></span>]} />
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {PILLARS.map((s, i) => (
             <FadeIn as="li" key={s.title} delay={i * 80} className="h-full">
-              <TiltCard max={5} className="lux-card group flex h-full flex-col p-8 sm:p-9">
-                <div className="flex items-start justify-between">
-                  <span className="lux-icon">
-                    <span className="material-symbols-outlined text-[28px]" aria-hidden="true">{s.icon}</span>
-                  </span>
-                  <span className="font-serif text-[28px] italic text-ink-mute/70">{s.n}</span>
-                </div>
-                <h3 className="mt-10 text-[24px] font-bold tracking-[-0.02em]">{s.title}</h3>
-                <p className="mt-3 flex-1 leading-[1.65] text-ink-mute">{s.desc}</p>
-
-                <Link href={s.href} className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-violet">
-                  {s.cta}
-                  <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
-                </Link>
-              </TiltCard>
+              <Link href={s.href} className="studio-service group">
+                <ServiceSculpture shape={s.shape} index={i} />
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <span>{s.cta} <span aria-hidden="true">↗</span></span>
+              </Link>
             </FadeIn>
           ))}
         </ul>
       </section>
 
-      {/* ─────────── Work (pinned horizontal rail) ─────────── */}
       <WorkShowcase />
-
-      {/* ─────────── Client stories ─────────── */}
-      <ClientStories />
+      <Showreel />
 
       {/* ─────────── Process ─────────── */}
-      <section className="mx-auto max-w-6xl px-6 pt-28 sm:px-8 lg:pt-36">
-        <SectionHead eyebrow="How we work" lines={["From first call", <>to <span key="a" className="serif-accent">live product.</span></>]} />
+      <section className="mx-auto max-w-6xl px-6 pt-20 sm:px-8 lg:pt-28">
+        <SectionHead eyebrow="How we work" lines={["From first call", <span key="launch">to <span className="serif-accent">live product.</span></span>]} />
         <FadeIn className="mt-14">
           <StepTabs steps={PROCESS} />
         </FadeIn>
       </section>
 
+      <section aria-labelledby="local-services" className="studio-local mx-auto max-w-6xl px-6 sm:px-8">
+        <div>
+          <p className="lux-eyebrow">Our studio</p>
+          <h2 id="local-services" className="display mt-4 text-[clamp(36px,4.6vw,60px)] font-bold">Based in <span className="serif-accent">Kanpur.</span></h2>
+          <p className="mt-4 text-lg text-ink-soft">Serving businesses across Uttar Pradesh and beyond.</p>
+        </div>
+        <div>
+          <Link href="/website-design-kanpur">Website designer in Kanpur</Link>
+          <Link href="/software">Software development in Kanpur</Link>
+          <Link href="/website-design-uttar-pradesh">Website design across Uttar Pradesh</Link>
+        </div>
+      </section>
+
       {/* ─────────── Free tools ─────────── */}
       <section id="free-tools" className="mx-auto max-w-6xl px-6 pt-28 sm:px-8 lg:pt-36">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionHead eyebrow="Free tools" lines={["Free tools,", <>no <span key="a" className="serif-accent">sign-up.</span></>]} />
-          </div>
-          <FadeIn delay={100} className="lg:col-span-5">
-            <p className="text-[18px] leading-[1.65] text-ink-soft">
-              Useful tools for your everyday work.
-            </p>
-          </FadeIn>
-        </div>
+        <SectionHead eyebrow="Free tools" lines={[<span key="tools">Tools for <span className="serif-accent">everyday work.</span></span>]} />
         <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FREE_TOOLS.slice(0, 3).map((tool, i) => (
             <FadeIn as="li" key={tool.href} delay={i * 60} className="h-full">
@@ -354,9 +220,9 @@ export default function Home() {
         <Link href="/tools" className="lux-btn lux-btn-ghost mt-8">View all free tools →</Link>
       </section>
 
-      <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-6xl px-6 pb-28 sm:px-8 lg:pb-36">
+      <section id="faq" aria-labelledby="faq-heading" className="pt-24 lg:pt-32 mx-auto max-w-6xl px-6 pb-28 sm:px-8 lg:pb-36">
         <p className="lux-eyebrow">Frequently asked questions</p>
-        <h2 id="faq-heading" className="display mt-4 text-[clamp(32px,4vw,52px)] font-bold">What should you know before we build?</h2>
+        <h2 id="faq-heading" className="display mt-4 text-[clamp(32px,4vw,52px)] font-bold">Before we get started</h2>
         <p className="mt-4 text-[14px] text-ink-mute">
           Last updated: <time dateTime="2026-11-21">21 November 2026</time>
         </p>
@@ -369,16 +235,15 @@ export default function Home() {
 
       {/* ─────────── Contact ─────────── */}
       <section id="contact" className="mx-auto max-w-6xl scroll-mt-28 px-6 pb-28 sm:px-8 lg:pb-36">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <div className="lg:col-span-5">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="contents lg:col-span-5 lg:block">
             <SectionHead
               eyebrow="Contact"
-              lines={["Let's build your", <span key="a" className="serif-accent">unfair advantage.</span>]}
-              sub="Tell us what you want to build."
+              lines={["Tell us about", <span key="a" className="serif-accent">your project.</span>]}
             />
             <ContactLinks />
           </div>
-          <FadeIn delay={100} className="lg:col-span-7">
+          <FadeIn delay={100} className="row-start-2 lg:row-start-auto lg:col-span-7">
             <ContactForm />
           </FadeIn>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
 import { EMAIL } from "./links";
 import Link from "next/link";
 
@@ -9,7 +9,6 @@ const WA_NUMBER = "919236793349";
 // Delivers the brief over WhatsApp (instant, always reaches the team) with the
 // details pre-filled. Email is offered as a secondary route.
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
 
   const compose = (form: HTMLFormElement) => {
     const data = new FormData(form);
@@ -22,8 +21,9 @@ export default function ContactForm() {
       "",
       `Name: ${name}`,
       `Email: ${email}`,
+      data.has("service") && `Interested in: ${data.getAll("service").join(", ")}`,
       company && `Company: ${company}`,
-      message && `\nWhat I want to automate:\n${message}`,
+      message && `\nProject details:\n${message}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -32,7 +32,6 @@ export default function ContactForm() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(compose(e.currentTarget))}`, "_blank", "noopener");
-    setSent(true);
   };
 
   const viaEmail = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -42,11 +41,18 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="lux-card p-7 sm:p-10">
-      <h3 className="text-2xl font-bold tracking-[-0.02em]">Request a strategy briefing</h3>
-      <p className="mt-2 text-ink-mute">Tell us where you&apos;re losing time. Your brief arrives straight on our WhatsApp.</p>
-
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="brief-form lux-card p-5 sm:p-10">
+      <h2 className="text-2xl font-bold tracking-[-0.03em]">Project enquiry</h2>
+      <fieldset className="brief-services">
+        <legend>I’m interested in</legend>
+        {["Website", "Software", "AI agents", "Automation"].map(option =>
+          <label key={option}>
+            <input type="checkbox" name="service" value={option} className="sr-only" />
+            <span>{option}</span>
+          </label>
+        )}
+      </fieldset>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="cf-name" className="text-[13px] font-semibold text-ink-soft">Full name</label>
           <input id="cf-name" name="name" required autoComplete="name" className="lux-field" placeholder="Jane Carter" />
@@ -57,23 +63,23 @@ export default function ContactForm() {
         </div>
         <div className="space-y-2 sm:col-span-2">
           <label htmlFor="cf-company" className="text-[13px] font-semibold text-ink-soft">Company</label>
-          <input id="cf-company" name="company" autoComplete="organization" className="lux-field" placeholder="Company name" />
+          <input id="cf-company" name="company" autoComplete="organization" className="lux-field" placeholder="Company name (optional)" />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <label htmlFor="cf-message" className="text-[13px] font-semibold text-ink-soft">What would you like to automate?</label>
-          <textarea id="cf-message" name="message" rows={4} className="lux-field resize-none" placeholder="e.g. qualify WhatsApp leads and book calls automatically" />
+          <label htmlFor="cf-message" className="text-[13px] font-semibold text-ink-soft">What would you like to build or automate?</label>
+          <textarea id="cf-message" name="message" rows={3} className="lux-field resize-y" placeholder="e.g. qualify WhatsApp leads and book calls automatically" />
         </div>
       </div>
 
       <p className="mt-6 text-[13px] leading-relaxed text-ink-mute">
-        We use your name, email, company and project details to respond to your enquiry. Sending opens WhatsApp or your email app with these details prefilled; you choose whether to send them. Read our <Link href="/privacy-policy" className="underline">Privacy Policy</Link> and <Link href="/terms" className="underline">Terms &amp; Conditions</Link>. For privacy requests, email {EMAIL}.
+        Review your message in WhatsApp or email before sending. See our <Link href="/privacy-policy" className="underline">Privacy Policy</Link> and <Link href="/terms" className="underline">Terms &amp; Conditions</Link>.
       </p>
-      <button type="submit" className="lux-btn lux-btn-primary mt-8 w-full">
-        {sent ? "Opening WhatsApp…" : "Send brief on WhatsApp"}
+      <button type="submit" className="lux-btn lux-btn-primary mt-5 w-full">
+        Continue to WhatsApp
         <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
       </button>
       <button type="button" onClick={viaEmail} className="mt-3 w-full text-center text-[14px] font-medium text-ink-mute transition-colors hover:text-violet">
-        Prefer email? Send it to {EMAIL}
+        Continue by email
       </button>
     </form>
   );

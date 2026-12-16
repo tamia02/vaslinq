@@ -1,130 +1,104 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { FEATURED, type Project } from "../work";
-import RevealLines from "../motion/RevealLines";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { FEATURED, MORE_WORK } from "../work";
+import { useReducedMotion } from "../motion/useReducedMotion";
 
-function BrowserCard({ p, index, wide = false }: { p: Project; index: number; wide?: boolean }) {
-  return (
-    <article className={`group w-full ${wide ? "grid grid-cols-[1.45fr_1fr] items-center gap-12" : "flex flex-col"}`}>
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="lux-card block overflow-hidden !rounded-[26px] p-2"
-        aria-label={`Visit ${p.name} live site`}
-      >
-        <div className="flex items-center gap-1.5 px-3 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate rounded-full bg-pearl px-3 py-1 text-[11px] text-ink-mute">
-            {p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-          </span>
-        </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-pearl">
-          <img
-            src={p.image}
-            alt={`${p.name} website built by Vaslix`}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-            style={{ background: `radial-gradient(circle at 50% 120%, ${p.tone}55, transparent 60%)` }}
-          />
-          <span className="lux-glass absolute bottom-4 right-4 inline-flex translate-y-3 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-            Visit live site
-            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
-          </span>
-        </div>
-      </a>
-      <div className={wide ? "" : "mt-6 flex items-start justify-between gap-6 px-1"}>
-        <div>
-          <p className="text-[13px] font-semibold text-violet">
-            {String(index + 1).padStart(2, "0")} — {p.kind}
-          </p>
-          <h3 className="mt-2 text-[26px] font-bold tracking-[-0.03em] sm:text-[30px]">{p.name}</h3>
-          <p className="mt-1 text-[14px] text-ink-mute">{p.industry}</p>
-        </div>
-        <ul className={`flex-wrap gap-2 ${wide ? "mt-5 flex" : "hidden justify-end sm:flex"}`}>
-          {p.tags.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-paper px-3 py-1 text-[12px] font-medium text-ink-soft">{t}</li>
-          ))}
-        </ul>
-        {wide && <p className="mt-5 leading-[1.65] text-ink-mute">{p.blurb}</p>}
-        {wide && (
-          <a href={p.url} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-ghost mt-7">
-            Visit live site
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
-          </a>
-        )}
-      </div>
+const projects = [...FEATURED, ...MORE_WORK.slice(0, 2)];
+const count = projects.length;
+const wrap = (i: number) => ((i % count) + count) % count;
 
-    </article>
-  );
-}
-
-// Desktop: section pins while the project rail glides sideways with scroll.
-// Mobile / reduced motion: a simple vertical stack.
-export default function WorkShowcase({ heading = true }: { heading?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
+export default function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
+  const track = useRef<HTMLElement>(null);
+  const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const projects = FEATURED.slice(0, 3);
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${(projects.length - 1) * 100 / projects.length}%`]);
-  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const shift = useRef(0);
+  const advance = useRef<(direction: number) => void>(() => {});
+  const Title = standalone ? "h1" : "h2";
+  const project = projects[index];
 
-  const head = heading && (
-    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p className="lux-eyebrow">Selected work</p>
-        <RevealLines
-          className="display mt-4 text-[clamp(36px,4.6vw,64px)] font-bold"
-          lines={["Products we've", <><span className="serif-accent">shipped</span> for clients.</>]}
-        />
-      </div>
-      <a href="/work" className="lux-btn lux-btn-ghost self-start md:self-auto">
-        All projects
-        <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
-      </a>
-    </div>
-  );
+  useEffect(() => {
+    const section = track.current!;
+    const stage = section.firstElementChild as HTMLElement;
+    const slides = section.querySelectorAll<HTMLElement>(".reel-slide");
+    let frame = 0, position = shift.current, current = -1;
+    function paint() {
+      frame = 0;
+      const travel = section.offsetHeight - stage.offsetHeight;
+      const t = !reduced && travel > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / travel)) : 0;
+      // Four stops on the scroll path. Arrows can explore the entire portfolio at any stop.
+      const step = t * 3;
+      if (current !== -1 && (t === 0 || t === 1) && position === shift.current + step) return;
+      const fraction = Math.min(1, Math.max(0, (step % 1 - .12) / .76));
+      const target = shift.current + Math.floor(step) + fraction * fraction * (3 - 2 * fraction);
+      position = reduced || Math.abs(target - position) < .002 ? target : position + (target - position) * .23;
+      const active = wrap(Math.round(position));
+      if (active !== current) {
+        current = active;
+        setIndex(active);
+      }
+      slides.forEach((slide, i) => {
+        const d = wrap(i - position + count / 2) - count / 2;
+        const distance = Math.abs(d);
+        if (distance >= 2) {
+          slide.style.visibility = "hidden";
+          return;
+        }
+        slide.style.visibility = "visible";
+        slide.style.zIndex = String(Math.round(100 - distance * 45));
+        slide.style.transform = `perspective(1400px) translate3d(${d * 94}%,${distance * 4}%,${-distance * 240}px) rotateY(${-d * 32}deg) scale(${1 - distance * .14})`;
+        slide.style.opacity = String(Math.min(1 - distance * .35, 2 - distance));
+      });
+      if (position !== target) requestPaint();
+    }
+    function requestPaint() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    advance.current = (delta) => { shift.current += delta; requestPaint(); };
+    const observer = new ResizeObserver(requestPaint);
+    observer.observe(section);
+    observer.observe(stage);
+    paint();
+    if (!reduced) window.addEventListener("scroll", requestPaint, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", requestPaint);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [reduced]);
 
   return (
-    <section id="work" className="relative scroll-mt-24">
-      {/* Mobile + reduced motion */}
-      <div className={`mx-auto max-w-6xl px-6 py-24 sm:px-8 ${reduced ? "" : "lg:hidden"}`}>
-        {head}
-        <div className="mt-14 flex flex-col gap-20">
-          {projects.map((p, i) => (
-            <BrowserCard key={p.slug} p={p} index={i} />
-          ))}
+    <section ref={track} id="work" className="work-reel" aria-label="Selected work" aria-roledescription="carousel">
+      <div className="reel-stage">
+        <div className="reel-heading">
+          <Title className="display">Selected <span className="serif-accent">work.</span></Title>
+          {standalone ? <a href="#industry">By industry ↓</a> : <Link href="/work">All projects ↗</Link>}
         </div>
-      </div>
-
-      {/* Desktop pinned rail */}
-      {!reduced && (
-        <div ref={ref} className="relative hidden lg:block" style={{ height: `${projects.length * 85}vh` }}>
-          <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-            <div className="mx-auto w-full max-w-6xl px-8">{head}</div>
-            <motion.div className="mt-10 flex will-change-transform" style={{ x, width: `${projects.length * 100}%` }}>
-              {projects.map((p, i) => (
-                <div key={p.slug} className="flex justify-center px-8 xl:px-0" style={{ width: `${100 / projects.length}%` }}>
-                  <div className="w-full max-w-6xl">
-                    <BrowserCard p={p} index={i} wide />
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-            <div className="mx-auto mt-8 h-[2px] w-full max-w-6xl bg-line px-8">
-              <motion.div className="h-full bg-violet" style={{ width: progress }} />
+        <div className="reel-space">
+          {projects.map((p, i) => (
+            <div key={p.slug} aria-hidden={i !== index} className="reel-slide" style={{ background: `linear-gradient(125deg,#fff,${p.tone}55)` }}>
+              <div className="reel-browser">
+                <div><i /><i /><i /><span>{new URL(p.url).hostname.replace(/^www\./, "")}</span></div>
+                <img src={p.image} alt={p.name + " website preview"} loading={standalone && i === 0 ? "eager" : "lazy"} width="900" height="540" />
+              </div>
             </div>
+          ))}
+          <a className="reel-hit" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name}`} />
+          {[-1,1].map(d => <button key={d} type="button" className="reel-edge" aria-label={d === 1 ? "Show project on right" : "Show project on left"} tabIndex={-1} onClick={() => advance.current(d)} />)}
+        </div>
+        <div className="reel-caption">
+          <div aria-live="polite" aria-atomic="true">
+            <p>{project.industry} · {project.kind}</p>
+            <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name} ↗</a>
+          </div>
+          <div className="reel-controls">
+            <button type="button" onClick={() => advance.current(-1)} aria-label="Previous project">←</button>
+            <span>{String(index + 1).padStart(2,"0")} / {count}</span>
+            <button type="button" onClick={() => advance.current(1)} aria-label="Next project">→</button>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

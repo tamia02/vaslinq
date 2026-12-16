@@ -122,9 +122,8 @@ export default function AiAgentsPage() {
       <PageHero
         eyebrow="AI Agents"
         shape="crystal"
-        sceneLabel="Faceted glass crystal representing an AI agent"
-        lines={["Agents that answer,", "qualify and book", <span key="a" className="serif-accent">around the clock.</span>]}
-        sub="WhatsApp, voice and website agents trained on your business. They reply instantly, speak your customers' language and hand your team only the conversations that matter."
+        lines={["AI agents that", "take bookings", <span key="a" className="serif-accent">around the clock.</span>]}
+        sub="Our WhatsApp, voice and website agents answer questions, qualify leads and book appointments in your customers’ language."
       >
         <Magnetic>
           <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary">

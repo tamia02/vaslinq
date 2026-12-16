@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { useEffect, useRef, useState } from "react";
 import { CALENDLY, NAV, SERVICES } from "./links";
 import { LogoMark, Wordmark } from "./Logo";
+import WhatsAppLink from "./WhatsAppLink";
 import { FEATURED } from "./work";
 
 const featured = FEATURED[0];
@@ -37,11 +38,13 @@ export default function LuxNav() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!mega) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMega(false);
+    if (!mega && !open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setMega(false); setOpen(false); }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mega]);
+  }, [mega, open]);
 
   const openMega = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -59,17 +62,17 @@ export default function LuxNav() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:pt-4">
       <nav
         aria-label="Primary"
-        className={`relative mx-auto flex max-w-6xl items-center justify-between rounded-full py-2 pl-2.5 pr-2 transition-all duration-500 ${
+        className={`studio-nav relative mx-auto flex items-center justify-between rounded-full py-2 pl-2.5 pr-2 transition-all duration-500 ${
           scrolled || open || mega ? "lux-nav-glass" : "bg-transparent"
         }`}
       >
-        <Link href="/" className="group flex items-center gap-2.5 rounded-full pr-2" aria-label="Vaslix home">
-          <LogoMark size={34} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:scale-110" />
-          <Wordmark className="text-[23px] text-ink" />
+        <Link href="/" className="group flex items-center gap-1.5 rounded-full pr-2" aria-label="Vaslix home">
+          <LogoMark size={39} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:scale-110" />
+          <Wordmark className="text-[24px] text-ink" />
         </Link>
 
         <ul className="hidden items-center lg:flex" onPointerLeave={() => setHover(null)}>
-          <li className="relative" onPointerEnter={openMega} onPointerLeave={closeMega}>
+          <li className="relative" onPointerEnter={(e) => { if (e.pointerType === "mouse") openMega(); }} onPointerLeave={closeMega}>
             {pill === "services" && (
               <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-lilac" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
             )}
@@ -77,7 +80,10 @@ export default function LuxNav() {
               type="button"
               aria-expanded={mega}
               aria-controls="lux-mega"
-              onClick={() => setMega((v) => !v)}
+              onClick={(e) => {
+                const pointerClick = e.detail > 0 && matchMedia("(hover: hover)").matches;
+                setMega((v) => pointerClick || !v);
+              }}
               onPointerEnter={() => setHover("services")}
               className={`relative flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-medium transition-colors ${
                 inServices || hover === "services" || mega ? "text-violet" : "text-ink-soft"
@@ -116,8 +122,9 @@ export default function LuxNav() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary !min-h-[44px] !px-5 !text-[14px] hidden sm:inline-flex">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <WhatsAppLink className="grid h-10 w-10 md:hidden [&>svg]:w-[21px]" />
+          <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary !min-h-[40px] !px-4 !text-[13px] sm:!min-h-[44px] sm:!px-5 sm:!text-[14px] lux-nav-call">
             Book a call
             <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
           </a>
@@ -145,6 +152,7 @@ export default function LuxNav() {
               transition={{ duration: 0.3, ease: "easeOut" }}
               onPointerEnter={openMega}
               onPointerLeave={closeMega}
+              onClick={(e) => { if ((e.target as Element).closest("a")) setMega(false); }}
             >
               <div className="grid grid-cols-[1.4fr_1fr] overflow-hidden rounded-[28px] border border-white bg-white/95 shadow-[0_40px_80px_-30px_rgba(58,34,199,0.35)]">
                 <div className="p-6">
@@ -188,6 +196,7 @@ export default function LuxNav() {
         {open && (
           <motion.div
             id="lux-mobile-menu"
+            onClick={(e) => { if ((e.target as Element).closest("a")) setOpen(false); }}
             className="lux-glass mx-auto mt-3 max-h-[calc(100svh-110px)] max-w-6xl overflow-y-auto rounded-3xl p-3 lg:hidden"
             initial={{ opacity: 0, y: -12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

@@ -148,9 +148,8 @@ export default function AutomationPage() {
       <PageHero
         eyebrow="Automation"
         shape="ring"
-        sceneLabel="Glass ring representing a continuous automated loop"
-        lines={["Your busywork,", <>running on <span key="a" className="serif-accent">autopilot.</span></>]}
-        sub="We build fully customised automation systems around your workflow — from sales pipelines to client onboarding — so manual work stops eating your week."
+        lines={["Follow-ups", <span key="auto">on <span className="serif-accent">autopilot.</span></span>]}
+        sub="We connect your sales tools so enquiries reach your CRM, follow-ups go out on time and new clients get their welcome emails."
       >
         <Magnetic>
           <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary">

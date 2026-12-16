@@ -1,0 +1,74 @@
+.vx-opening {
+  --travel:0; --lift:0; --type:0; --exit:0; --arrive:0;
+  position:fixed; inset:0; z-index:210;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+  clip-path:inset(0 0 calc(var(--exit) * 100%) round 0 0 calc(var(--exit) * 14vw) calc(var(--exit) * 14vw));
+  animation:opening-safety .2s 6s both;
+}
+@keyframes opening-safety { to { visibility:hidden; opacity:0; } }
+html[data-intro="seen"] .vx-opening { display:none; }
+@media (prefers-reduced-motion:reduce) { .vx-opening { display:none; } }
+.vx-opening::after { content:""; display:block; height:110dvh; }
+.opening-scene {
+  height:100%; position:sticky; top:0; display:grid; place-items:center; overflow:hidden;
+  background:
+    radial-gradient(ellipse 47% 59% at 72% 55%,#abf2de66,transparent),
+    radial-gradient(ellipse 56% 70% at 35% 46%,#cabaffaa,transparent),
+    linear-gradient(150deg,#fdfcff,#edecff 64%,#f9f8ff);
+}
+.opening-top {
+  position:absolute; z-index:2; inset:clamp(20px,4vh,44px) 5% auto;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.opening-top button,.opening-advance {
+  display:flex; align-items:center; gap:10px; font-size:14px; font-weight:550;
+  min-height:44px; cursor:pointer; letter-spacing:-.02em;
+}
+.opening-top button { padding:0 18px; background:#ffffff88; border:1px solid white; border-radius:30px; }
+.opening-top button:hover { background:white; }
+.opening-top span { font-size:18px; }
+.opening-center {
+  width:min(80svh,77vw,820px); aspect-ratio:1; position:relative;
+  display:grid; place-items:center; pointer-events:none;
+  transform:translateY(calc(var(--exit) * -26vh));
+}
+.opening-mark {
+  position:absolute; inset:0;
+  transform:translateY(calc(var(--lift) * -17svh)) scale(calc(.73 + var(--arrive) * .27 - var(--lift) * .63));
+  opacity:calc(.24 + var(--arrive) * .76);
+}
+.opening-mark::before {
+  content:""; position:absolute; inset:83% 18% 3%; border-radius:50%;
+  background:radial-gradient(ellipse,#6244b747,transparent 70%); filter:blur(9px);
+}
+.opening-mark img,.opening-mark canvas { position:absolute; inset:0; width:100%; height:100%; }
+.opening-mark canvas { opacity:0; }
+.opening-mark canvas.painted { opacity:1; }
+.opening-mark:has(.painted) img { visibility:hidden; }
+.opening-title {
+  position:absolute; top:50%; font-size:min(12vw,18vh); font-weight:640; line-height:1.1;
+  white-space:nowrap; letter-spacing:-.075em; opacity:var(--type);
+  transform:perspective(800px) translateY(calc((1 - var(--type)) * 12vh)) rotateX(calc((1 - var(--type)) * -50deg));
+}
+.opening-title .serif-accent { font-size:1.13em; }
+.opening-orbit {
+  position:absolute; width:148%; height:64%; border:1px solid #fff; border-radius:50%;
+  transform:rotate(calc(-27deg + var(--travel) * 36deg)) scale(calc(.76 + var(--arrive) * .24 + var(--lift) * .37));
+  opacity:calc(.88 - var(--lift) * .48);
+}
+.opening-orbit.second { width:157%; height:76%; transform:rotate(calc(22deg - var(--travel) * 42deg)); border-color:#8261d524; }
+.opening-orbit i { position:absolute; top:49%; left:0; transform:translate(-50%,-50%); width:clamp(14px,2vw,32px); aspect-ratio:1; background:#825bea; clip-path:polygon(50% 0,59% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+.opening-orbit i+i { left:100%; background:#fff; width:20px; }
+.opening-orbit.second i { background:#fff; }
+.opening-advance { position:absolute; bottom:max(4svh,env(safe-area-inset-bottom)); padding:0 20px; color:#403958; }
+.opening-advance span { display:grid; place-items:center; border:1px solid #bbb4dc; width:32px; height:32px; border-radius:100%; animation:opening-nudge 1.45s ease-in-out infinite; }
+.opening-progress { position:absolute; inset:auto 0 0; height:4px; background:linear-gradient(95deg,#6e30ea,#9679ff,#34cbbf); transform-origin:left; transform:scaleX(var(--travel)); }
+@keyframes opening-nudge { 50% { transform:translateY(5px); } }
+@media(max-width:700px) and (orientation:portrait) {
+  .opening-center { width:min(98vw,68svh); }
+  .opening-mark { transform:translateY(calc(var(--lift) * -13svh)) scale(calc(.76 + var(--arrive) * .24 - var(--lift) * .48)); }
+  .opening-orbit { width:124%; height:74%; }
+  .opening-orbit.second { width:130%; height:95%; }
+  .opening-title { font-size:13vw; }
+}
+@media(max-height:490px) { .opening-advance { bottom:6px; } .opening-center { width:67svh; } .opening-title { font-size:14svh; } }

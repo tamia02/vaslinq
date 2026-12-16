@@ -135,18 +135,17 @@ export default function SoftwarePage() {
       <PageHero
         eyebrow="Custom Software"
         shape="block"
-        sceneLabel="Glass cube representing a software product"
         lines={["Software development", <span key="a" className="serif-accent">in Kanpur.</span>]}
-        sub="Vaslix develops custom software from Kanpur, Uttar Pradesh — SaaS platforms, dashboards, CRMs and e-commerce systems built around your operations. We work with businesses across Uttar Pradesh and remotely across India."
+        sub="We build SaaS platforms, dashboards, CRMs and online stores from Kanpur, Uttar Pradesh for teams across India."
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-wrap items-center gap-3">
           <Magnetic>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-primary">
               Start your build
               <span className="material-symbols-outlined arrow text-[18px]" aria-hidden="true">arrow_forward</span>
             </a>
           </Magnetic>
-          <Link href="/work" className="lux-btn lux-btn-ghost">See shipped products</Link>
+          <Link href="/work" className="lux-btn lux-btn-ghost">View work</Link>
         </div>
       </PageHero>
 

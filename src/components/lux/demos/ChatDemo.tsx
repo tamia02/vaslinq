@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useReducedMotion } from "@/components/lux/motion/useReducedMotion";
 import { useEffect, useRef, useState } from "react";
 
 // A real conversation handled by one of our WhatsApp admission agents.
@@ -19,7 +20,8 @@ export default function ChatDemo() {
   const scroller = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-120px" });
   const reduced = useReducedMotion();
-  const [shown, setShown] = useState(reduced ? MESSAGES.length : 0);
+  const [count, setShown] = useState(0);
+  const shown = reduced ? MESSAGES.length : count;
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {

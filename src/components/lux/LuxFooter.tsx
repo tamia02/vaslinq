@@ -120,7 +120,7 @@ export default function LuxFooter() {
             >
               <span className="relative z-10 flex flex-col items-center gap-2">
                 <span className="material-symbols-outlined text-[28px] transition-transform duration-500 group-hover:-rotate-45" aria-hidden="true">arrow_forward</span>
-                Book a discovery call
+                <span className="max-w-28 leading-tight sm:max-w-none">Book a discovery call</span>
               </span>
             </a>
           </Magnetic>

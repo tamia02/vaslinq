@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useReducedMotion } from "@/components/lux/motion/useReducedMotion";
 import { useEffect, useRef, useState } from "react";
 import { FEATURED, MORE_WORK } from "../work";
 import RevealLines from "../motion/RevealLines";

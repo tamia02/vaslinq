@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/components/lux/motion/useReducedMotion";
 import { useEffect, useState, type ReactNode } from "react";
 import { introDelay } from "./Preloader";
 

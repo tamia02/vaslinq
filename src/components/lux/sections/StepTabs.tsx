@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useReducedMotion } from "@/components/lux/motion/useReducedMotion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type Step = { icon: string; title: string; desc: string; preview: ReactNode };

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import KineticBand from "@/components/lux/motion/KineticBand";
-import PageHero from "@/components/lux/sections/PageHero";
+import WorkShowcase from "@/components/lux/sections/WorkShowcase";
 import SectionHead from "@/components/lux/sections/SectionHead";
 import CtaBand from "@/components/lux/sections/CtaBand";
 import ClientStories from "@/components/lux/sections/ClientStories";
@@ -88,14 +88,10 @@ const TABS: TabItem[] = [
 export default function WorkPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Work"
-        lines={["Products we've", <><span key="a" className="serif-accent">designed & shipped.</span></>]}
-        sub="SaaS platforms, premium storefronts, AI agents and automation — every one custom-built, every one live."
-      />
+      <WorkShowcase standalone />
 
       {/* Browse by industry */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8 lg:py-28">
+      <section id="industry" className="mx-auto max-w-6xl px-4 py-20 sm:px-8 lg:py-28">
         <SectionHead className="px-2 sm:px-0" eyebrow="By industry" lines={["Pick your industry.", <>See what we <span key="a" className="serif-accent">built.</span></>]} />
         <FadeIn className="mt-12">
           <PillTabs tabs={TABS} />
@@ -111,7 +107,7 @@ export default function WorkPage() {
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lux-card group relative block overflow-hidden !rounded-[30px] p-2"
+                className="case-screen lux-card group relative block overflow-hidden !rounded-[30px] p-2"
                 aria-label={`Visit ${p.name}`}
               >
                 <div

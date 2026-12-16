@@ -6,8 +6,17 @@ body:has(.lux) {
   background: var(--color-pearl);
   color: var(--color-ink);
 }
+@media(max-width:430px) {
+  .studio-nav .lux-nav-call .arrow { display:none; }
+  .studio-nav .lux-nav-call { padding-inline:12px !important; }
+  .studio-nav > a[aria-label="Vaslix home"] svg:last-child { font-size:21px; }
+}
+@media(max-width:370px) {
+  .studio-nav .lux-nav-call { display:none; }
+}
 
 .lux {
+  font-family: var(--font-inter), system-ui, sans-serif;
   color: var(--color-ink);
   background: var(--color-pearl);
 }
@@ -363,12 +372,9 @@ html[data-intro="seen"] .vx-preloader { display: none; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin: 12px;
-  border-radius: 32px;
-  background: color-mix(in oklab, var(--color-violet) 8%, var(--color-pearl));
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: radial-gradient(ellipse at 85% 72%,#e1ddfb,transparent 49%), linear-gradient(115deg,#fefeff,#f7f6fc);
 }
-@media (min-width: 640px) { .lux-hero-panel { margin: 20px; } }
+.lux-hero-panel .display { letter-spacing:-.05em; font-weight:630; line-height:1.06; }
 
 @media (prefers-reduced-motion: reduce) {
   .lux-band::before { animation: none; }
@@ -386,9 +392,38 @@ html[data-intro="seen"] .vx-preloader { display: none; }
 /* Fixed nav: near-opaque white instead of a live backdrop blur, which the
    browser would have to recompute on every scroll frame. */
 .lux-nav-glass {
-  background: rgba(255, 255, 255, 0.93);
+  background: #fff;
   box-shadow: 0 8px 24px -16px rgba(58, 34, 199, 0.3), 0 0 0 1px rgba(17, 14, 36, 0.05);
 }
 
 /* Mixed-script text: Inter for Latin, Noto for Devanagari / Arabic glyphs */
 .font-intl { font-family: var(--font-inter), var(--font-deva), var(--font-arab), system-ui, sans-serif; }
+
+.vx-preloader {
+  position:fixed;
+  inset:0;
+  background:var(--color-pearl);
+  z-index:200;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  animation:vx-open 400ms 550ms cubic-bezier(.65,0,.35,1) forwards;
+}
+.vx-preloader > div { display:flex; align-items:center; gap:12px; animation:vx-mark 500ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes vx-mark { from { opacity:0; transform:translateY(16px) scale(.92); } }
+@keyframes vx-open { to { opacity:0; visibility:hidden; } }
+@media(prefers-reduced-motion:reduce) { .vx-preloader { display:none; } }
+@media(max-width:370px) { .lux-nav-call { display:none; } }
+#lux-mobile-menu, #lux-mega > div { background:#fff; }
+.lux .studio-nav { max-width: min(1240px, calc(86vw + 24px)); }
+@media(max-width:1150px) { .lux .studio-nav { max-width:calc(90vw + 24px); } }
+@media(max-width:1023px) { .lux .studio-nav { max-width:100%; } }
+.lux .studio-nav > a svg:first-child { flex-shrink:0; }
+.lux .studio-nav .lux-btn { box-shadow:0 6px 16px -10px #110e2480; }
+@media(max-width:640px) {
+  .lux .studio-nav .lux-btn { gap:6px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .studio-page { animation:page-entry .32s ease-out; }
+  @keyframes page-entry { from { opacity: .65; } }
+}
