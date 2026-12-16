@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-salesforce-plugin-general-availability-december-2026", date: "2026-12-15", source: "Anthropic",
+    title: "Salesforce in Claude: who can use the generally available CRM plugin?",
+    summary: "Anthropic made Salesforce in Claude generally available on Team and Enterprise plans. The plugin supports account research, call preparation, pipeline review and Salesforce updates, with added skills for Marketing, Revenue Cloud and B2B Commerce. An administrator connects Salesforce for the organization; each user then adds the plugin and signs in with their own Salesforce account. Existing Salesforce permissions still apply.",
+    takeaway: "Our take: start with account research or reviewed call preparation before allowing CRM changes. Check the user’s Salesforce permissions and verify proposed record updates against the original customer conversation.",
+    url: "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+  },
+  {
+    slug: "anthropic-independent-ai-evaluator-policy-december-2026", date: "2026-12-15", source: "Anthropic",
+    title: "Anthropic proposes independent AI evaluators: what should business buyers know?",
+    summary: "Anthropic published seven principles for laws embedding independent evaluators inside frontier AI developers. Its proposal covers access to internal models and safety practices, independent risk assessments, public evidence-based reports and government intervention when warranted. The company urges legislation in 2027 and says this oversight approach is still experimental. These are policy recommendations, rather than a newly enacted requirement or a certification for business users.",
+    takeaway: "Our take: when choosing an AI supplier, ask for published evaluations, their scope and known limitations. Independent assessment can inform procurement, but businesses still need to test their own workflows and data controls.",
+    url: "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+  },
+  {
     "slug": "google-gemini-agent-rollout-december-2026",
     "date": "2026-12-14",
     "source": "Google",
