@@ -137,6 +137,19 @@
   .service-no { top:10%; left:8%; font-size:clamp(16px,4.3vw,22px); }
   .service-model { width:66%; top:56%; translate:0 -50%; }
   .service-model::after { filter:blur(3px); }
+  @media (prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:view()) {
+      .service-model:not(:has(.painted)) img {
+        animation:service-drift linear both;
+        animation-timeline:view();
+      }
+      .studio-services li:nth-child(2) .service-model img { animation-direction:reverse; }
+      @keyframes service-drift {
+        from { translate:0 4%; rotate:-9deg; }
+        to { translate:0 -4%; rotate:9deg; }
+      }
+    }
+  }
   .service-halo { width:95%; height:45%; top:32%; }
   .studio-services li:nth-child(2) .service-halo { height:50%; }
   .studio-services li:nth-child(3) .service-halo { width:85%; height:52%; }

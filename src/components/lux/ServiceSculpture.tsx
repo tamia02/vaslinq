@@ -14,6 +14,9 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
     if (!node || !card || reduced) return;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
     if (nav.connection?.saveData || (nav.deviceMemory ?? 8) < 4 || navigator.hardwareConcurrency < 4) return;
+    // Mobile WebKit can display the same WebGL frame on all three tiles.
+    // Use each tile's own render and let CSS animate it during scrolling.
+    if (nav.vendor === "Apple Computer, Inc." && window.matchMedia("(max-width: 767px)").matches) return;
 
     let scene: ReturnType<typeof import("./prism").createPrism> | undefined;
     let visible = false, disposed = false, loading = false;
