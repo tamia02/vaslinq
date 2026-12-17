@@ -331,7 +331,7 @@ export const MORE_ARTICLES: Article[] = [
         id: "the-rule",
         heading: "The simple rule",
         paragraphs: [
-          "If you are a fresher or have under ten years of experience, aim for one page. Most resumes fit this group, and one page forces you to keep only what helps this application.",
+          "If you are a fresher or have under ten years of experience, aim for one page. Most resumes fit this group, and one page forces you to keep only what helps this application. Starting from nothing, the [student resume builder](https://resume.vaslix.com/resume-builder-for-students/) has worked examples and a sample PDF.",
           "Use two pages only when the career is long and the second page is as strong as the first: leadership roles, a long project list, or publications the job actually asks for. If page two holds filler, cut the filler instead.",
         ],
       },
@@ -353,7 +353,7 @@ export const MORE_ARTICLES: Article[] = [
         heading: "What earns its space",
         paragraphs: [
           "Keep recent and relevant work, and say what changed because you were there. Numbers help: sales closed, tickets resolved, money saved, time cut.",
-          "Keep the skills the job post asks for that are true for you. The Vaslix resume maker has a keyword finder: paste the job post and it lists the skills and repeated terms in it, so you can check your resume mentions the ones you genuinely have.",
+          "Keep the skills the job post asks for that are true for you. The free [job description keyword extractor](https://www.vaslix.com/tools/job-description-keyword-extractor) does this in one paste: it lists the skills and repeated terms in the post, so you can check your resume mentions the ones you genuinely have.",
         ],
       },
       {
