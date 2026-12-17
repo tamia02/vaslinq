@@ -481,7 +481,7 @@ export const MORE_ARTICLES: Article[] = [
         heading: "Picking the right kind of free for you",
         paragraphs: [
           "If you prefer open-source software, Reactive Resume is free and open source with PDF and Word export. If you are comfortable registering and want a polished editor, FlowCV\u2019s free plan keeps one resume forever with no watermark. If you want to build and download without creating any account, that is the gap our tool was built to fill.",
-          "Whatever you pick, the builder only formats the document. What gets you the interview is still the substance: what you did, where, and what changed because you were there.",
+          "Whatever you pick, the builder only formats the document. What gets you the interview is still the substance: what you did, where, and what changed because you were there. If you are matching one resume to one job post, our [job description keyword extractor](https://www.vaslix.com/tools/job-description-keyword-extractor) pulls out the words that post keeps repeating, free and with no sign-up.",
         ],
       },
     ],
