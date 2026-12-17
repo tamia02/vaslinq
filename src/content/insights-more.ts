@@ -610,7 +610,7 @@ export const MORE_ARTICLES: Article[] = [
         "id": "use-the-numbers",
         "heading": "What to do with these numbers",
         "paragraphs": [
-          "If you are writing a resume now, the practical takeaways are small. Keep it readable, use text an ATS can read, and match the words in the job post. Our free tools do this without a sign-up: the [keyword finder](https://resume.vaslix.com/) shows which words from a job post your resume is missing, and the resume maker saves a plain PDF. Nothing here guarantees interviews or ATS results."
+          "If you are writing a resume now, the practical takeaways are small. Keep it readable, use text an ATS can read, and match the words in the job post. Our free tools do this without a sign-up: the [job description keyword extractor](https://www.vaslix.com/tools/job-description-keyword-extractor) lists the words a job post keeps repeating, the [keyword finder](https://resume.vaslix.com/) checks which of them your resume is missing, and the resume maker saves a plain PDF. Nothing here guarantees interviews or ATS results."
         ]
       }
     ],
@@ -823,7 +823,7 @@ export const MORE_ARTICLES: Article[] = [
       "id": "build-and-download",
       "heading": "Build the resume and download it free",
       "paragraphs": [
-        "The [Vaslix resume maker](https://resume.vaslix.com/) has 10 single-column templates with standard fonts and real, selectable text, plus a keyword finder: paste a job post and it lists the skills and repeated terms in it, so you can check your project bullets mention the ones you genuinely have.",
+        "The [Vaslix resume maker](https://resume.vaslix.com/) has 10 single-column templates with standard fonts and real, selectable text, plus a keyword finder: paste a job post and it lists the skills and repeated terms in it, so you can check your project bullets mention the ones you genuinely have. If you are starting from nothing, our [resume builder for students](https://resume.vaslix.com/resume-builder-for-students/) walks through three worked examples and a free sample resume PDF.",
         "It is free, with no sign-up and no watermark. What you type stays in your browser. The PDF comes from your browser's print box, so save it from there and check the file after: the steps are in our guide on [saving a resume as a PDF that screening software can read](https://www.vaslix.com/insights/save-resume-as-pdf-ats-readable).",
         "What it cannot do: it will not write your projects for you, and no template or keyword list can promise an interview. Only describe work you actually did, and read every line before you send it."
       ]
