@@ -2,13 +2,13 @@ export const AI_UPDATES = [
   {
     slug: "google-gemini-live-1-duplex-voice-agents", date: "2026-12-16", source: "Google",
     title: "Google Gemini Live 1 or Live Duplex 1: which fits a voice agent?",
-    summary: "Google released two models for real-time conversations that developers can try in Google AI Studio and use through the Live Interactions API. Gemini Live 1 supports more than 70 languages and is also available in the Gemini mobile app. Gemini Live Duplex 1 can follow video and listen while speaking, so a caller can interrupt to correct a detail. Google says Duplex is optimised primarily for English.",
+    summary: "Google’s Gemini Live 1 supports over 70 languages, while Gemini Live Duplex 1 lets a caller interrupt mid-sentence and is optimised primarily for English. Duplex can follow live video and listen as it speaks. Developers can try both models in Google AI Studio and build with the Live Interactions API. Live 1 is also available in the Gemini mobile app.",
     takeaway: "Our take: test Live 1 with a booking request in the languages your customers use. For Duplex, try changing the date while the agent is speaking. Check that it confirms the corrected date before writing to the calendar.",
     url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
   },
   {
     slug: "anthropic-claude-enterprise-microsoft-365-security-controls", date: "2026-12-16", source: "Anthropic",
-    title: "Claude for Microsoft 365: what can Enterprise admins now review?",
+    title: "Claude for Microsoft 365: which controls can Enterprise admins now review?",
     summary: "Anthropic added Claude for Microsoft 365 controls to the Claude Enterprise security center. Under Organization settings, admins can open Security posture to compare their configuration with Anthropic’s recommendations. The review covers access to Claude in Excel, Word, PowerPoint and Outlook, work across apps, code execution and Microsoft Purview sensitivity labels.",
     takeaway: "Our take: before expanding a pilot, list the tasks each team needs Claude to perform. If a team only drafts text in Word, check whether it needs access across apps or permission to run code.",
     url: "https://claude.com/changelog/security-center-covers-microsoft-365",
