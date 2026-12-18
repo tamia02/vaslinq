@@ -4,7 +4,7 @@ export const LATEST_ARTICLES = [
     title: "Your resume says Excel. Then the interview asks which function you used.",
     category: "Resume & Job Search",
     excerpt: "A skills section is a promise the interview will test. Here is how a fresher writes one that survives the test: the three kinds of skill, a one-line proof pattern, what to cut, and how to match the advert without inventing anything.",
-    description: "Skills to put on a resume as a fresher: the one-line proof pattern, what to leave off, and how to match the advert's words without claiming anything you cannot defend.",
+    description: "Skills to put on a resume as a fresher: prove each one in a line, cut what you cannot defend, and match the advert's words honestly.",
     published: "2026-12-18",
     readMins: 6,
     icon: "assignment",
