@@ -24,6 +24,20 @@ export default function KeywordExtractorPage() {
         <KeywordExtractor />
       </section>
 
+      <section className="mx-auto max-w-3xl px-6 pt-10 sm:px-8">
+        <p className="text-[16px] leading-[1.7] text-ink-mute">
+          Once you have the list, put those words into a resume you can actually download. The{" "}
+          <a className="underline decoration-1 underline-offset-2" href="https://resume.vaslix.com/">
+            Vaslix resume maker
+          </a>{" "}
+          is free, needs no sign-up and keeps your details in your browser. Students can start from the{" "}
+          <a className="underline decoration-1 underline-offset-2" href="https://resume.vaslix.com/resume-builder-for-students/">
+            student resume builder
+          </a>
+          .
+        </p>
+      </section>
+
       <section className="mx-auto max-w-3xl px-6 pt-16 sm:px-8">
         <h2 className="display text-[clamp(24px,2.6vw,32px)] font-bold">What this page does, and what it does not</h2>
         <div className="mt-6 space-y-4 text-[16px] leading-[1.7] text-ink-mute">
