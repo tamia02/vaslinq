@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-sheets-free-plan-spreadsheet-rollout", date: "2026-12-17", source: "Anthropic",
+    title: "Claude Sheets is rolling out to Free users: what can small teams build?",
+    summary: "Anthropic is rolling out Claude Sheets, a spreadsheet built into Claude, across all plans including Free. Teams can describe a tracker or budget in chat, then edit its tabs and formulas together. A connected tab can refresh data from a linked service without another manual export. Teams can also trace a figure back to its formula or use sliders to compare scenarios.",
+    takeaway: "Our take: try a weekly sales tracker with sample enquiries. Include one duplicate and one cancelled order, then check the totals by hand before connecting a live data source.",
+    url: "https://claude.com/changelog/claude-sheets-is-generally-available",
+  },
+  {
+    slug: "anthropic-claude-zero-data-retention-platforms-beta", date: "2026-12-17", source: "Anthropic",
+    title: "Anthropic’s zero data retention beta: who holds Claude safety records?",
+    summary: "Anthropic’s Enterprise Frontier Safeguards beta lets approved software providers offer zero data retention to eligible customers using Claude through their products. Automated safety monitoring still runs. Encrypted copies of prompts and responses, along with related metadata, go to storage controlled by the provider or its customer. Whoever controls that storage is responsible for reviewing safety cases.",
+    takeaway: "Our take: ask your supplier who holds the records, how long they keep them and who reviews a flagged conversation. Check which customer accounts qualify before making a privacy commitment.",
+    url: "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+  },
+  {
     slug: "google-gemini-live-1-duplex-voice-agents", date: "2026-12-16", source: "Google",
     title: "Google Gemini Live 1 or Live Duplex 1: which fits a voice agent?",
     summary: "Google’s Gemini Live 1 supports over 70 languages, while Gemini Live Duplex 1 lets a caller interrupt mid-sentence and is optimised primarily for English. Duplex can follow live video and listen as it speaks. Developers can try both models in Google AI Studio and build with the Live Interactions API. Live 1 is also available in the Gemini mobile app.",
