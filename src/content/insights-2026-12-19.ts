@@ -81,6 +81,7 @@ export const LATEST_ARTICLES = [
         heading: "The two-minute check before you send",
         paragraphs: [
           "Read the subject line out loud. Open the attachment on your phone to make sure it is the right file and that it is not blank. Check that the role name in the email matches the role you are actually applying for, because copied templates carry last week's job title more often than anyone admits.",
+      "If the advert lists skills you are unsure how to word, paste it into the free [job description keyword extractor](https://www.vaslix.com/tools/job-description-keyword-extractor) and use the words it repeats, where they are true for you.",
           "If your resume still needs work, the [Vaslix resume maker](https://resume.vaslix.com/) is free, needs no sign-up, and saves a clean PDF with selectable text. Students can start from the [student resume builder](https://resume.vaslix.com/resume-builder-for-students/), which has worked examples and a sample PDF to compare against.",
           "Then send it. An application that goes out imperfectly beats one that stays in drafts because the email felt awkward to write.",
         ],
