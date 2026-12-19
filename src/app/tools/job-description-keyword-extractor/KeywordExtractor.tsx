@@ -20,6 +20,20 @@ const STOP = new Set(
 
 const PHRASE_STOP = new Set(["the", "and", "for", "with", "you", "our", "your", "will", "that", "this", "are", "have", "from", "not"]);
 
+// Short technical tokens that the length filter would otherwise drop. Only counted when
+// the posting writes them capitalised (C, R, Go, C#), so ordinary prose does not leak in.
+const TECH_SHORT = new Set(["c", "r", "go", "c#", "c++"]);
+
+function typedTokens(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const raw of text.split(/[\s,;:()\[\]"']+/)) {
+    const t = raw.replace(/^[.\-]+|[.,;:!?)\]]+$/g, "");
+    if (!t) continue;
+    if (/[A-Z]/.test(t)) out.add(t.toLowerCase());
+  }
+  return out;
+}
+
 type Row = { term: string; count: number };
 
 function tokenize(text: string): string[] {
@@ -29,12 +43,13 @@ function tokenize(text: string): string[] {
     .replace(/\s+/g, " ")
     .trim()
     .split(" ")
-    .map((w) => w.replace(/^[.-]+|[.-]+$/g, ""))
-    .filter((w) => w.length > 1);
+    .map((w) => w.replace(/^-+|-+$/g, "").replace(/\.+$/, ""))
+    .filter((w) => w.length > 1 || TECH_SHORT.has(w));
 }
 
 function extract(text: string): { phrases: Row[]; words: Row[]; totalWords: number; droppedSingles: number } {
   const words = tokenize(text);
+  const typed = typedTokens(text);
   const totalWords = words.length;
 
   const uni = new Map<string, number>();
@@ -43,7 +58,7 @@ function extract(text: string): { phrases: Row[]; words: Row[]; totalWords: numb
 
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
-    if (!STOP.has(w) && w.length > 2) uni.set(w, (uni.get(w) ?? 0) + 1);
+    if (!STOP.has(w) && (w.length > 2 || (TECH_SHORT.has(w) && typed.has(w)))) uni.set(w, (uni.get(w) ?? 0) + 1);
 
     if (i + 1 < words.length) {
       const a = words[i];
