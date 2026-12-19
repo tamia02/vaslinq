@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "google-gemini-helium-api-pricing-automation", date: "2026-12-18", source: "Google",
+    title: "Google Gemini Helium is rolling out. What does the API cost?",
+    summary: "Google has started rolling out Gemini Helium to developers through the Gemini API and Google AI Studio for high-volume workflows. Google lists prices of $1.50 per million input tokens and $7.50 per million output tokens. At those rates, a batch using one million input tokens and 100,000 output tokens would cost $2.25 in token charges.",
+    takeaway: "Our take: run 100 anonymised enquiries through Helium and your current setup. Ask each to return just a category and a priority. Compare the cost per correctly routed enquiry, including any manual corrections.",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  },
+  {
+    slug: "anthropic-claude-code-auto-mode-server-checks-february-2027", date: "2026-12-18", source: "Anthropic",
+    title: "Claude Code auto mode will require server checks. What needs updating by 16 February?",
+    summary: "Anthropic will require server-side safety checks for Claude auto mode from 16 February 2027. Developers using auto mode need Claude Code 2.1.345 or later, including on machines that run automated jobs. Teams using a gateway must also make sure it passes requests and responses unchanged to and from a Claude model. Older setups could lose auto mode or fail without a clear error.",
+    takeaway: "Our take: check the version inside your build runner as well as on your laptop. Run a sample job through your usual gateway and confirm the expected file changed before marking the test successful.",
+    url: "https://claude.com/changelog/auto-mode-changes-february-16",
+  },
+  {
     slug: "claude-sheets-free-plan-spreadsheet-rollout", date: "2026-12-17", source: "Anthropic",
     title: "Claude Sheets is rolling out to Free users: what can small teams build?",
     summary: "Anthropic is rolling out Claude Sheets, a spreadsheet built into Claude, across all plans including Free. Teams can describe a tracker or budget in chat, then edit its tabs and formulas together. A connected tab can refresh data from a linked service without another manual export. Teams can also trace a figure back to its formula or use sliders to compare scenarios.",
