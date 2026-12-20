@@ -7,6 +7,7 @@ export type Project = {
   blurb: string;
   tags: string[];
   image: string;
+  reelImage?: string;
   /** Accent used for the card's glow — taken from the client's own palette. */
   tone: string;
   /** Real client quote. Leave undefined until the client has approved one. */
@@ -23,6 +24,7 @@ export const FEATURED: Project[] = [
     blurb: "An India travel website with group departures, private-trip enquiries, destination guides and an interactive destination map.",
     tags: ["Travel", "Website", "Trip planning"],
     image: "/work/volvoro-travel.jpg",
+    reelImage: "/work/volvoro-travel-reel.webp",
     tone: "#31756b",
   },
   {
@@ -34,6 +36,7 @@ export const FEATURED: Project[] = [
     blurb: "A real estate platform bringing lead generation, WhatsApp AI, calling agents and CRM services together for brokers and developers.",
     tags: ["Real estate", "AI agents", "CRM"],
     image: "/work/gharleads-preview.png",
+    reelImage: "/work/gharleads-preview-reel.webp",
     tone: "#2563eb",
   },
   {
@@ -45,6 +48,7 @@ export const FEATURED: Project[] = [
     blurb: "A marketplace for AI tools, subscriptions and digital services, with customer and reseller accounts and wallet checkout using UPI or crypto.",
     tags: ["Marketplace", "Subscriptions", "Wallet"],
     image: "/work/onlinesallutions.jpg",
+    reelImage: "/work/onlinesallutions-reel.webp",
     tone: "#8b5cf6",
   },
   {
@@ -68,6 +72,7 @@ export const FEATURED: Project[] = [
       "An AI operating system for founders: one line of startup idea runs through ten engines — niche, validation, MVP scope, pricing, outreach, competitors and investor readiness. We shipped the marketing site, accounts, project dashboard and credit-based subscriptions.",
     tags: ["SaaS", "AI", "Next.js", "Subscriptions"],
     image: "/work/launchos.jpg",
+    reelImage: "/work/launchos-reel.webp",
     tone: "#2f5bff",
   },
   {
@@ -80,6 +85,7 @@ export const FEATURED: Project[] = [
       "A marketplace for software subscriptions, activation keys, game top-ups and gift cards from verified sellers — delivered instantly and held in escrow until the buyer confirms. Includes bundles, shareable multi-tool passes and a full reseller portal with API access.",
     tags: ["Marketplace", "Escrow", "Reseller portal"],
     image: "/work/pool-softwarehub.jpg",
+    reelImage: "/work/pool-softwarehub-reel.webp",
     tone: "#fd9910",
   },
   {
@@ -92,6 +98,7 @@ export const FEATURED: Project[] = [
       "A custom Next.js storefront for a handmade organic skincare house — cinematic product hero, editorial brand story, shop-by-concern, wishlist, profiles, checkout and WhatsApp support.",
     tags: ["E-commerce", "Next.js", "D2C"],
     image: "/work/aandreamelie.jpg",
+    reelImage: "/work/aandreamelie-reel.webp",
     tone: "#b0485f",
   },
   {
@@ -104,6 +111,7 @@ export const FEATURED: Project[] = [
       "A calm, premium storefront for an Indian comfort brand — cinematic video hero, shop-by-need navigation, interactive before/after comparison, reviews carousel and WhatsApp expert support.",
     tags: ["E-commerce", "Shopify", "D2C"],
     image: "/work/kusho.jpg",
+    reelImage: "/work/kusho-reel.webp",
     tone: "#8a6a45",
   },
   {
@@ -116,6 +124,7 @@ export const FEATURED: Project[] = [
       "A trustworthy lead-generation site for a US bookkeeping firm serving small businesses and self-employed professionals — services, pricing, credentials and a free-consultation booking flow.",
     tags: ["Website", "Lead gen", "Finance"],
     image: "/work/aarc-bookkeeping.jpg",
+    reelImage: "/work/aarc-bookkeeping-reel.webp",
     tone: "#c89b3c",
   },
 ];
@@ -130,6 +139,7 @@ export const MORE_WORK: Project[] = [
     blurb: "A luxury dental clinic experience with an embedded AI assistant for patient questions and online booking.",
     tags: ["AI chatbot", "Booking"],
     image: "/work/dentist-ai.jpg",
+    reelImage: "/work/dentist-ai-reel.webp",
     tone: "#c9a15a",
   },
   {
@@ -141,6 +151,7 @@ export const MORE_WORK: Project[] = [
     blurb: "A WhatsApp admission-automation product for schools and institutes, with its own high-converting sales page.",
     tags: ["WhatsApp AI", "Automation"],
     image: "/work/inquiryboost.jpg",
+    reelImage: "/work/inquiryboost-reel.webp",
     tone: "#22a35a",
   },
   {
