@@ -10,6 +10,28 @@ import GuideCover from "@/components/lux/GuideCover";
 import { ARTICLES, getArticle } from "@/content/insights";
 import { BUSINESS, SITE_URL } from "@/lib/site";
 
+// Search labels stay concise without changing the visible headlines.
+const searchTitles: Record<string, string> = {
+  "resume-for-freshers-no-work-experience": "Resume for Freshers Without Work Experience",
+  "cold-email-that-gets-a-reply": "Cold Email Examples That Give People a Reason to Reply",
+  "find-keywords-in-job-description": "How to Find Keywords in a Job Description",
+  "how-long-should-a-resume-be": "How Long Should a Resume Be? One Page or Two?",
+  "freelancer-invoice-india-gst-fields": "Freelancer Invoice Fields in India With and Without GST",
+  "can-ai-search-read-your-website-robots-txt": "Can AI Search Read Your Site? Check robots.txt",
+  "save-resume-as-pdf-ats-readable": "How to Save a Resume as an ATS-Readable PDF",
+  "what-to-put-on-a-resume-with-no-experience": "What to Put on a Student Resume in 2027",
+  "website-design-proposal-template": "Free Website Design Proposal Template and Example",
+  "resume-hiring-job-market-statistics-2027": "Resume and Hiring Statistics for 2027 With Sources",
+  "how-to-list-college-projects-on-resume": "How to List College Projects on a Resume",
+  "should-you-apply-with-no-experience-job-advert": "Should You Apply Without the Required Experience?",
+  "chatgpt-tailor-resume-job-description": "Using ChatGPT to Tailor a Resume to a Job Description",
+  "employment-gap-resume-what-to-write": "How to Explain an Employment Gap on Your Resume",
+  "should-a-resume-have-a-photo": "Should Your Resume Have a Photo? A Country Guide",
+  "how-to-email-a-resume-to-an-employer": "How to Email a Resume to an Employer",
+  "skills-to-put-on-a-resume-for-freshers": "Skills to List on a Fresher Resume With Examples",
+  "cover-letter-with-no-experience-what-to-write": "How to Write a Cover Letter With No Experience"
+};
+
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -22,7 +44,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!a) return {};
   const url = `${SITE_URL}/insights/${a.slug}`;
   return {
-    title: a.title,
+    title: searchTitles[slug] ?? a.title,
     description: a.description,
     alternates: { canonical: url },
     openGraph: {
@@ -31,6 +53,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: a.description,
       url,
       publishedTime: a.published,
+      modifiedTime: a.modified,
       authors: [BUSINESS.founder],
       images: [`/insights/${a.slug}-og.jpg`],
     },
@@ -69,7 +92,7 @@ export default async function ArticlePage({ params }: Params) {
         description: a.description,
         image: `${SITE_URL}/insights/${a.slug}-og.jpg`,
         datePublished: a.published,
-        dateModified: a.published,
+        dateModified: a.modified ?? a.published,
         author: { "@type": "Person", name: BUSINESS.founder },
         publisher: { "@id": `${SITE_URL}/#organization` },
         mainEntityOfPage: url,

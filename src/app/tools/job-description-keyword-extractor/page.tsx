@@ -5,9 +5,9 @@ import { SITE_URL } from "@/lib/site";
 import KeywordExtractor from "./KeywordExtractor";
 
 export const metadata: Metadata = {
-  title: "Job Description Keyword Extractor (Free, In Your Browser)",
+  title: "Free Job Description Keyword Extractor",
   description:
-    "Paste a job description and see the skills and requirements that repeat, ranked. Single mentions are left out. Runs in your browser, nothing you paste is sent anywhere.",
+    "Find repeated skills and requirements in a job description. Compare them with your resume for free. Your text stays in your browser.",
   alternates: { canonical: `${SITE_URL}/tools/job-description-keyword-extractor` },
 };
 

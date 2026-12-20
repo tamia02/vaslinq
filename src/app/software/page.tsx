@@ -219,7 +219,7 @@ export default function SoftwarePage() {
           <FadeIn className="md:col-span-7">
             <article className="lux-card group h-full overflow-hidden">
               <div className="h-64 overflow-hidden">
-                <img src="/ads.png" alt="AI-generated ad creatives" loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+                <img src="/ads.webp" alt="AI-generated ad creatives" loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
               </div>
               <div className="p-8 sm:p-9">
                 <h3 className="text-[22px] font-bold tracking-[-0.02em]">High-converting ad infrastructure</h3>

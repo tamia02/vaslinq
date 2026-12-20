@@ -51,7 +51,9 @@ export default function LocalServicePage({ content: c }: { content: LocalService
       </div>
       <section className="mt-20" aria-labelledby="website-examples">
         <h2 id="website-examples" className="text-[30px] font-bold tracking-tight">Explore websites we have built</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">These projects show our work across industries. Open the live websites to review their design and functionality; this portfolio is not limited to clients in {c.area}.</p>
+        <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">{c.area === "Kanpur"
+          ? "On GharLeads, a broker can compare buyer and owner leads, explore WhatsApp automation and book a discovery call. Follow that path on the live site below. Our portfolio includes projects beyond Kanpur."
+          : "On Volvoro Tour Explorer, visitors can compare group departures or enquire about a private trip. The examples below show different booking and purchasing journeys from our wider portfolio."}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {c.projectSlugs.map((slug) => FEATURED.find((p) => p.slug === slug)).filter((p) => !!p).map((p) => <a key={p.slug} href={p.url} target="_blank" rel="noopener noreferrer" className="lux-card overflow-hidden"><img src={p.image} alt={`${p.name} website design and development by Vaslix`} loading="lazy" width={1440} height={900} className="aspect-[16/10] w-full object-cover object-top" /><div className="p-6"><h3 className="text-xl font-semibold">{p.name}</h3><p className="mt-3 leading-relaxed text-ink-mute">{p.blurb}</p><span className="mt-4 block font-semibold text-violet">Visit live website ↗</span></div></a>)}
         </div>

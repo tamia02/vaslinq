@@ -6,6 +6,7 @@ export type Article = {
   category: string;
   excerpt: string;
   description: string;
+  modified?: string;
   published: string; // ISO date
   readMins: number;
   icon: string;
@@ -19,15 +20,16 @@ export const ARTICLES: Article[] = [
     slug: "ai-whatsapp-chatbot-cost-india",
     title: "What an AI WhatsApp chatbot really costs",
     category: "Pricing & ROI",
-    excerpt: "The real cost drivers behind an AI WhatsApp chatbot — setup, conversations, integrations and upkeep — and how to judge the return.",
+    excerpt: "The real cost drivers behind an AI WhatsApp chatbot — setup, message charges, integrations and upkeep — and how to judge the return.",
     description:
-      "How much does an AI WhatsApp chatbot cost in India? A clear breakdown of the cost drivers — setup, WhatsApp conversation fees, integrations, languages and maintenance — and how to measure ROI.",
+      "Estimate WhatsApp chatbot costs in India. Separate setup, Meta message fees, provider charges and maintenance, then compare the cost with leads recovered.",
     published: "2026-09-28",
+    modified: "2026-12-20",
     readMins: 6,
     icon: "payments",
     takeaways: [
       "Cost is driven by scope — channels, integrations, languages and how much the bot must know.",
-      "Meta charges WhatsApp Business conversation fees separately from whoever builds your bot.",
+      "Meta bills for eligible delivered messages. Service messages are free.",
       "Judge it against the leads you currently lose to slow replies, not against zero.",
     ],
     sections: [
@@ -53,10 +55,11 @@ export const ARTICLES: Article[] = [
       },
       {
         id: "meta-fees",
-        heading: "WhatsApp's own conversation fees",
+        heading: "Which WhatsApp messages cost money?",
         paragraphs: [
-          "Separate from the build, Meta charges for conversations on the official WhatsApp Business Platform. Rates depend on the conversation category (for example marketing, utility or service) and the customer's country, and Meta updates its pricing from time to time.",
-          "For most businesses these fees are modest compared with the value of the conversations — but they should be in your budget from day one, and a good partner will show you how to keep them efficient.",
+          "Meta charges for eligible messages delivered on the WhatsApp Business Platform. Service replies are free, as are utility messages sent in response to a user during the open customer service window. Rates vary by message category and recipient market.",
+          "For example, if a shop answers a customer’s question and later sends a marketing template, count the delivered marketing message separately from the free service reply. Ask your provider for its own monthly or usage fees, then add the one-time build and ongoing maintenance.",
+          "Check [Meta’s WhatsApp Business Platform pricing](https://business.whatsapp.com/products/platform-pricing) for current rates and exceptions. Pricing guidance reviewed on 20 December 2026.",
         ],
       },
       {

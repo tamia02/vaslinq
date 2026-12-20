@@ -21,8 +21,11 @@
 - Laptop House (bilingual retail website)
 - Full list: https://www.vaslix.com/work
 
-## Upcoming
-- [Vaslix AI](https://www.vaslix.com/vaslix-ai): a self-serve platform for launching AI agents and automations, coming soon at ai.vaslix.com.
+## Public resources
+- [Free tools](https://www.vaslix.com/tools) for resumes, content, business and creative work.
+- [Practical guides](https://www.vaslix.com/insights) for businesses and job seekers.
+- [Resume builder](https://resume.vaslix.com/) with PDF export.
+- The self-service Vaslix AI product is on hold. Custom AI development is available through the studio.
 
 ## Contact
 - Website: https://www.vaslix.com

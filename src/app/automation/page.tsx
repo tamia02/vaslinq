@@ -39,14 +39,14 @@ const ENGINES = [
     title: "Lead generation & data scraping",
     desc: "Targeted lead pipelines using advanced extraction and enrichment across LinkedIn and niche business directories.",
     tags: ["Email scraping", "LinkedIn lead gen", "Lead enrichment", "Niche targeting"],
-    image: "/leads.png",
+    image: "/leads.webp",
   },
   {
     icon: "auto_awesome",
     title: "AI content generation",
     desc: "Automate social media content, ad creatives and personalised marketing copy that converts.",
     tags: ["Social content", "Ad creatives", "Email campaigns", "Personalised outreach"],
-    image: "/ads.png",
+    image: "/ads.webp",
   },
 ];
 

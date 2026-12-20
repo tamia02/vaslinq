@@ -6,8 +6,8 @@ import { ARTICLES } from "@/content/insights";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Insights — AI, Automation & Software Guides",
-  description: "Practical guides on AI WhatsApp chatbots, voice agents, automation and custom software — costs, comparisons and implementation, from Vaslix.",
+  title: "Business, AI and Career Guides",
+  description: "Explore business and AI guides, from chatbot pricing to proposals, or find practical resume, cover letter and job application examples for your next role.",
   alternates: { canonical: `${SITE_URL}/insights` },
 };
 

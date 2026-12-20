@@ -72,7 +72,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />
         <link
           rel="preload"
-          href="/fonts/material-symbols-outlined.woff2"
+          href="/fonts/vaslix-icons.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

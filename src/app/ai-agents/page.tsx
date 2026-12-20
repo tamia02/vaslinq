@@ -14,7 +14,7 @@ import { CALENDLY } from "@/components/lux/links";
 export const metadata: Metadata = {
   title: "AI Chat & Voice Agents for Business",
   description:
-    "Human-like AI voice agents, WhatsApp chatbots and website assistants that answer customers, qualify leads and book appointments 24/7 in Hindi, English, Arabic and more.",
+    "AI voice agents, WhatsApp chatbots and website assistants for enquiries, lead qualification and bookings in Hindi, English, Arabic and more.",
   alternates: { canonical: "https://www.vaslix.com/ai-agents" },
 };
 

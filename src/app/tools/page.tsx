@@ -54,8 +54,17 @@ const GROUPS: { title: string; tools: Tool[] }[] = [
 ];
 
 export default function ToolsPage() {
+  const tools = GROUPS.flatMap(group => group.tools);
+  const list = {
+    "@context": "https://schema.org", "@type": "ItemList",
+    name: "Free Vaslix tools", url: SITE_URL + "/tools",
+    itemListElement: tools.map(({name, href}, i) => ({
+      "@type": "ListItem", position: i + 1, name, url: new URL(href, SITE_URL).href,
+    })),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list) }} />
       <PageHero
         eyebrow="The Vaslix toolkit"
         lines={["Small tools.", <span key="a" className="serif-accent">Useful head starts.</span>]}
