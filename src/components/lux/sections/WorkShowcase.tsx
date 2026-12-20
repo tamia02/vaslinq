@@ -1,5 +1,6 @@
 "use client";
 
+import { useNearViewport } from "../motion/useNearViewport";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FEATURED, MORE_WORK } from "../work";
@@ -11,6 +12,7 @@ const wrap = (i: number) => ((i % count) + count) % count;
 
 export default function WorkShowcase({ standalone = false }: { standalone?: boolean }) {
   const track = useRef<HTMLElement>(null);
+  const near = useNearViewport(track, standalone);
   const [index, setIndex] = useState(0);
   const reduced = useReducedMotion();
   const shift = useRef(0);
@@ -80,7 +82,8 @@ export default function WorkShowcase({ standalone = false }: { standalone?: bool
             <div key={p.slug} aria-hidden={i !== index} className="reel-slide" style={{ background: `linear-gradient(125deg,#fff,${p.tone}55)` }}>
               <div className="reel-browser">
                 <div><i /><i /><i /><span>{new URL(p.url).hostname.replace(/^www\./, "")}</span></div>
-                <img src={p.image} srcSet={p.reelImage ? p.reelImage + " 840w, " + p.image + (p.slug === "gharleads" ? " 1876w" : " 1440w") : undefined} sizes={p.reelImage ? "(max-width: 640px) 88vw, 900px" : undefined} alt={p.name + " website preview"} loading={standalone && i === 0 ? "eager" : "lazy"} width="900" height="540" />
+                {!near && !i && <noscript><img src={p.image} alt={p.name + " website preview"} width="900" height="540" /></noscript>}
+                {near && <img src={p.image} srcSet={p.reelImage ? p.reelImage + " 840w, " + p.image + (p.slug === "gharleads" ? " 1876w" : " 1440w") : undefined} sizes={p.reelImage ? "(max-width: 640px) 88vw, 900px" : undefined} alt={p.name + " website preview"} loading={standalone && i === 0 ? "eager" : "lazy"} width="900" height="540" />}
               </div>
             </div>
           ))}

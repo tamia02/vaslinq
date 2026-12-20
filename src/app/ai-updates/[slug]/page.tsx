@@ -4,6 +4,40 @@ import { notFound } from "next/navigation";
 import { AI_UPDATES } from "@/content/ai-updates";
 import { SITE_URL } from "@/lib/site";
 
+// Keep the original headlines in the articles, social previews and RSS feed.
+const searchTitles: Record<string, string> = {
+  "google-gemini-helium-api-pricing-automation": "Gemini Helium API pricing and rollout",
+  "anthropic-claude-code-self-hosted-agent-proxy-data": "Claude Code Agent Proxy beta and Anthropic data access",
+  "anthropic-claude-code-auto-mode-server-checks-february-2027": "Claude Code auto mode checks from 16 February 2027",
+  "openai-gpt-live-1-2-video-screen-sharing-support": "Who can share video and screens in GPT-Live-1.2?",
+  "claude-sheets-free-plan-spreadsheet-rollout": "What can free users build with Claude Sheets?",
+  "anthropic-claude-enterprise-microsoft-365-security-controls": "Claude for Microsoft 365 Enterprise security controls",
+  "claude-salesforce-plugin-general-availability-december-2026": "Who can use the Salesforce CRM plugin in Claude?",
+  "google-gemini-live-1-duplex-voice-agents": "Gemini Live 1 vs Live Duplex 1 for voice agents",
+  "anthropic-claude-zero-data-retention-platforms-beta": "Claude zero data retention and safety records",
+  "openai-skydive-macos-computer-use-december-2026": "Who can use OpenAI Skydive on macOS?",
+  "claude-code-vscode-terminal-context-december-2026": "Claude Code in VS Code for terminal build errors",
+  "anthropic-independent-ai-evaluator-policy-december-2026": "Anthropic’s proposal for independent AI evaluators",
+  "openai-gpt-6-3-astra-release-december-2026": "GPT-6.3 Astra for coding, design and video analysis",
+  "google-gemini-agent-rollout-december-2026": "Google Gemini agent features and India availability",
+  "google-nano-banana-3-image-editing-december-2026": "What’s new in Google’s Nano Banana 3 image editor?",
+  "claude-async-tools-december-2026": "How Claude async tools handle slow tasks",
+  "claude-status-request-based-uptime-december-2026": "How Claude measures request-based uptime",
+  "claude-duet-research-preview-ends-december-2026": "Who can use Claude Duet after research preview?",
+  "gemini-api-durable-caching-december-2026": "Gemini 4 API durable caching for developers",
+  "claude-enterprise-file-checks-beta-december-2026": "How Claude Enterprise checks uploaded files in beta",
+  "claude-tag-read-only-github-december-2026": "Claude Tag in Slack with read-only GitHub access",
+  "sierra-codex-internal-platform-case-study-december-2026": "How Sierra built an internal AI platform with Codex",
+  "openai-anthropic-cryptography-migration-update-december-2026": "OpenAI and Anthropic on cryptography migration",
+  "anthropic-server-firmware-security-november-2026": "Anthropic on AI bug discovery and patch delivery",
+  "claude-managed-agents-aws-december-2026": "Claude Managed Agents on Amazon Bedrock in preview",
+  "google-search-history-training-control-november-2026": "Google Search history and AI training controls",
+  "openai-joint-post-quantum-cryptography-december-2026": "OpenAI and partners on post-quantum security migration",
+  "anthropic-frontier-safety-pacing-november-2026": "Anthropic CEO on delaying AI training for safety",
+  "anthropic-messages-api-rust-migration-november-2026": "Anthropic’s AI-assisted Messages API rewrite in Rust",
+  "google-data-agent-simulator-november-2026": "How Google simulates test environments for data agents",
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return AI_UPDATES.map(({ slug }) => ({ slug }));
@@ -15,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!update) return {};
   const url = `${SITE_URL}/ai-updates/${slug}`;
   return {
-    title: update.title,
+    title: searchTitles[slug] ?? update.title,
     description: update.summary.split(/(?<=\.)\s/)[0],
     alternates: { canonical: url },
     openGraph: { type: "article", title: update.title, description: update.summary, url, publishedTime: update.date, images: ["/og.png"] },

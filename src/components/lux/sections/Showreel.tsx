@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useNearViewport } from "../motion/useNearViewport";
 import { useEffect, useRef } from "react";
 
 
@@ -9,6 +10,7 @@ import { useEffect, useRef } from "react";
 export default function Showreel() {
   const ref = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const near = useNearViewport(ref);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const rotateX = useTransform(scrollYProgress, [0, 1], [24, 0]);
@@ -43,7 +45,7 @@ export default function Showreel() {
           <video
             ref={video}
             className="block aspect-video w-full rounded-[20px] bg-pearl sm:rounded-[26px]"
-            poster="/video/showreel-poster.jpg"
+            poster={near ? "/video/showreel-poster.jpg" : undefined}
             controls
             muted
             loop

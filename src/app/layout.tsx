@@ -25,6 +25,7 @@ const instrument = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
+  preload: false,
   variable: "--font-instrument",
   display: "swap",
 });
@@ -72,7 +73,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }} />
         <link
           rel="preload"
-          href="/fonts/vaslix-icons.woff2"
+          href="/fonts/vaslix-icons-regular.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"

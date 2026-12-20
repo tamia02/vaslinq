@@ -92,7 +92,7 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
           <div className="opening-orbit"><i /><i /></div>
           <div className="opening-orbit second"><i /><i /></div>
           <div className="opening-mark">
-            <img src="/3d/vaslix-mark.webp" alt="" width={950} height={950} fetchPriority="high" />
+            <img src="/3d/vaslix-mark.webp" srcSet="/3d/vaslix-mark-460.webp 460w, /3d/vaslix-mark.webp 950w" sizes="(max-width: 640px) 56vw, 720px" alt="" width={950} height={950} fetchPriority="high" />
             <canvas ref={canvas} />
           </div>
           <div className="opening-title">Software <span className="serif-accent">&amp; AI</span></div>

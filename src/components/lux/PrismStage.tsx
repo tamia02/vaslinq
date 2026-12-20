@@ -134,7 +134,7 @@ export default function PrismStage({ shape = "knot" }: { shape?: PrismShape }) {
   return (
     <div className="prism-stage">
       <div className="prism-art">
-        <img src={`/3d/vaslix-${shape === "knot" ? "prism" : shape}.webp`} srcSet={shape === "knot" ? "/3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" : undefined} sizes={shape === "knot" ? "(max-width: 640px) 92vw, 820px" : undefined} width="1300" height="1300" fetchPriority="high" alt={labels[shape]} hidden={ready} />
+        <img src={`/3d/vaslix-${shape === "knot" ? "prism" : shape}.webp`} srcSet={shape === "knot" ? "/3d/vaslix-prism-540.webp 540w, /3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" : shape === "mark" ? undefined : `/3d/vaslix-${shape}-600.webp 600w, /3d/vaslix-${shape}.webp 950w`} sizes="(max-width: 640px) 92vw, 820px" width="1300" height="1300" fetchPriority="high" alt={labels[shape]} hidden={ready} />
         <canvas ref={canvas} tabIndex={ready ? 0 : -1} aria-hidden={!ready} aria-label="Rotate sculpture with the arrow keys or drag. Press Home to reset." className={ready ? "is-ready" : ""} />
       </div>
       {ready && <div className="prism-controls">
