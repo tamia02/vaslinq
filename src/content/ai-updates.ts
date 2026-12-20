@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-gpt-live-1-2-video-screen-sharing-support", date: "2026-12-18", source: "OpenAI",
+    title: "Who can share live video and screens with OpenAI’s GPT-Live-1.2?",
+    summary: "OpenAI has enabled live video and screen sharing in the ChatGPT mobile app for Plus, Pro, Business and Enterprise users on iOS and Android. GPT-Live-1.2 can follow the screen while listening and speaking, so a customer can show where they got stuck. Developers can build this into voice support through the OpenAI API. OpenAI cautions that the model can misread small text or assume someone finished a step they skipped.",
+    takeaway: "Our take: try a support call with a demo account. Skip a step in the setup and see whether the assistant notices. Ask the customer to confirm the result before closing the ticket.",
+    url: "https://openai.com/index/introducing-gpt-live-1-2/",
+  },
+  {
+    slug: "anthropic-claude-code-self-hosted-agent-proxy-data", date: "2026-12-18", source: "Anthropic",
+    title: "Claude Code’s self-hosted Agent Proxy beta: what data still reaches Anthropic?",
+    summary: "Anthropic’s new Linux proxy lets Claude Code use internal tools without handing service credentials to the coding session. The beta is open to eligible Team and Enterprise organisations using self-hosted runners with Claude Tag configured. The proxy checks requests with Anthropic before adding credentials. By default, those checks can include cookies or API keys from some request headers.",
+    takeaway: "Our take: test with a read-only service and dummy data. Review which headers leave your network and confirm that the runner cannot reach the service directly if the proxy blocks a request.",
+    url: "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+  },
+  {
     slug: "google-gemini-helium-api-pricing-automation", date: "2026-12-18", source: "Google",
     title: "Google Gemini Helium is rolling out. What does the API cost?",
     summary: "Google has started rolling out Gemini Helium to developers through the Gemini API and Google AI Studio for high-volume workflows. Google lists prices of $1.50 per million input tokens and $7.50 per million output tokens. At those rates, a batch using one million input tokens and 100,000 output tokens would cost $2.25 in token charges.",
