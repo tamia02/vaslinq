@@ -45,7 +45,7 @@ export default function ContactForm() {
       <h2 className="text-2xl font-bold tracking-[-0.03em]">Project enquiry</h2>
       <fieldset className="brief-services">
         <legend>I’m interested in</legend>
-        {["Website", "Software", "AI agents", "Automation"].map(option =>
+        {["ERP", "CRM", "Mobile app", "Custom software", "Website", "AI & automation"].map(option =>
           <label key={option}>
             <input type="checkbox" name="service" value={option} className="sr-only" />
             <span>{option}</span>
@@ -67,7 +67,7 @@ export default function ContactForm() {
         </div>
         <div className="space-y-2 sm:col-span-2">
           <label htmlFor="cf-message" className="text-[13px] font-semibold text-ink-soft">What would you like to build or automate?</label>
-          <textarea id="cf-message" name="message" rows={3} className="lux-field resize-y" placeholder="e.g. qualify WhatsApp leads and book calls automatically" />
+          <textarea id="cf-message" name="message" rows={3} className="lux-field resize-y" placeholder="e.g. track stock and orders across two factories" />
         </div>
       </div>
 

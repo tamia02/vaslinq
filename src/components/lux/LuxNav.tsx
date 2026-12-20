@@ -54,7 +54,8 @@ export default function LuxNav() {
     closeTimer.current = setTimeout(() => setMega(false), 160);
   };
 
-  const inServices = SERVICES.some((s) => pathname.startsWith(s.href));
+  const currentService = SERVICES.find((s) => s.href === pathname) ?? SERVICES.find((s) => pathname.startsWith(s.href + "/"));
+  const inServices = Boolean(currentService);
   const activeKey = inServices ? "services" : NAV.find((l) => pathname.startsWith(l.href))?.href ?? null;
   const pill = hover ?? activeKey;
 
@@ -209,7 +210,7 @@ export default function LuxNav() {
                 <motion.li key={s.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
                   <Link
                     href={s.href}
-                    className={`flex min-h-[56px] items-center gap-3 rounded-2xl px-4 ${pathname.startsWith(s.href) ? "bg-lilac text-violet" : "text-ink hover:bg-lilac"}`}
+                    className={`flex min-h-[56px] items-center gap-3 rounded-2xl px-4 ${currentService?.href === s.href ? "bg-lilac text-violet" : "text-ink hover:bg-lilac"}`}
                   >
                     <span className="material-symbols-outlined text-[20px] text-violet" aria-hidden="true">{s.icon}</span>
                     <span className="text-[17px] font-semibold">{s.label}</span>

@@ -32,11 +32,11 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Website Design & Software Development in Kanpur | Vaslix",
+    default: "Custom Software Development Company in India | Vaslix",
     template: "%s | Vaslix",
   },
   description:
-    "Vaslix is a Kanpur-based studio for website design, custom software and AI automation, serving businesses across Uttar Pradesh, India and worldwide.",
+    "Vaslix develops ERP systems, CRM software, business apps, websites and AI integrations from Kanpur, Uttar Pradesh for companies across India.",
   applicationName: "Vaslix",
   authors: [{ name: "Tasmiya Siddiqui" }],
   openGraph: {

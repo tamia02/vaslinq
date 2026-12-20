@@ -9,7 +9,7 @@ import FadeIn from "@/components/lux/FadeIn";
 
 export const metadata: Metadata = {
   title: "Contact Vaslix in Kanpur, Uttar Pradesh",
-  description: "Contact Kanpur-based Vaslix for website design, custom software and AI automation. Call +91 92367 93349 or book a discovery call to discuss your project.",
+  description: "Contact Kanpur-based Vaslix for custom ERP, CRM, mobile apps and software. Call +91 92367 93349 or book a discovery call to discuss your project.",
   alternates: { canonical: "https://www.vaslix.com/contact" },
 };
 
@@ -19,8 +19,8 @@ const FAQS: QA[] = [
     a: "Every build is scoped individually. After a short discovery call we send a clear proposal with fixed deliverables and timeline — no hidden fees.",
   },
   {
-    q: "Do you build custom software, or only AI bots?",
-    a: "Both. Alongside AI agents and automation we design and build SaaS platforms, e-commerce stores, dashboards and interactive websites — see our Work page for live examples.",
+    q: "Can you build software around our existing process?",
+    a: "Yes. We map your current workflow, agree on the roles and reports, and plan a pilot for your ERP, CRM or app. We also build websites and AI integrations.",
   },
   {
     q: "Which languages can the AI agents speak?",

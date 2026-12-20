@@ -6,7 +6,7 @@ export const SITE_URL = "https://www.vaslix.com";
 export const BUSINESS = {
   name: "Vaslix",
   legalName: "Vaslix",
-  tagline: "Website Design, Software Development & AI Automation in Kanpur",
+  tagline: "Custom Software, ERP, CRM and Business Apps in India",
   email: "tasmiya@vaslix.com",
   personalEmail: "tasmiyasiddiqui457@gmail.com",
   phone: "+91-9236793349",
@@ -46,7 +46,7 @@ export function siteJsonLd() {
         image: `${SITE_URL}/og.png`,
         logo: `${SITE_URL}/logo.png`,
         description:
-          "Vaslix is a Kanpur-based website design and software development studio serving Uttar Pradesh, India and worldwide with business websites, SaaS, CRM systems and AI automation.",
+          "Vaslix is a custom software development company in Kanpur, Uttar Pradesh. It builds manufacturing and construction ERP systems, CRMs, mobile apps, web applications and websites for businesses across India.",
         telephone: BUSINESS.phone,
         email: BUSINESS.email,
         address: postal,
@@ -58,6 +58,10 @@ export function siteJsonLd() {
           { "@type": "Place", name: "Worldwide" },
         ],
         knowsAbout: [
+          "Manufacturing ERP",
+          "Construction project management software",
+          "Customer relationship management",
+          "Mobile app development",
           "Website design",
           "Website development",
           "E-commerce development",
@@ -73,8 +77,13 @@ export function siteJsonLd() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "AI & software services",
+          name: "Software development and integrations",
           itemListElement: [
+            "Custom ERP development",
+            "Manufacturing ERP",
+            "Construction ERP",
+            "Custom CRM development",
+            "Mobile and web apps",
             "AI WhatsApp chatbots",
             "AI voice calling agents",
             "Website AI chatbots",

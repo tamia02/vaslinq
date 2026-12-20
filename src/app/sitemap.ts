@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { ARTICLES } from '@/content/insights'
 import { AI_UPDATES } from '@/content/ai-updates'
+import { solutions } from '@/content/solutions'
 import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ai-agents',
     '/automation',
     '/software',
+    ...solutions.map(({ slug }) => '/software/' + slug),
     '/website-design-kanpur',
     '/website-design-uttar-pradesh',
     '/tools',
@@ -19,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/insights',
     '/ai-updates',
-    '/tools',
     '/contact',
     '/privacy-policy',
     '/terms',

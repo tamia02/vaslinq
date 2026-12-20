@@ -1,12 +1,18 @@
-# Vaslix — AI Agency
+# Vaslix — Custom software development company in India
 
-> Vaslix is an AI agency and custom software studio based in India. It designs and builds AI WhatsApp and voice agents, business and CRM automation, and custom software (SaaS platforms, marketplaces, e-commerce and premium websites) for businesses in India and worldwide. Founded by Tasmiya Siddiqui.
+> Vaslix builds ERP systems, CRMs and business apps for manufacturers, construction companies and sales teams. Founded by Tasmiya Siddiqui, Vaslix works online from Kanpur, Uttar Pradesh, India. The company also builds websites, AI agents and integrations.
 
 ## Service area
 - India and worldwide
 - Languages for AI agents: Hindi, English, Hinglish, Arabic and regional languages
 
 ## Services
+- [Custom ERP development](https://www.vaslix.com/software/erp-development) for purchases, stock, receiving and approvals.
+- [Manufacturing ERP](https://www.vaslix.com/software/manufacturing-erp) for material planning, job work and dispatch.
+- [Construction ERP](https://www.vaslix.com/software/construction-erp) for BOQ, site inventory, measurements and contractor billing.
+- [CRM development](https://www.vaslix.com/software/custom-crm) for enquiries, quotes and follow-ups.
+- [Business app development](https://www.vaslix.com/software/mobile-app-development) for field and office teams.
+- [Software in Uttar Pradesh](https://www.vaslix.com/software/uttar-pradesh) for multi-branch operations.
 - [Free Tools](https://www.vaslix.com/tools): resume maker, SEO and AI visibility checks, invoices, email drafts and creative tools.
 - [AI Agents](https://www.vaslix.com/ai-agents): AI WhatsApp chatbots, AI voice calling agents and website chatbots that answer customers, qualify leads and book appointments 24/7.
 - [Automation](https://www.vaslix.com/automation): business and CRM automation, follow-up systems, lead generation and AI content systems, integrated with tools like WhatsApp, Gmail, Google Calendar and Sheets.

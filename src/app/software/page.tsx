@@ -16,30 +16,30 @@ import { MockShot } from "@/components/lux/demos/Mocks";
 export const metadata: Metadata = {
   title: "Software Development Company in Kanpur",
   description:
-    "Custom software development in Kanpur, Uttar Pradesh: SaaS platforms, CRM systems, business dashboards and e-commerce. Explore Vaslix projects and request a scope.",
+    "Custom software development in Kanpur, Uttar Pradesh. Plan a manufacturing or construction ERP, sales CRM, field app or web portal with Vaslix.",
   alternates: { canonical: "https://www.vaslix.com/software" },
 };
 
 const BUILDS = [
-  { icon: "dashboard", title: "SaaS platforms", desc: "Multi-user products with auth, dashboards, billing and credit systems — like launchOS.", span: "md:col-span-7" },
-  { icon: "shopping_bag", title: "Premium e-commerce", desc: "Custom storefronts with wishlists, profiles and checkout that feel like the brand.", span: "md:col-span-5" },
-  { icon: "view_in_ar", title: "3D & interactive web", desc: "Cinematic, motion-rich sites that make brands impossible to ignore.", span: "md:col-span-4" },
-  { icon: "hub", title: "Internal tools & CRMs", desc: "Dashboards, pipelines and ops tools built around your team.", span: "md:col-span-4" },
-  { icon: "language", title: "Marketing websites", desc: "Fast, SEO-ready sites engineered to turn visitors into leads.", span: "md:col-span-4" },
+  { icon: "dashboard", title: "Manufacturing ERP", desc: "Plan material purchases, track job work and see which orders are ready for dispatch.", span: "md:col-span-6", slug: "manufacturing-erp" },
+  { icon: "construction", title: "Construction ERP", desc: "Compare site costs with your BOQ and reconcile quantities before approving a subcontractor bill.", span: "md:col-span-6", slug: "construction-erp" },
+  { icon: "account_tree", title: "Custom ERP", desc: "Connect requests, approvals, purchases and stock records across departments.", span: "md:col-span-4", slug: "erp-development" },
+  { icon: "hub", title: "CRM systems", desc: "Give each enquiry an owner, a quote history and a next action.", span: "md:col-span-4", slug: "custom-crm" },
+  { icon: "deployed_code", title: "Mobile & web apps", desc: "Capture field orders and service notes, even when a connection drops.", span: "md:col-span-4", slug: "mobile-app-development" },
 ];
 
 const QUALITIES = [
-  { value: "3D / Interactive", label: "Design type" },
-  { value: "Ultra-fast", label: "Performance" },
-  { value: "Revenue-focused", label: "UX strategy" },
-  { value: "AI-first", label: "Integration" },
+  { value: "Workflow", label: "Process mapping" },
+  { value: "Prototype", label: "Team feedback" },
+  { value: "Pilot", label: "Test with real users" },
+  { value: "Rollout", label: "Training and support" },
 ];
 
 const CRM = [
   { label: "Lead tracking", value: "Real-time pipeline" },
   { label: "Team dashboards", value: "Unified command" },
-  { label: "Automated reminders", value: "Zero missed leads" },
-  { label: "Sales analytics", value: "Smart forecasting" },
+  { label: "Automated reminders", value: "Follow-up queue" },
+  { label: "Sales analytics", value: "Quote status" },
 ];
 
 const STACK_ROWS = [
@@ -125,8 +125,8 @@ export default function SoftwarePage() {
     "@type": "Service",
     provider: { "@id": "https://www.vaslix.com/#organization" },
     name: "Custom Software Development in Kanpur",
-    areaServed: [{ "@type": "City", name: "Kanpur" }, { "@type": "AdministrativeArea", name: "Uttar Pradesh" }],
-    description: "Custom software development from Kanpur: web applications, SaaS platforms, dashboards, CRM systems and e-commerce for businesses across Uttar Pradesh and India.",
+    areaServed: [{ "@type": "Country", name: "India" }, { "@type": "City", name: "Kanpur" }, { "@type": "AdministrativeArea", name: "Uttar Pradesh" }],
+    description: "Custom ERP, CRM and business apps developed in Kanpur for teams across Uttar Pradesh and India.",
   };
 
   return (
@@ -136,7 +136,7 @@ export default function SoftwarePage() {
         eyebrow="Custom Software"
         shape="block"
         lines={["Software development", <span key="a" className="serif-accent">in Kanpur.</span>]}
-        sub="We build SaaS platforms, dashboards, CRMs and online stores from Kanpur, Uttar Pradesh for teams across India."
+        sub="We build ERP systems for factories and contractors, CRMs for sales teams, and mobile apps for staff in the field."
       >
         <div className="flex flex-wrap items-center gap-3">
           <Magnetic>
@@ -150,7 +150,7 @@ export default function SoftwarePage() {
       </PageHero>
 
       <section className="mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:py-28">
-        <SectionHead eyebrow="What we build" lines={["Products, not", <><span key="a" className="serif-accent">templates.</span></>]} />
+        <SectionHead eyebrow="What we build" lines={["Software for", <span key="a" className="serif-accent">your team.</span>]} />
         <div className="mt-14 grid gap-6 md:grid-cols-12">
           {BUILDS.map((b, i) => (
             <FadeIn key={b.title} delay={(i % 3) * 80} className={b.span}>
@@ -158,13 +158,19 @@ export default function SoftwarePage() {
                 <span className="lux-icon">
                   <span className="material-symbols-outlined text-[28px]" aria-hidden="true">{b.icon}</span>
                 </span>
-                <h3 className="mt-8 text-[22px] font-bold tracking-[-0.02em]">{b.title}</h3>
+                <h3 className="mt-8 text-[22px] font-bold tracking-[-0.02em]"><Link className="hover:text-violet" href={"/software/" + b.slug}>{b.title} ↗</Link></h3>
                 <p className="mt-2 leading-[1.65] text-ink-mute">{b.desc}</p>
               </TiltCard>
             </FadeIn>
           ))}
         </div>
       </section>
+
+      <nav aria-label="More development services" className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 px-6 pb-12 font-semibold text-violet sm:px-8">
+        <Link href="/software/uttar-pradesh">Software across Uttar Pradesh ↗</Link>
+        <Link href="/website-design-kanpur">Website design in Kanpur ↗</Link>
+        <Link href="/website-design-uttar-pradesh">Websites across Uttar Pradesh ↗</Link>
+      </nav>
 
       {/* Qualities */}
       <section className="border-y border-line bg-paper">
@@ -181,7 +187,7 @@ export default function SoftwarePage() {
       {/* Recently shipped — sticky stack */}
       <section className="mx-auto max-w-6xl px-4 py-24 sm:px-8 lg:py-32">
         <div className="flex flex-col gap-6 px-2 sm:px-0 md:flex-row md:items-end md:justify-between">
-          <SectionHead eyebrow="Recently shipped" lines={["Live, in production,", <><span key="a" className="serif-accent">earning.</span></>]} />
+          <SectionHead eyebrow="Recently shipped" lines={["See our", <span key="a" className="serif-accent">live projects.</span>]} />
           <FadeIn>
             <Link href="/work" className="lux-btn lux-btn-ghost">All projects</Link>
           </FadeIn>
@@ -197,7 +203,7 @@ export default function SoftwarePage() {
           <SectionHead
             eyebrow="CRM & operations"
             lines={["Systems your team", <><span key="a" className="serif-accent">actually uses.</span></>]}
-            sub="Custom CRMs and operations tools built around your specific workflow — not the other way round."
+            sub="See who owns each enquiry, which quotes need attention and when the next follow-up is due."
           />
           <FadeIn delay={100}>
             <ul className="lux-card divide-y divide-line !rounded-[28px] !bg-pearl">

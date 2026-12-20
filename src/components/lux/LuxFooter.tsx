@@ -14,12 +14,14 @@ const COLUMNS = [
   {
     title: "Services",
     links: [
+      { href: "/software", label: "Custom software" },
+      { href: "/software/erp-development", label: "ERP development" },
+      { href: "/software/custom-crm", label: "CRM development" },
+      { href: "/software/mobile-app-development", label: "Business apps" },
       { href: "/website-design-kanpur", label: "Website Design in Kanpur" },
       { href: "/website-design-uttar-pradesh", label: "Website Design in Uttar Pradesh" },
-      { href: "/software", label: "Custom Software & SaaS" },
       { href: "/ai-agents", label: "AI Chat & Voice Agents" },
       { href: "/automation", label: "Business Automation" },
-      { href: "/software#growth", label: "Meta Ads & Creatives" },
     ],
   },
   {
@@ -164,7 +166,7 @@ export default function LuxFooter() {
             <Wordmark className="text-[25px] text-ink" />
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed text-ink-mute">
-            Website design, custom software and AI automation — based in Kanpur, serving Uttar Pradesh and worldwide.
+            Custom ERP, CRM and business apps. Built in Kanpur for teams across India.
           </p>
           <ul className="mt-6 flex items-center gap-2" aria-label="Countries we serve">
             {COUNTRIES.map((c) => (

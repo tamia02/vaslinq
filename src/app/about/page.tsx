@@ -6,16 +6,16 @@ import CtaBand from "@/components/lux/sections/CtaBand";
 import { BUSINESS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About — AI & Software Studio",
+  title: "About Our Custom Software Company in Kanpur",
   description:
-    "Vaslix is an AI agency and software studio founded by Tasmiya Siddiqui, building AI and automation for businesses in India and worldwide.",
+    "Founded by Tasmiya Siddiqui in Kanpur, Vaslix develops ERP, CRM and business apps for manufacturing, construction and service teams across India.",
   alternates: { canonical: "https://www.vaslix.com/about" },
 };
 
 const values = [
-  { title: "Design", href: "/software", text: "We sketch the steps a visitor takes from the first click to a purchase or enquiry.", shape:"block" },
-  { title: "Conversation", href: "/ai-agents", text: "We build voice and chat agents around the questions your customers actually ask.", shape:"crystal" },
-  { title: "Automation", href: "/automation", text: "We connect your inbox, calendar and CRM so a new lead gets a follow-up.", shape:"ring" },
+  { title: "Operations", href: "/software/erp-development", text: "We map stock movements, approvals and costs before building your ERP.", shape:"block" },
+  { title: "Sales", href: "/software/custom-crm", text: "We design a CRM around how your team handles leads and quotations.", shape:"crystal" },
+  { title: "Field work", href: "/software/mobile-app-development", text: "We build apps for staff who need to log orders and updates on the move.", shape:"ring" },
 ];
 
 export default function AboutPage() {
@@ -35,7 +35,7 @@ export default function AboutPage() {
           <div className="about-intro">
             <p className="lux-eyebrow">About Vaslix</p>
             <h1>Made in Kanpur.<br /><span className="serif-accent">Built for you.</span></h1>
-            <p>We’re an online design and development studio building websites, custom software and AI agents for teams around the world.</p>
+            <p>We’re a custom software company building ERP systems, CRMs and apps for businesses across India. We also design websites and integrate AI tools.</p>
             <Link className="lux-btn lux-btn-primary" href="/work">Explore our work ↗</Link>
           </div>
           <div className="inner-art"><PrismStage shape="mark" /></div>
@@ -49,7 +49,7 @@ export default function AboutPage() {
         </div>
         <div>
           <p>Tasmiya founded Vaslix to help small teams spend less time on repetitive work. She starts each project by asking <em>“Where does your team lose time?”</em></p>
-          <p>For a property broker, that might mean answering a midnight enquiry. For a school, it could mean keeping track of admissions. The answer shapes what we build.</p>
+          <p>For a factory, that might mean tracing material sent out for job work. For a contractor, it could mean reconciling site measurements before billing. The answer shapes what we build.</p>
           <small>MSME registered · {BUSINESS.udyamRegistration}</small>
         </div>
       </section>

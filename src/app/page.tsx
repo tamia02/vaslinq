@@ -13,33 +13,33 @@ import StepTabs, { type Step } from "@/components/lux/sections/StepTabs";
 import { MockCode, MockDashboard, MockShot } from "@/components/lux/demos/Mocks";
 
 export const metadata: Metadata = {
-  title: { absolute: "Website Design & Software Development in Kanpur | Vaslix" },
+  title: { absolute: "Custom Software Development Company in India | Vaslix" },
   description:
-    "Kanpur-based Vaslix builds business websites, e-commerce stores, custom software and AI automation. Serving Kanpur and Uttar Pradesh. Discuss your project.",
+    "Vaslix builds custom ERP systems, CRM software and business apps for Indian manufacturers, contractors and sales teams from Kanpur, Uttar Pradesh.",
   alternates: { canonical: "https://www.vaslix.com" },
 };
 
 const PILLARS = [
   {
-    href: "/software",
-    title: "Custom Software & SaaS",
-    cta: "Explore software",
+    href: "/software/erp-development",
+    title: "Custom ERP",
+    cta: "Explore ERP",
     shape: "block",
-    desc: "Websites, storefronts and software built for your business.",
+    desc: "Connect purchases, inventory, production and site costs.",
   },
   {
-    href: "/ai-agents",
-    title: "AI Chat & Voice Agents",
-    cta: "Explore AI agents",
+    href: "/software/custom-crm",
+    title: "CRM software",
+    cta: "Explore CRM",
     shape: "crystal",
-    desc: "AI agents that answer enquiries and book appointments.",
+    desc: "Track enquiries, assign leads and follow up on quotes.",
   },
   {
-    href: "/automation",
-    title: "Business Automation",
-    cta: "Explore automation",
+    href: "/software/mobile-app-development",
+    title: "Business apps",
+    cta: "Explore apps",
     shape: "ring",
-    desc: "Connect your tools. Automate follow-ups and everyday tasks.",
+    desc: "Take orders and update field reports from a phone.",
   },
 ] as const;
 
@@ -84,12 +84,12 @@ const TRUSTED = ["GharLeads", "Online Sallutions", "softwarehub.tech", "Aandré 
 
 const FAQS = [
   {
-    q: "Do you offer website design and software development in Kanpur?",
-    a: "Yes. Vaslix is based in Kanpur, Uttar Pradesh and builds business websites, e-commerce stores, custom software and AI automation. We also work remotely with businesses elsewhere in Uttar Pradesh and across India.",
+    q: "What custom software does Vaslix build?",
+    a: "We build ERP systems for factories and construction sites, CRMs for sales teams, and mobile and web apps. Our team works online from Kanpur, Uttar Pradesh, with businesses across India.",
   },
   {
-    q: "What does Vaslix build for businesses?",
-    a: "Vaslix builds custom websites, SaaS platforms, e-commerce stores, AI chat and voice agents, and business automations. Each project is scoped around your workflows and the tools your team uses.",
+    q: "Can we start with just one department?",
+    a: "Yes. A factory might start with stock and job cards, or a contractor with site purchases. We can connect more teams after the first workflow has been tested.",
   },
   {
     q: "Can your AI agents connect to our CRM and WhatsApp?",
@@ -128,10 +128,10 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Service",
     provider: { "@id": "https://www.vaslix.com/#organization" },
-    name: "Custom Software & AI Automation",
-    serviceType: "AI agency",
+    name: "Custom ERP, CRM and business application development",
+    serviceType: "Custom software development",
     areaServed: ["Kanpur", "Uttar Pradesh", "India", "Worldwide"],
-    description: "Website design, custom software, SaaS platforms and AI automation from Kanpur-based Vaslix, serving Uttar Pradesh and worldwide.",
+    description: "Custom ERP, CRM, mobile apps and web software for Indian manufacturers, contractors and service businesses.",
   };
 
   return (
@@ -141,9 +141,9 @@ export default function Home() {
       <section className="studio-hero" aria-labelledby="studio-heading">
         <div className="studio-intro">
           <div className="studio-copy">
-            <p className="studio-label">Design &amp; development studio</p>
-            <h1 id="studio-heading">Software &amp; AI<br />that work<br /><em>while you sleep.</em></h1>
-            <p className="studio-description">We build custom websites, software and AI agents that answer enquiries, book calls and keep sales moving.</p>
+            <p className="studio-label">Software development · India</p>
+            <h1 id="studio-heading">Custom<br />{" "}software for<br />{" "}<em>your business.</em></h1>
+            <p className="studio-description">We build ERP systems, CRMs and mobile apps for manufacturers, construction companies and sales teams across India.</p>
             <div className="studio-actions">
               <a href="#contact" aria-label="Start a project" className="lux-btn lux-btn-primary">
                 Start a project
@@ -174,6 +174,11 @@ export default function Home() {
             </FadeIn>
           ))}
         </ul>
+        <nav aria-label="Industry software" className="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-3 text-[15px] font-semibold text-violet">
+          <Link className="py-2 hover:underline" href="/software/manufacturing-erp">Manufacturing ERP ↗</Link>
+          <Link className="py-2 hover:underline" href="/software/construction-erp">Construction ERP ↗</Link>
+          <Link className="py-2 hover:underline" href="/software">All software services ↗</Link>
+        </nav>
       </section>
 
       <WorkShowcase />
@@ -189,13 +194,14 @@ export default function Home() {
 
       <section aria-labelledby="local-services" className="studio-local mx-auto max-w-6xl px-6 sm:px-8">
         <div>
-          <p className="lux-eyebrow">Our studio</p>
+          <p className="lux-eyebrow">Our company</p>
           <h2 id="local-services" className="display mt-4 text-[clamp(36px,4.6vw,60px)] font-bold">Based in <span className="serif-accent">Kanpur.</span></h2>
-          <p className="mt-4 text-lg text-ink-soft">Serving businesses across Uttar Pradesh and beyond.</p>
+          <p className="mt-4 text-lg text-ink-soft">Working online with teams across Uttar Pradesh and India.</p>
         </div>
         <div>
-          <Link href="/website-design-kanpur">Website designer in Kanpur</Link>
           <Link href="/software">Software development in Kanpur</Link>
+          <Link href="/software/uttar-pradesh">Custom software in Uttar Pradesh</Link>
+          <Link href="/website-design-kanpur">Website designer in Kanpur</Link>
           <Link href="/website-design-uttar-pradesh">Website design across Uttar Pradesh</Link>
         </div>
       </section>
@@ -224,7 +230,7 @@ export default function Home() {
         <p className="lux-eyebrow">Frequently asked questions</p>
         <h2 id="faq-heading" className="display mt-4 text-[clamp(32px,4vw,52px)] font-bold">Before we get started</h2>
         <p className="mt-4 text-[14px] text-ink-mute">
-          Last updated: <time dateTime="2026-11-21">21 November 2026</time>
+          Last updated: <time dateTime="2026-12-20">20 December 2026</time>
         </p>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {FAQS.map((faq) => (
