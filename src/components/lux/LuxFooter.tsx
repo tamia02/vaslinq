@@ -172,6 +172,7 @@ export default function LuxFooter() {
             {COUNTRIES.map((c) => (
               <li key={c.code}>
                 <img
+                  loading="lazy"
                   src={`/flags/${c.code}.svg`}
                   alt={c.name}
                   title={c.name}

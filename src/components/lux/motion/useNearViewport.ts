@@ -3,7 +3,7 @@
 import { useEffect, useState, type RefObject } from "react";
 
 // Load once, a little ahead of the scroll, and keep media mounted on return.
-export function useNearViewport(ref: RefObject<Element | null>, immediate = false) {
+export function useNearViewport(ref: RefObject<Element | null>, immediate = false, margin = 360) {
   const [near, setNear] = useState(immediate);
   useEffect(() => {
     const node = ref.current;
@@ -17,9 +17,9 @@ export function useNearViewport(ref: RefObject<Element | null>, immediate = fals
         setNear(true);
         observer.disconnect();
       }
-    }, { rootMargin: "360px 0px" });
+    }, { rootMargin: `${margin}px 0px` });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [ref, near]);
+  }, [ref, near, margin]);
   return near;
 }

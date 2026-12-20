@@ -1,4 +1,5 @@
 import { MARK_VIOLET, MARK_MINT } from "./brandMark";
+import { prismRenderer, transform } from "./prismRenderer";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -52,18 +53,26 @@ function ribbon() {
 }
 
 // Analytic studio reflections keep the polished finish without a large HDR map.
-const vertexShader = `
-  varying vec3 n, p;
-  varying vec2 tex;
+const vertexShader = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 position;
+  layout(location=1) in vec3 normal;
+  layout(location=2) in vec2 uv;
+  uniform mat4 modelViewMatrix, projectionMatrix;
+  uniform mat3 normalMatrix;
+  out vec3 n, p;
+  out vec2 tex;
   void main() {
     n = normalMatrix * normal;
     p = (modelViewMatrix * vec4(position,1.)).xyz;
     tex = uv;
     gl_Position = projectionMatrix * vec4(p,1.);
   }`;
-const fragmentShader = `
-  varying vec3 n, p;
-  varying vec2 tex;
+const fragmentShader = `#version 300 es
+  precision highp float;
+  in vec3 n, p;
+  in vec2 tex;
+  out vec4 outputColor;
   uniform float bead;
   uniform bool logoTile;
   float strip(float x, float w) { return exp(-pow(abs(x)/w,2.)); }
@@ -101,24 +110,18 @@ const fragmentShader = `
       color = mix(glass * face, clamp(color,0.,1.),.29 + .6 * fres);
       color += .32*strip(p.y+.44*p.x-.46,.21);
     }
-    gl_FragColor=vec4(color,1.);
+    outputColor=vec4(color,1.);
   }`;
 
 export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot") {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-4.6,4.6,4.6,-4.6,.1,30);
-  camera.position.z = 12;
-  const material = (bead: number) => new THREE.ShaderMaterial({
-    vertexShader, fragmentShader, uniforms: { bead: { value: bead }, logoTile: { value:false } },
-  });
-  const knot = new THREE.Group();
-  const parts: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>[] = [];
+  const renderer = prismRenderer(canvas, vertexShader, fragmentShader);
+  const knot = transform();
+  const mesh = (geometry: THREE.BufferGeometry, tint: number) => ({ ...transform(), geometry, tint });
+  const parts: ReturnType<typeof mesh>[] = [];
   function part(geometry: THREE.BufferGeometry, tint = 0) {
-    const mesh = new THREE.Mesh(geometry, material(tint));
-    parts.push(mesh);
-    knot.add(mesh);
-    return mesh;
+    const item = mesh(geometry, tint);
+    parts.push(item);
+    return item;
   }
   if (shape === "mark") {
     // The approved mark consists of closed, straight-edged polygons in a 48-unit viewBox.
@@ -136,7 +139,7 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
           depth: .72, bevelThickness: .095, bevelSize: .046, bevelSegments: 6,
         });
         geometry.translate(0, 0, -.36);
-        part(geometry, side + 1).material.uniforms.logoTile.value = true;
+        part(geometry, side + 1);
       }
     });
   } else if (shape === "block") {
@@ -157,20 +160,18 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
       link.rotation.x = i * .69;
     }
   } else part(ribbon());
-  scene.add(knot);
   const [rx,ry,rz] = { mark:[.28,-.45,-.09], knot:[.16,-.23,-.39], block:[.54,-.63,.02], crystal:[.17,-.32,-.15], ring:[.1,-.12,.58] }[shape];
   const sphere = new THREE.SphereGeometry(1, 48, 32);
   const positions = [[-3.45,2.3,.26],[3.48,-2.12,.36],[3.7,1.8,.14]];
   const beads = positions.map(([x,y,size],i)=>{
-    const ball = new THREE.Mesh(sphere,material(i === 1 ? 2 : 1));
+    const ball = mesh(sphere, i === 1 ? 2 : 1);
     ball.scale.setScalar(size);
     ball.position.set(x,y,.5);
-    scene.add(ball);
     return ball;
   });
   return {
     resize(size: number) {
-      renderer.setSize(size,size,false);
+      renderer.resize(size);
     },
     draw(time: number, x: number, y: number, scroll = 0, { opening, activity = 0 }: { opening?: number; activity?: number } = {}) {
       knot.rotation.set(rx+Math.sin(time*.53)*.14+y, ry+Math.sin(time*.4)*.24+x, rz+Math.sin(time*.24)*.17,shape === "knot" ? "YXZ" : "ZXY");
@@ -196,12 +197,13 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
       if (shape === "crystal") parts.forEach((bar,i) => { bar.scale.y = 1 + Math.sin(time*2.4+i+activity*6)*(.14 + activity*.17); });
       knot.position.y = (shape === "knot" ? -.35 : 0)+.08*Math.sin(time*.84);
       beads.forEach((b,i)=>{ b.position.y = positions[i][1]+.14*Math.sin(time+i*2); });
-      renderer.render(scene,camera);
+      if (!renderer.begin(knot)) return;
+      for (const item of parts) renderer.draw(item, true, shape === "mark");
+      for (const bead of beads) renderer.draw(bead, false, false);
     },
     dispose(){
       for (const mesh of parts) mesh.geometry.dispose();
       sphere.dispose();
-      for(const mesh of [...parts,...beads]) mesh.material.dispose();
       renderer.dispose();
     }
   };

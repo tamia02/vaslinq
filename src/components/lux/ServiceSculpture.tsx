@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useNearViewport } from "./motion/useNearViewport";
 import { useReducedMotion } from "./motion/useReducedMotion";
 
 type ServiceShape = "block" | "crystal" | "ring";
 
 export default function ServiceSculpture({ shape, index }: { shape: ServiceShape; index: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const near = useNearViewport(canvas, false, 120);
   const reduced = useReducedMotion();
   useEffect(() => {
     const node = canvas.current;
@@ -102,7 +104,8 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
       <span className="service-no">0{index + 1}</span>
       <div className="service-halo"><i /><i /></div>
       <div className="service-model">
-        <img src={`/3d/vaslix-${shape}.webp`} srcSet={`/3d/vaslix-${shape}-320.webp 320w, /3d/vaslix-${shape}-600.webp 600w, /3d/vaslix-${shape}.webp 950w`} sizes="(max-width: 640px) 38vw, 340px" alt="" width={360} height={360} loading="lazy" />
+        {!near && <noscript><img src={`/3d/vaslix-${shape}-320.webp`} alt="" width={360} height={360} /></noscript>}
+        {near && <img src={`/3d/vaslix-${shape}.webp`} srcSet={`/3d/vaslix-${shape}-320.webp 320w, /3d/vaslix-${shape}-600.webp 600w, /3d/vaslix-${shape}.webp 950w`} sizes="(max-width: 640px) 38vw, 340px" alt="" width={360} height={360} loading="lazy" />}
         <canvas ref={canvas} />
       </div>
     </div>

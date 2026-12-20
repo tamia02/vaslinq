@@ -136,6 +136,7 @@ export default function Home() {
 
   return (
     <>
+      <link rel="preload" as="image" imageSrcSet="/3d/vaslix-prism-540.webp 540w, /3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" imageSizes="(max-width: 640px) 92vw, 820px" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="studio-hero" aria-labelledby="studio-heading">
@@ -149,7 +150,7 @@ export default function Home() {
                 Start a project
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg>
               </a>
-              <Link href="/work" className="lux-btn lux-btn-ghost">View our work</Link>
+              <Link href="/work" prefetch={false} className="lux-btn lux-btn-ghost">View our work</Link>
             </div>
           </div>
           <PrismStage />
