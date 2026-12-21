@@ -4,7 +4,7 @@ export const LATEST_ARTICLES = [
     title: "A certificate is not a skill. Here is how to list it without pretending it is.",
     category: "Resume & Job Search",
     excerpt: "Where certifications belong on a resume, how much detail to give, which ones are worth listing at all, and how to write a line that survives the interview question that follows.",
-    description: "How to list certifications on a resume: where they go, what detail to include, which ones to leave off, and how to write a line you can defend in the interview.",
+    description: "How to list certifications on a resume: where they go, what detail to include, which to leave off, and how to write a line you can defend.",
     published: "2026-12-21",
     readMins: 5,
     icon: "assignment",
