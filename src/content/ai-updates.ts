@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-opus-sonnet-5-6-structured-outputs", date: "2026-12-21", source: "Anthropic",
+    title: "What if Claude Opus or Sonnet 5.6 misses a JSON field?",
+    summary: "Developers using Claude Opus 5.6 or Sonnet 5.6 can no longer assume every structured response will match the field rules their app supplies. The change affects JSON responses and strict tool calls. When Claude cannot meet those rules, the API reports the stop reason schema_enforcement_failed. Amazon Bedrock currently returns an HTTP 400 error instead.",
+    takeaway: "Our take: test an invoice with a missing quantity before switching models. Check that the integration flags the invoice for review and leaves stock levels unchanged.",
+    url: "https://claude.com/changelog/structured-outputs-v2",
+  },
+  {
+    slug: "claude-opus-5-6-zero-data-retention", date: "2026-12-21", source: "Anthropic",
+    title: "Can teams keep zero data retention on Claude Opus 5.6?",
+    summary: "Anthropic now requires data retention by default for Claude Opus 5.6, including when a team uses a cloud provider. On the direct Claude API, customers with zero data retention need to qualify for an exception. If they do not qualify, requests to Opus 5.6 fail while that setting remains in place.",
+    takeaway: "Our take: before moving a support inbox to Opus 5.6, confirm eligibility with your provider and test with a fictional ticket. If the call fails, keep the existing workflow in place while the team reviews its customer data commitments.",
+    url: "https://claude.com/changelog/claude-opus-5-6-data-retention",
+  },
+  {
     slug: "openai-gpt-live-1-2-video-screen-sharing-support", date: "2026-12-18", source: "OpenAI",
     title: "Who can share live video and screens with OpenAI’s GPT-Live-1.2?",
     summary: "OpenAI has enabled live video and screen sharing in the ChatGPT mobile app for Plus, Pro, Business and Enterprise users on iOS and Android. GPT-Live-1.2 can follow the screen while listening and speaking, so a customer can show where they got stuck. Developers can build this into voice support through the OpenAI API. OpenAI cautions that the model can misread small text or assume someone finished a step they skipped.",
