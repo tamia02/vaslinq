@@ -4,7 +4,7 @@ export const LATEST_ARTICLES = [
     title: "You freelanced for two years. Your resume says “self-employed” and nothing else.",
     category: "Resume & Job Search",
     excerpt: "Freelance work counts as work, but only if you write it so a stranger can measure it. Here is how to turn scattered projects into a section a full-time employer can read, with examples.",
-    description: "How to list freelance work on a resume: what to call yourself, which projects to include, how to write the bullets, and how to answer the gap question honestly.",
+    description: "How to list freelance work on a resume: what to call yourself, which projects to include, and how to write the bullets honestly.",
     published: "2026-12-22",
     readMins: 6,
     icon: "assignment",
