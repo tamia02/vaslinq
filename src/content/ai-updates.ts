@@ -1,8 +1,8 @@
 export const AI_UPDATES = [
   {
     slug: "claude-opus-sonnet-5-6-structured-outputs", date: "2026-12-21", source: "Anthropic",
-    title: "What if Claude Opus or Sonnet 5.6 misses a JSON field?",
-    summary: "Developers using Claude Opus 5.6 or Sonnet 5.6 can no longer assume every structured response will match the field rules their app supplies. The change affects JSON responses and strict tool calls. When Claude cannot meet those rules, the API reports the stop reason schema_enforcement_failed. Amazon Bedrock currently returns an HTTP 400 error instead.",
+    title: "Do Claude Opus and Sonnet 5.6 still guarantee structured JSON?",
+    summary: "Claude Opus 5.6 and Sonnet 5.6 no longer guarantee that JSON responses or strict tool calls will match the schema your app provides. When Claude cannot meet those rules, the API reports the stop reason schema_enforcement_failed. Amazon Bedrock currently returns an HTTP 400 error instead.",
     takeaway: "Our take: test an invoice with a missing quantity before switching models. Check that the integration flags the invoice for review and leaves stock levels unchanged.",
     url: "https://claude.com/changelog/structured-outputs-v2",
   },

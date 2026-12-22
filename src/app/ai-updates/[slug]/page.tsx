@@ -79,7 +79,7 @@ export default async function UpdatePage({ params }: Props) {
       <h1 className="mt-6 text-[clamp(32px,5vw,52px)] font-bold leading-[1.1] tracking-tight">{update.title}</h1>
       <p className="mt-5 text-sm leading-relaxed text-ink-mute">Announcement: <time dateTime={update.date}>{new Date(`${update.date}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time> · Curated by <Link href="/about" className="underline">Vaslix</Link></p>
     </header>
-    <section className="mt-8"><h2 className="text-2xl font-bold">What changed?</h2><p className="mt-4 text-lg leading-relaxed text-ink-soft">{update.summary}</p></section>
+    <section className="mt-8"><h2 className="text-2xl font-bold">What changed?</h2><p className="mt-4 text-lg leading-relaxed text-ink-soft [overflow-wrap:anywhere]">{update.summary}</p></section>
     <section className="mt-8 rounded-3xl bg-pearl p-6 sm:p-8"><h2 className="text-xl font-bold">What does this mean for your business?</h2><p className="mt-4 text-base leading-relaxed text-ink-soft">{update.takeaway}</p></section>
     <a href={update.url} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-ghost mt-8">Read the official announcement ↗</a>
     <p className="mt-5 text-sm leading-relaxed text-ink-mute">AI-assisted briefing based on the linked source. Our take is editorial perspective, not a product test. Independent coverage; no company affiliation.</p>
