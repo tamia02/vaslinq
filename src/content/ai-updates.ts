@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-projects-messaging-permissions", date: "2026-12-22", source: "Anthropic",
+    title: "Can Claude Projects message each other? How permissions work",
+    summary: "Claude users on Pro, Max and Ultra can now let one project ask another a question in a new beta. The first time one project contacts another, Claude asks whether to allow that exchange once or grant ongoing permission. You can turn off messaging in a project's settings.",
+    takeaway: "Our take: try a one-time request between a website project and a newsletter project for an approved launch date. Check what comes back before allowing repeat exchanges, especially if you manage several clients.",
+    url: "https://claude.com/changelog/projects-can-message-each-other",
+  },
+  {
+    slug: "openai-safety-cases-research-approval", date: "2026-12-22", source: "OpenAI",
+    title: "What does OpenAI check before a research model can run?",
+    summary: "OpenAI says its Control Room system now blocks any internal research job that runs a model without an approved safety case. Reviewers assess model behavior, containment and monitoring. Researchers need a new approval or an amendment if their experiment falls outside an existing review. OpenAI published a redacted example showing when a team would stop a training run.",
+    takeaway: "Our take: before giving a support agent refund permissions, write down what would make you pause the rollout. For example, if the agent tries to refund an order twice, stop automatic refunds and have a named reviewer check the logs.",
+    url: "https://openai.com/index/openai-safety-cases-update/",
+  },
+  {
     slug: "claude-opus-sonnet-5-6-structured-outputs", date: "2026-12-21", source: "Anthropic",
     title: "Do Claude Opus and Sonnet 5.6 still guarantee structured JSON?",
     summary: "Claude Opus 5.6 and Sonnet 5.6 no longer guarantee that JSON responses or strict tool calls will match the schema your app provides. When Claude cannot meet those rules, the API reports the stop reason schema_enforcement_failed. Amazon Bedrock currently returns an HTTP 400 error instead.",
