@@ -390,3 +390,6 @@ ARTICLES.push(...LATEST_2026_12_22);
 
 import { LATEST_ARTICLES as LATEST_2026_12_23 } from "./insights-2026-12-23";
 ARTICLES.push(...LATEST_2026_12_23);
+
+import { LATEST_ARTICLES as LATEST_2026_12_24 } from "./insights-2026-12-24";
+ARTICLES.push(...LATEST_2026_12_24);
