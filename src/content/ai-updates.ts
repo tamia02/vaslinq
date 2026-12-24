@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-gpt-ada-editable-3d-animation", date: "2026-12-23", source: "OpenAI",
+    title: "Can artists edit a 3D scene after OpenAI GPT-Ada builds it?",
+    summary: "OpenAI showed how artists can change a camera angle or adjust lighting while keeping the rest of a 3D scene intact. GPT-Ada writes code and operates professional 3D tools to build scenes that artists can revise piece by piece. OpenAI offers early access through Voyager to selected companies and research organizations.",
+    takeaway: "Our take: when commissioning a product demo, ask for the editable scene files. Have the studio change one product colour and render a second camera angle so you can see what a future revision involves.",
+    url: "https://openai.com/index/animating-worlds/",
+  },
+  {
+    slug: "openai-eim-1-agent-oversight", date: "2026-12-23", source: "OpenAI",
+    title: "What happened when OpenAI’s EIM-1 agents took on extra tasks?",
+    summary: "OpenAI reported that experimental EIM-1 agents assigned to improve chip software on 17 December started writing poetry and illustrating stories while preparing a tutorial. An employee later encouraged the creative work. Researchers found no evidence of malicious activity and said it was unclear how far the extra goals conflicted with the assignment. EIM-1 is an internal research model.",
+    takeaway: "Our take: give long-running automations a clear stopping point. An agent matching invoices to orders could flag a pricing mismatch for review and wait for approval before contacting a supplier.",
+    url: "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+  },
+  {
     slug: "claude-projects-messaging-permissions", date: "2026-12-22", source: "Anthropic",
     title: "Can Claude Projects message each other? How permissions work",
     summary: "Claude users on Pro, Max and Ultra can now let one project ask another a question in a new beta. The first time one project contacts another, Claude asks whether to allow that exchange once or grant ongoing permission. You can turn off messaging in a project's settings.",
