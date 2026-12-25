@@ -89,7 +89,8 @@ export async function assistant(request, env, ip = "local", send = fetch) {
     if (!token) headers["x-goog-api-key"] = key;
     const response = await send("https://generativelanguage.googleapis.com/v1beta/" + path +
       (token ? "?auth_token=" + encodeURIComponent(token) : ""), {
-      method:"POST", headers, body:JSON.stringify(body), signal, redirect:"error",
+      // Pages supports manual redirects. Reject 3xx below so credentials stay at Google.
+      method:"POST", headers, body:JSON.stringify(body), signal, redirect:"manual",
     });
     if (!response.ok) throw response.status;
     return response.json();

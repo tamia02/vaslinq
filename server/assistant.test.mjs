@@ -54,6 +54,18 @@ test("voice uses a scoped credential, only SDP is returned to the client",async(
   assert.equal(res.headers.get("cache-control"),"no-store");
 });
 
+test("Pages accepts the request and never follows a provider redirect", async()=>{
+  let count = 0;
+  const result = await assistant(post(question),env,"redirect",async (_,options)=>{
+    count++;
+    assert.equal(options.redirect,"manual");
+    return Response.redirect("https://example.org/",307);
+  });
+  assert.equal(count,1);
+  assert.equal(result.status,502);
+  assert.deepEqual(await result.json(),{error:"unavailable"});
+});
+
 test("bad offers, provider errors and bursts are contained", async()=>{
   assert.equal((await assistant(post({...question,mode:"voice",offer:"not sdp"}),env)).status,400);
   const send = async()=>new Response("sensitive provider diagnostics",{status:403});
