@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "chatgpt-codex-sound-generation-access", date: "2026-12-23", source: "OpenAI",
+    title: "Who can generate sound in ChatGPT and Codex, and is there an API?",
+    summary: "OpenAI is rolling out text-based sound generation in ChatGPT and Codex to paid ChatGPT plans worldwide on web and desktop. Teams can layer narration, sound effects, ambience and instrumental music. In ChatGPT, use Work with higher reasoning enabled. OpenAI has not made this feature available through the API.",
+    takeaway: "Our take: for a checkout demo, describe the exact moment a confirmation sound should play. Then watch the demo on mute to check that the order status is still clear to a customer.",
+    url: "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+  },
+  {
+    slug: "chatgpt-dot-meeting-notes-macos-permissions", date: "2026-12-22", source: "OpenAI",
+    title: "Does ChatGPT notify everyone when your dot takes meeting notes?",
+    summary: "OpenAI says its meeting assistant, called a dot, captures audio on your Mac without appearing in the participant list or alerting others. Ask everyone for permission before recording. The feature is rolling out to eligible ChatGPT Business and Enterprise users on macOS. Enterprise admins must enable it. When you stop recording, ChatGPT saves the notes and action items in Space.",
+    takeaway: "Our take: add a consent check to the start of client calls. If anyone declines, take notes manually. Before sharing a recap, confirm who owns each task and when it is due.",
+    url: "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+  },
+  {
     slug: "openai-gpt-ada-editable-3d-animation", date: "2026-12-23", source: "OpenAI",
     title: "Can artists edit a 3D scene after OpenAI GPT-Ada builds it?",
     summary: "OpenAI showed how artists can change a camera angle or adjust lighting while keeping the rest of a 3D scene intact. GPT-Ada writes code and operates professional 3D tools to build scenes that artists can revise piece by piece. OpenAI offers early access through Voyager to selected companies and research organizations.",
