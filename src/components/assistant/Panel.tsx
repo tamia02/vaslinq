@@ -184,7 +184,7 @@ export default function Panel({onClose}: {onClose: () => void}) {
   async function ask(value: string, suggestion = false, forcePlan = false) {
     const question = value.trim();
     if (!question || checking) return;
-    const wantPlan = gemini && (planning || forcePlan || asksForPlan.test(question));
+    const wantPlan = gemini && (planning || forcePlan || asksForPlan.test(question) || /^plan[.!?]*$/i.test(question));
     setPlanning(wantPlan);
     silence();
     const run = version.current;
@@ -200,7 +200,7 @@ export default function Panel({onClose}: {onClose: () => void}) {
         const {text,plan} = await requestGemini(turns,locale,{question,mode:wantPlan ? "plan" : undefined},controller.signal);
         if (run !== version.current) return;
         setPlanning(wantPlan && !plan);
-        const responseLanguage = native(locale) ? detect(text,language) : lang;
+        const responseLanguage = native(locale) ? detect(text,plan && language==="hi" ? "en" : language) : lang;
         const replyLocale = native(locale) ? nativeLanguages[responseLanguage][1] : locale;
         const { href, topic } = answer(question,language,previous.current);
         previous.current = topic;

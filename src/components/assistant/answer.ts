@@ -28,6 +28,8 @@ const projectNotes: Record<string, string> = {
 };
 
 export function detect(text: string, selected: Language): Language {
+  // A courtesy greeting alone shouldn't change the language of a longer reply.
+  text = text.replace(/^namaste\b[\s,!.-]+(?=\S)/i,"");
   if (/[\u0900-\u097f]/.test(text) || /\b(kaun|kya|kitn[iae]|kaise|kaisa|kab|hai|hain|chahiye|mujhe|banwana|banwani|batao|aap|kahan|kaha|namaste|lagega)\b/i.test(text)) return "hi";
   if (/[\u0980-\u09ff]/.test(text)) return "bn";
   if (/[\u0600-\u06ff]/.test(text)) return "ar";

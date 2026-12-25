@@ -14,7 +14,7 @@ export async function planPdf(plan: Plan, locale: string) {
   canvas.height = height*scale;
   const ctx = canvas.getContext("2d",{alpha:false})!;
   ctx.scale(scale,scale);
-  const hi = locale.startsWith("hi");
+  const hi = /\p{Script=Devanagari}/u.test(plan.goal+" "+plan.next);
   const rtl = /^(ar|fa|ur|he)\b/.test(locale);
   const ink = "#211743", violet = "#5635d9", slate = "#4a4763";
   const font = (size:number, bold=false) =>
