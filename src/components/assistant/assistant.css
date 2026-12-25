@@ -48,6 +48,10 @@ body:has(.vx-opening,.vx-preloader,[aria-controls="lux-mobile-menu"][aria-expand
 .vx-prompts {width:100%;margin-top:19px;display:grid;gap:7px}
 .vx-prompts button {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:10px 14px;min-height:44px;border:1px solid #e8e5f4;border-radius:14px;text-align:start;background:#fff}
 .vx-prompts button:hover {border-color:#ac9bfe;background:#fdfcff}
+.vx-prompts .vx-plan-start,.vx-chat .vx-pdf.vx-create,.vx-chat .vx-plan-cancel {color:#4829bd;background:#f0edff}
+.vx-chat .vx-pdf,.vx-chat .vx-plan-cancel {display:block;min-height:42px;margin:12px 0 4px;padding:9px 15px;border-radius:14px;font-size:14px;font-weight:600;background:#5635e7;color:white}
+.vx-chat .vx-plan-cancel {margin:0 auto 8px}
+.vx-chat button:disabled {cursor:wait;opacity:.65}
 .vx-prompts svg,.vx-bot a {color:#5030cf}
 .vx-turn {display:grid;gap:12px;overflow-wrap:anywhere;font-size:15px;line-height:1.55}
 .vx-turn + .vx-turn {margin-top:20px}

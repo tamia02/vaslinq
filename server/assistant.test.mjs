@@ -36,6 +36,28 @@ test("chat sends factual context and bounded history, never a visitor-supplied s
   assert.deepEqual(await result.json(),{text:"स्कूल की वेबसाइट"});
 });
 
+test("project plans include only validated display fields and preserve Hindi", async()=>{
+  const plan = {title:"स्कूल पोर्टल",goal:"प्रवेश की जानकारी एक जगह रखें।",steps:[
+    {name:"फ़ॉर्म",detail:"अभिभावक आवेदन भेजें।"},
+    {name:"समीक्षा",detail:"टीम दस्तावेज़ जाँचे।"},
+    {name:"जाँच",detail:"एक नमूना आवेदन पूरा करें।"},
+  ],next:"प्रवेश के फ़ील्ड तय करें।"};
+  async function run(data) {
+    const response = await assistant(post({...question,mode:"plan"}),env,"planner",async(_,opts)=>{
+      const body=JSON.parse(opts.body);
+      assert.equal(body.generationConfig.responseMimeType,"application/json");
+      return Response.json({candidates:[{content:{parts:[{text:JSON.stringify(data)}]}}]});
+    });
+    return response.json();
+  }
+  const result = await run({...plan,hidden:"ignored"});
+  assert.deepEqual(result.plan,plan);
+  assert.match(result.text,/अभिभावक/);
+  assert.deepEqual(await run({clarification:"क्या बनाना है?"}),{text:"क्या बनाना है?"});
+  assert.deepEqual(await run({...plan,steps:[]}),{error:"no_reply"});
+  assert.deepEqual(await run({...plan,title:"x".repeat(121)}),{error:"no_reply"});
+});
+
 test("voice uses a scoped credential, only SDP is returned to the client",async()=>{
   const requests = [];
   const offer = "v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111";
@@ -47,6 +69,7 @@ test("voice uses a scoped credential, only SDP is returned to the client",async(
   assert.equal(requests[0].body.input_mode,"silent");
   assert.match(requests[0].body.input,/वेबसाइट/);
   assert.equal(requests[0].body.generation_config.speech_config[0].language,"hi-IN");
+  assert.ok(requests[0].body.generation_config.audio_config.silence_duration_ms > 1000);
   assert.match(requests[1].target,/live-id\/auth_tokens$/);
   assert.equal(requests[2].options.headers["x-goog-api-key"],undefined);
   assert.equal(requests[2].body.offer_sdp,offer);

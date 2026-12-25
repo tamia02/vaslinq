@@ -1,6 +1,13 @@
 import { local, nativeLanguages } from "./knowledge";
 
 export const copy = {
+  thinking: local("Thinking…","जवाब तैयार हो रहा है…","ভাবছি…","أفكر…","Pensando…","Réflexion…"),
+  reconnecting: local("Reconnecting…","फिर से जुड़ रहा है…","আবার সংযোগ হচ্ছে…","إعادة الاتصال…","Reconectando…","Reconnexion…"),
+  plan: local("Create a PDF plan","PDF प्लान बनाएं","PDF পরিকল্পনা তৈরি করুন","إنشاء خطة PDF","Crear plan PDF","Créer un plan PDF"),
+  download: local("Download PDF","PDF डाउनलोड करें","PDF ডাউনলোড করুন","تنزيل PDF","Descargar PDF","Télécharger le PDF"),
+  building: local("Preparing your plan…","प्लान तैयार हो रहा है…","পরিকল্পনা তৈরি হচ্ছে…","جار إعداد الخطة…","Preparando el plan…","Préparation du plan…"),
+  project: local("What would you like to build? Describe your project and I’ll draft a PDF plan.","क्या बनवाना चाहेंगे? अपना प्रोजेक्ट बताइए, मैं उसका PDF प्लान तैयार करूँगी।","কী তৈরি করতে চান?","ما المشروع الذي تريد بناءه؟","¿Qué proyecto quieres crear?","Quel projet souhaitez-vous créer ?"),
+  retryPlan: local("Couldn’t create the plan. Please try again.","प्लान नहीं बन पाया। कृपया फिर कोशिश करें।","আবার চেষ্টা করুন।","حاول مرة أخرى.","Inténtalo de nuevo.","Veuillez réessayer."),
   basic: local("Basic answers","सामान्य जवाब","সাধারণ উত্তর","ردود أساسية","Respuestas básicas","Réponses simples"),
   busy: local("Too many requests. Please wait a minute.","अभी बहुत अनुरोध हैं। एक मिनट बाद कोशिश करें।","এক মিনিট পরে চেষ্টা করুন।","حاول بعد دقيقة.","Espera un minuto.","Réessayez dans une minute."),
   offline: local("Gemini is unavailable. Showing a basic answer.","Gemini उपलब्ध नहीं है। नीचे सामान्य जवाब है।","Gemini অনুপলব্ধ। সাধারণ উত্তর দেখানো হচ্ছে।","Gemini غير متاح حالياً.","Gemini no está disponible.","Gemini est indisponible."),

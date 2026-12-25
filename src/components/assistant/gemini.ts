@@ -1,6 +1,7 @@
 import type { Phase } from "./voice";
 
 type Exchange = {question: string; text: string};
+export type Plan = {title:string; goal:string; steps:{name:string;detail:string}[]; next:string};
 export type Call = {listen(): void; stop(): void; interrupt?(): void; mute?(muted:boolean): void};
 const endpoint = "/api/assistant";
 
@@ -10,19 +11,19 @@ export async function isConnected(signal: AbortSignal) {
 }
 
 export async function requestGemini(
-  turns: Exchange[], locale: string, input: {question: string} | {offer: string}, signal: AbortSignal,
-) {
+  turns: Exchange[], locale: string, input: {question: string; mode?: "plan"} | {offer: string}, signal: AbortSignal,
+): Promise<{text:string; plan?:Plan}> {
   const history = turns.slice(-6).map(t => ({question:t.question.slice(0,500),text:t.text.slice(0,1200)}));
   const live = "offer" in input;
   const r = await fetch(endpoint, {
     method: "POST", headers: {"Content-Type":"application/json"}, signal, cache:"no-store",
-    body: JSON.stringify({mode:live ? "voice" : "chat", locale, history, ...input}),
+    body: JSON.stringify({...input, mode:live ? "voice" : input.mode ?? "chat", locale, history}),
   });
   if (!r.ok) throw Error(r.status === 429 ? "busy" : "unavailable");
   const data = await r.json();
   const value = live ? data.sdp : data.text;
   if (typeof value !== "string" || !value.trim()) throw Error("unavailable");
-  return value;
+  return {text:value, plan:data.plan};
 }
 
 export function liveSupported() {
@@ -47,6 +48,9 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
   let stream: MediaStream | undefined;
   let timer: number | undefined;
   let maxDuration: number | undefined;
+  let reconnect: number | undefined;
+  let connected = false;
+  let muted = false;
   let ended = false;
   const transcripts = new Map<string,{user:boolean; text:string}>();
   let question = "";
@@ -65,6 +69,7 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
     controller.abort();
     clearTimeout(timer);
     clearTimeout(maxDuration);
+    clearTimeout(reconnect);
     stream?.getTracks().forEach(track=>track.stop());
     audio.pause();
     audio.srcObject = null;
@@ -89,6 +94,7 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
     if (e.event_type === "interaction.completed") { pc?.close(); if (!ended) fail("unavailable"); return; }
     if (ended) return;
     if (e.event_type === "error" || e.status === "failed") return fail("unavailable");
+    if (!connected && e.event_type === "interaction.status_update") return;
     if (e.event_type === "interaction.status_update" && e.status === "idle") {
       flush();
       update("listening");
@@ -96,7 +102,7 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
     if (e.event_type === "output.transcript.start") {
       idle();
       const user = e.source === "user";
-      if (user) flush();
+      if (user) { flush(); reply = ""; }
       transcripts.set(e.transcript_id,{user,text:""});
       update(user ? "listening" : "speaking");
     }
@@ -111,7 +117,7 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
       transcripts.delete(e.transcript_id);
       if (part.user) {
         question = (question+" "+part.text).trim().slice(-500);
-        update("preparing",question);
+        update("thinking",question);
       } else {
         reply = (reply+" "+part.text).trim().slice(0,1200);
         update("listening");
@@ -131,13 +137,23 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
       track.enabled = false;
       track.onended = () => fail("mic");
       peer.addTrack(track,mic);
-      peer.ontrack = ({track:remote}) => {
+      peer.ontrack = ({track:remote,receiver}) => {
         if (ended) return;
+        // Let the browser smooth short bursts of late audio packets.
+        if ("jitterBufferTarget" in receiver) {
+          try { receiver.jitterBufferTarget = 120; } catch { /* browser-managed buffering */ }
+        }
         audio.srcObject = new MediaStream([remote]);
         audio.play().catch(()=>fail("unavailable"));
       };
       peer.onconnectionstatechange = () => {
-        if (["failed","closed","disconnected"].includes(peer.connectionState)) fail("unavailable");
+        if (ended) return;
+        clearTimeout(reconnect);
+        if (peer.connectionState === "disconnected") {
+          update("reconnecting");
+          reconnect = window.setTimeout(()=>fail("unavailable"),8500);
+        } else if (peer.connectionState === "connected" && connected) update("listening");
+        else if (["failed","closed"].includes(peer.connectionState)) fail("unavailable");
       };
       // Some sessions send transcripts on a separate, server-opened channel.
       // Keep the locally opened channel for microphone readiness and hang-up.
@@ -157,7 +173,8 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
       events.onclose = events.onerror = () => fail("unavailable");
       events.onopen = () => {
         if (ended) return;
-        track.enabled = true;
+        connected = true;
+        track.enabled = !muted;
         update("listening");
         idle();
         maxDuration = window.setTimeout(()=>fail("silence"), 5*60*1000);
@@ -172,7 +189,7 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
         });
       }
       if (ended || !peer.localDescription) return;
-      const sdp = await requestGemini(turns,locale,{offer:peer.localDescription.sdp},controller.signal);
+      const {text:sdp} = await requestGemini(turns,locale,{offer:peer.localDescription.sdp},controller.signal);
       if (!ended) await peer.setRemoteDescription({type:"answer",sdp});
     } catch (error) {
       if (error instanceof DOMException && ["NotAllowedError","NotFoundError"].includes(error.name)) fail("mic");
@@ -180,7 +197,8 @@ export function geminiCall({locale, turns, update, received, failed}: LiveOption
     }
   }
 
-  return {listen,stop,mute(muted){
-    stream?.getAudioTracks().forEach(track=>{track.enabled = !muted;});
+  return {listen,stop,mute(value){
+    muted = value;
+    stream?.getAudioTracks().forEach(track=>{track.enabled = connected && !muted;});
   }};
 }

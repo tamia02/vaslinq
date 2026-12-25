@@ -14,7 +14,7 @@ type SpeechInput = {
   stop(): void;
 };
 type Recognizer = new () => SpeechInput;
-export type Phase = "listening" | "speaking" | "preparing";
+export type Phase = "listening" | "speaking" | "preparing" | "thinking" | "reconnecting";
 type Failure = "mic" | "unavailable" | "silence" | "unsupported";
 export function speechInput() {
   const w = window as Window & { SpeechRecognition?: Recognizer; webkitSpeechRecognition?: Recognizer };
