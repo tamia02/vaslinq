@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, Noto_Sans_Arabic, Noto_Sans_Devanagari } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import "./lux.css";
 import "./depth.css";
@@ -11,25 +11,6 @@ import ScrollBar from "@/components/lux/motion/ScrollBar";
 import WhatsAppLink from "@/components/lux/WhatsAppLink";
 import Launcher from "@/components/assistant/Launcher";
 import { SITE_URL, siteJsonLd } from "@/lib/site";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-// Local-language greetings (Hindi, Arabic) — loaded lazily, used via .font-intl
-const deva = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: ["600", "700"], variable: "--font-deva", display: "swap", preload: false });
-const arab = Noto_Sans_Arabic({ subsets: ["arabic"], weight: ["600", "700"], variable: "--font-arab", display: "swap", preload: false });
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  preload: false,
-  variable: "--font-instrument",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,8 +45,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${inter.variable} ${instrument.variable} ${deva.variable} ${arab.variable} h-full antialiased`}>
+    <html lang="en-IN" suppressHydrationWarning className="h-full antialiased">
       <head>
+        <link rel="preload" href="/fonts/site/inter/586e57b3d60ee73a-s.p.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
           {/* Without JS, never leave animated content hidden */}
