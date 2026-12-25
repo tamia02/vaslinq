@@ -9,6 +9,7 @@ import Preloader from "@/components/lux/motion/Preloader";
 import SmoothScroll from "@/components/lux/motion/SmoothScroll";
 import ScrollBar from "@/components/lux/motion/ScrollBar";
 import WhatsAppLink from "@/components/lux/WhatsAppLink";
+import Launcher from "@/components/assistant/Launcher";
 import { SITE_URL, siteJsonLd } from "@/lib/site";
 
 const inter = Inter({
@@ -91,6 +92,7 @@ export default function RootLayout({
           {children}
         </main>
         <LuxFooter />
+        <Launcher />
         <WhatsAppLink className="fixed bottom-8 right-8 z-[60] hidden h-14 w-14 shadow-[0_12px_32px_-8px_rgba(37,211,102,0.6)] md:grid" />
       </body>
     </html>

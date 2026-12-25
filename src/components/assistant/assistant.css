@@ -1,0 +1,111 @@
+.vx-ask,.vx-chat {font-family:var(--font-inter),var(--font-deva),var(--font-arab),sans-serif; color:#110e24;}
+.vx-ask,.vx-chat button,.vx-chat select {cursor:pointer;touch-action:manipulation}
+.vx-ask {
+  position:fixed; z-index:110; bottom:max(16px,env(safe-area-inset-bottom)); right:16px;
+  display:flex; gap:9px; align-items:center; justify-content:center; padding:0 17px;
+  height:46px; border-radius:50px; font-size:14px; font-weight:600; letter-spacing:-.025em; color:white;
+  background:linear-gradient(125deg,#302452,#110e24 78%);
+  box-shadow:0 6px 25px #28157033,0 0 0 1px #ffffffb0,inset 0 1px 1px #ffffff40;
+}
+.vx-ask span {display:flex;align-items:center;gap:2px;height:24px}
+.vx-ask i {display:block;width:3px;height:7px;border-radius:8px;background:#a3e4c6}
+.vx-ask i:nth-child(2) {height:15px;background:#b2b1ff}
+.vx-ask i:nth-child(3) {height:21px;background:#c7b7ff}
+.vx-ask i:nth-child(4) {height:12px}
+.vx-ask:hover {background:#4a32c8}
+@media(min-width:768px){.vx-ask {right:102px;bottom:34px; height:52px;padding:0 21px;font-size:15px}}
+body:has(.vx-chat[open]) {overflow:hidden}
+body:has(.vx-opening,.vx-preloader,[aria-controls="lux-mobile-menu"][aria-expanded="true"]) .vx-ask {visibility:hidden}
+.vx-chat {
+  position:fixed; inset:auto 22px 22px auto;margin:0; border:1px solid #e5e4f3; border-radius:28px;
+  width:min(412px,calc(100vw - 24px)); max-width:none; padding:0;
+  height:min(650px,calc(var(--vh,100dvh) - 42px));max-height:none;
+  background:#faf9ff;box-shadow:0 24px 88px -12px #18112f45;overflow:hidden;
+}
+.vx-chat::backdrop {background:#18122e36;backdrop-filter:blur(3px)}
+.vx-chat-body {height:100%;display:flex;flex-direction:column}
+.vx-chat header,.vx-chat footer {background:#ffffff;flex-shrink:0}
+.vx-chat header {display:flex;align-items:center;padding:13px 14px 13px 19px;gap:8px;border-bottom:1px solid #ece9f7}
+.vx-chat header strong {margin-inline-end:auto;letter-spacing:-.04em;font-size:16px;line-height:1.2}
+.vx-chat header strong:focus {outline:none}
+.vx-chat small {display:block;letter-spacing:0;color:#6244bd;font-size:11px;font-weight:540;margin-top:2px}
+.vx-chat footer p[role=status] {color:#97321f;font-weight:550}
+.vx-language {display:flex;align-items:center;background:#f4f3fa;border-radius:22px;padding-inline-start:10px}
+.vx-language select {font-size:13px;background:transparent;max-width:94px;padding:0 3px;height:37px;field-sizing:content}
+.vx-language svg {height:16px;width:16px}
+.vx-chat header button,.vx-chat form button {display:grid;place-items:center;width:39px;height:39px;border-radius:50%;flex-shrink:0}
+.vx-chat header button:hover {background:#f4f3fa}
+.vx-chat :focus-visible,.vx-ask:focus-visible {outline:3px solid #9980ff;outline-offset:2px}
+.vx-chat button:disabled,.vx-chat select:disabled {opacity:.5;cursor:default}
+.vx-transcript {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin; padding:16px 20px;background:radial-gradient(ellipse at 30% 16%,#e9e3ff80,transparent 50%),radial-gradient(ellipse at 84% 13%,#d3f5ec80,transparent 40%)}
+.vx-welcome,.vx-oncall {text-align:center;display:flex;align-items:center;flex-direction:column}
+.vx-art {width:100%; height:119px;flex-shrink:0; background:url(/3d/vaslix-crystal.webp) center / 148px auto no-repeat;filter:drop-shadow(0 9px 9px #41219122)}
+.vx-welcome h2 {font-size:30px;font-weight:620;letter-spacing:-.055em;line-height:1.18}
+.vx-chat p {font-size:14px;color:#58546c;line-height:1.45;margin:7px 0 16px;text-wrap:balance}
+.vx-chat .vx-voice,.vx-chat .vx-interrupt {display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:28px;font-size:14px;min-height:44px;padding:9px 19px;font-weight:600}
+.vx-chat .vx-voice {color:white;background:#5635e7;box-shadow:0 5px 16px -4px #5836d956}
+.vx-chat .vx-voice:hover {background:#4025b8}
+.vx-prompts {width:100%;margin-top:19px;display:grid;gap:7px}
+.vx-prompts button {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:10px 14px;min-height:44px;border:1px solid #e8e5f4;border-radius:14px;text-align:start;background:#fff}
+.vx-prompts button:hover {border-color:#ac9bfe;background:#fdfcff}
+.vx-prompts svg,.vx-bot a {color:#5030cf}
+.vx-turn {display:grid;gap:12px;overflow-wrap:anywhere;font-size:15px;line-height:1.55}
+.vx-turn + .vx-turn {margin-top:20px}
+.vx-user,.vx-bot {padding:11px 15px;max-width:93%;text-align:start;white-space:pre-wrap}
+.vx-user {justify-self:end;border-radius:19px 19px 4px 19px;background:#302357;color:white}
+.vx-bot {justify-self:start;border-radius:19px 19px 19px 4px;border:1px solid #e6e4f0;background:white}
+.vx-reply-actions {display:flex;align-items:center;gap:10px;margin-top:5px}
+.vx-reply-actions button {margin-inline-start:auto;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:#f2efff;color:#5030cf}
+.vx-bot a {display:flex;width:fit-content;align-items:center;gap:5px;font-size:14px;font-weight:600}
+.vx-bot a svg {width:16px}
+.vx-chat footer {text-align:center;border-top:1px solid #ebe8f1;padding:10px 15px 15px}
+.vx-chat footer p {font-size:12px;margin:0 auto 10px;max-width:320px}
+.vx-chat footer .vx-voice {margin-bottom:9px;background:#eeeaff;color:#4226b6;box-shadow:none}
+.vx-chat footer .vx-voice:hover {background:#e1dafa}
+.vx-chat form {border-radius:26px;display:flex;align-items:center;padding:5px 6px 5px 16px;gap:8px;background:#f6f5fb;border:1px solid #e1dfee}
+.vx-chat form:focus-within {border-color:#7c65ed}
+.vx-chat form input {flex:1;font-size:16px;min-width:0;outline:none}
+.vx-chat form button {background:#573ae0;color:white}
+.vx-chat form button:disabled {background:#e1dfe9;color:#6b617d;opacity:1}
+.vx-oncall {justify-content:center;overflow:auto;padding:12px 10px 18px;background:linear-gradient(150deg,#eee9ff,#e5faf4)}
+.vx-transcript:empty + .vx-oncall {position:absolute;inset:70px 0 66px}
+.vx-oncall>div:last-child {display:flex;gap:8px;margin-top:13px}
+.vx-oncall .vx-hang,.vx-oncall .vx-hang:hover {background:#b92946;box-shadow:none}
+.vx-oncall .vx-interrupt {background:white;border:1px solid #dad5f2}
+.vx-oncall p {max-height:58px;overflow:auto;margin:6px 0}
+.vx-oncall .vx-art {height:72px;background-size:94px}
+.vx-transcript:empty + .vx-oncall .vx-art {height:142px;background-size:180px}
+@media(prefers-reduced-motion:no-preference) {
+ .vx-oncall .vx-art {animation:vx-breathe 1.3s ease-in-out infinite alternate}
+ .vx-chat[open] {animation:vx-enter .25s ease-out}
+ @keyframes vx-breathe {to {transform:scale(1.08) translateY(-3px)}}
+ @keyframes vx-enter {from {opacity:0;transform:translateY(12px)}}
+}
+@media(max-width:600px),(max-height:520px){
+ .vx-chat {inset:var(--top,0px) 0 auto;margin:0 auto;width:min(100vw,510px);height:var(--vh,100dvh);border:0;border-radius:0}
+ .vx-chat header {padding-top:max(10px,env(safe-area-inset-top))}
+ .vx-chat footer {padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .vx-welcome {min-height:100%;justify-content:center}
+}
+@media(max-width:360px){
+ .vx-language svg {display:none}
+ .vx-language select {max-width:78px}
+ .vx-chat header {padding-inline:10px;gap:5px}
+ .vx-chat header strong {font-size:14px}
+}
+@media(max-height:660px){
+ .vx-chat header {padding-block:7px}
+ .vx-transcript {padding:10px 14px}
+ .vx-welcome .vx-art {height:72px;background-size:93px}
+ .vx-welcome h2 {font-size:25px}
+ .vx-prompts {margin-top:12px;gap:4px}
+ .vx-chat p {margin:5px 0 10px}
+ .vx-chat footer {padding-top:6px}
+}
+@media(max-height:470px){
+ .vx-chat .vx-art,.vx-chat footer .vx-voice {display:none}
+ .vx-chat footer p {margin:3px auto;font-size:11px}
+ .vx-chat footer {padding:2px 10px 6px}
+ .vx-chat .vx-oncall {position:static;padding:5px}
+ .vx-chat .vx-oncall>div:last-child {margin-top:3px}
+}
