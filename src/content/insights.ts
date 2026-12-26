@@ -351,7 +351,7 @@ export const ARTICLES: Article[] = [
         ],
       },
     ],
-    cta: { label: "Try the free resume tool", href: "https://resume.vaslix.com/" },
+    cta: { label: "Build a student resume free", href: "/tools/free-resume-builder-for-students" },
   },
 ];
 
