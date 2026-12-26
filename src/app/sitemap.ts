@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/website-design-uttar-pradesh',
     '/tools',
     '/tools/job-description-keyword-extractor',
+    '/tools/free-resume-builder-without-signup',
+    '/tools/free-resume-builder-for-students',
     '/work',
     '/about',
     '/insights',
