@@ -301,7 +301,7 @@ export const MORE_ARTICLES: Article[] = [
         ],
       },
     ],
-    cta: { label: "Make your resume free", href: "https://resume.vaslix.com/" },
+    cta: { label: "Open the free resume builder", href: "/tools/free-resume-builder-without-signup" },
   },
   {
     slug: "how-long-should-a-resume-be",
@@ -430,7 +430,7 @@ export const MORE_ARTICLES: Article[] = [
         ],
       },
     ],
-    cta: { label: "Try the keyword finder free", href: "https://resume.vaslix.com/" },
+    cta: { label: "Open the free resume builder", href: "/tools/free-resume-builder-without-signup" },
   },
   {
     slug: "free-resume-builders-2027-what-free-means",
@@ -615,8 +615,8 @@ export const MORE_ARTICLES: Article[] = [
       }
     ],
     "cta": {
-      "label": "Build your resume free",
-      "href": "https://resume.vaslix.com/"
+      "label": "Open the free resume builder",
+      "href": "/tools/free-resume-builder-without-signup"
     }
   },
   {
@@ -712,8 +712,8 @@ export const MORE_ARTICLES: Article[] = [
       }
     ],
     "cta": {
-      "label": "Build your resume free",
-      "href": "https://resume.vaslix.com/"
+      "label": "Build a student resume free",
+      "href": "/tools/free-resume-builder-for-students"
     }
   },
 {
@@ -840,8 +840,8 @@ export const MORE_ARTICLES: Article[] = [
     }
   ],
   "cta": {
-    "label": "Build your resume free",
-    "href": "https://resume.vaslix.com/"
+    "label": "Build a student resume free",
+    "href": "/tools/free-resume-builder-for-students"
   }
 },
 {
