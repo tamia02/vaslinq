@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -131,26 +132,17 @@ export default function Page() {
       </h2>
       <p className="mt-4 text-[16px] leading-[1.7] text-ink-mute">
         See the full{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/tools/free-resume-builder-without-signup"
-        >
+        <Link href="/tools/free-resume-builder-without-signup">
           free resume builder without signup
-        </a>
+        </Link>
         , and two guides that go with this page:{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/insights/what-to-put-on-a-resume-with-no-experience"
-        >
+        <Link href="/insights/what-to-put-on-a-resume-with-no-experience">
           what to put on a resume with no experience
-        </a>{" "}
+        </Link>{" "}
         and{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/insights/how-to-list-college-projects-on-resume"
-        >
+        <Link href="/insights/how-to-list-college-projects-on-resume">
           how to list college projects on a resume
-        </a>
+        </Link>
         .
       </p>
     </main>
