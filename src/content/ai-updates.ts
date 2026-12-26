@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "openai-codex-gpt-5-6-sol-terra-retirement", date: "2026-12-23", source: "OpenAI",
+    title: "What happens to Codex threads after OpenAI retires GPT-5.6 Sol and Terra?",
+    summary: "When eligible ChatGPT users send their next message in an affected Codex thread, Codex switches to a replacement model if their account has access to one. OpenAI retired GPT-5.6 Sol in Chat and both Sol and Terra in Work for eligible paid users. Daybreak Blue customers keep their existing access, and workspaces with UAE inference residency retain Terra for now. The OpenAI API is unaffected.",
+    takeaway: "Our take: before resuming a client project, check which model the thread now uses. Run the same tests you used for the last accepted change before merging the next one.",
+    url: "https://help.openai.com/en/articles/9624314-model-release-notes",
+  },
+  {
+    slug: "google-gemini-helium-for-cyber-fairwind-access", date: "2026-12-23", source: "Google",
+    title: "Who can use Google’s Gemini Helium for cyber through the API?",
+    summary: "Google opened API access to Gemini Helium for cyber in Gemini for business on 23 December for accounts approved under its Fairwind Program. This is a separate rollout from the general Helium release on 18 December. Teams can apply through their Google Cloud account team. Google listed access through CodeMender and Wiz Red Agent as forthcoming.",
+    takeaway: "Our take: if a supplier quotes for a security review using Helium, ask which version they plan to use and whether their account already has access. Confirm that before agreeing on a delivery date.",
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/#helium-for-cybersecurity",
+  },
+  {
     slug: "chatgpt-codex-sound-generation-access", date: "2026-12-23", source: "OpenAI",
     title: "Who can generate sound in ChatGPT and Codex, and is there an API?",
     summary: "OpenAI is rolling out text-based sound generation in ChatGPT and Codex to paid ChatGPT plans worldwide on web and desktop. Teams can layer narration, sound effects, ambience and instrumental music. In ChatGPT, use Work with higher reasoning enabled. OpenAI has not made this feature available through the API.",

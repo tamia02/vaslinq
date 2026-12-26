@@ -1,4 +1,5 @@
-import { assistant } from "../server/assistant.mjs";
+// Vercel Edge cannot load the shared assistant's TypeScript content imports directly.
+import { assistant } from "../build/assistant.mjs";
 
 export const config = {runtime: "edge"};
 

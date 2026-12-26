@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && esbuild server/assistant.mjs --bundle --platform=neutral --format=esm --outfile=build/assistant.mjs",
     "preview:assistant": "node scripts/assistant-preview.mjs",
     "start": "next start",
     "lint": "eslint"
@@ -26,6 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
+    "esbuild": "0.28.2",
     "eslint": "^9",
     "eslint-config-next": "15.1.7",
     "tailwindcss": "^4",
