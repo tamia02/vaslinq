@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -127,26 +128,17 @@ export default function Page() {
       </h2>
       <p className="mt-4 text-[16px] leading-[1.7] text-ink-mute">
         Building your first resume? See the{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/tools/free-resume-builder-for-students"
-        >
+        <Link href="/tools/free-resume-builder-for-students">
           free resume builder for students
-        </a>
+        </Link>
         . Two guides that go with this page:{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/insights/save-resume-as-pdf-ats-readable"
-        >
+        <Link href="/insights/save-resume-as-pdf-ats-readable">
           saving a resume as an ATS-readable PDF
-        </a>{" "}
+        </Link>{" "}
         and{" "}
-        <a
-          className="underline decoration-1 underline-offset-2"
-          href="/insights/find-keywords-in-job-description"
-        >
+        <Link href="/insights/find-keywords-in-job-description">
           finding the keywords in a job description
-        </a>
+        </Link>
         .
       </p>
     </main>
