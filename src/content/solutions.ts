@@ -37,6 +37,28 @@ export const solutions: Solution[] = [
     related: ["manufacturing-erp", "construction-erp", "uttar-pradesh"],
   },
   {
+    slug: "cold-storage-erp",
+    name: "Cold storage ERP",
+    title: "Cold Storage ERP Software Development in India",
+    description: "Custom cold storage ERP for chamber allocation, inbound and outbound lots, temperature logs, client-wise storage billing and dispatch proof. Built for cold chain operators in India.",
+    heading: ["Cold storage", "ERP software"],
+    intro: "Run the store on one record: what is in which chamber, whose it is, how long it has been there, and what left with proof. We build it around the register your floor already keeps.",
+    shape: "ring",
+    situation: "A client says 40 boxes are missing from chamber 3. Where do you look first?",
+    stages: [
+      ["Inbound lot", "A truck arrives with 400 boxes for two clients. Receiving records the client, the lot, the chamber, the quantity and the entry temperature. The chamber view shows the space left before the next truck is promised."],
+      ["Storage and movement", "Boxes move between chambers when one is defrosted or a client consolidates. Each movement keeps the lot intact, so the client balance follows the stock instead of living in a separate register."],
+      ["Outbound and billing", "Dispatch records what left, when, and who signed for it. Billing then works from movements and days in storage, not from a month-end reconstruction of paper slips."],
+    ],
+    pilot: "Start with one chamber and one client. Bring a day of gate entries, a temperature log sheet and last month's bill. We rebuild that month from the records and check whether the total matches what you actually charged.",
+    questions: [
+      ["Can it handle storage rent and equipment service together?", "Yes. Storage is billed on quantity and days held; service work is billed per visit or per job card. The two ledgers stay separate and both roll into one statement per client."],
+      ["Do we have to replace our accounting software?", "Usually not. The cold store system owns stock, movements and job cards; accounting keeps the ledgers and tax filings. We agree which system is the source for each number and reconcile the totals before go-live."],
+      ["Can we bring data across from Zoho or spreadsheets?", "Often, yes. We list the fields that actually matter, export what exists, and map them before importing. Anything that will not map cleanly is flagged for your team to decide, not guessed at."],
+    ],
+    related: ["manufacturing-erp", "erp-development"],
+  },
+  {
     slug: "manufacturing-erp",
     name: "Manufacturing ERP",
     title: "Manufacturing ERP Software Development in India",
@@ -54,9 +76,10 @@ export const solutions: Solution[] = [
     questions: [
       ["Can the ERP handle size, colour and batch variants?", "We can model stock by variant, location and batch. We agree which combinations need labels, separate costs or traceability before designing the item master."],
       ["How do we account for outsourced production?", "An issue register can track material sent to each vendor, the quantity returned, accepted wastage and outstanding work. Your team decides who can close a discrepancy."],
+      ["Can we migrate from Zoho or a set of spreadsheets?", "Often. We start by listing the records that matter, item master, open orders, stock and outstanding job work, then map and import them. Differences are listed for your team rather than silently merged."],
       ["Can a factory start without barcode scanners?", "Yes. We can start with manual entries on a phone or workstation and assess barcode labels later. The pilot should test connectivity on the shop floor and the devices operators actually use."],
     ],
-    related: ["erp-development", "mobile-app-development", "uttar-pradesh"],
+    related: ["erp-development", "cold-storage-erp", "mobile-app-development", "uttar-pradesh"],
   },
   {
     slug: "construction-erp",
