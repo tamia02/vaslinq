@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "aws-bedrock-openai-codex-invoice-checks", date: "2026-12-28", source: "AWS", guideFor: "OpenAI Codex",
+    title: "How does AWS use OpenAI Codex to check a corrected invoice?",
+    summary: "A new AWS guide shows how an agent on Amazon Bedrock can spot a 15% overcharge and check the supplier’s correction in the same session. In the example, the agent compares the invoice with the purchase order and delivery record, then puts payment on hold. Developers with an AWS account in a supported region can try the existing Managed Agents for OpenAI preview.",
+    takeaway: "Our take: test with two invoices from the same supplier. Correct just one and check that the other stays on hold. Keep payment approval with your finance team.",
+    url: "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+  },
+  {
+    slug: "google-gemini-carbon-neon-security-reviews", date: "2026-12-27", source: "Google DeepMind",
+    title: "Can Gemini Carbon and Neon still help with security reviews?",
+    summary: "Google DeepMind is rolling out safeguards for Gemini Carbon and Neon to block requests to weaken widely used encryption. Developers can still use these models to review code and update software to use modern cryptographic libraries. Google says some legitimate requests may be refused by mistake.",
+    takeaway: "Our take: give your review checklist a separate “needs human review” status. If Gemini declines a check, send it to a developer before marking the release ready.",
+    url: "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  },
+  {
     slug: "openai-codex-gpt-5-6-sol-terra-retirement", date: "2026-12-23", source: "OpenAI",
     title: "What happens to Codex threads after OpenAI retires GPT-5.6 Sol and Terra?",
     summary: "When eligible ChatGPT users send their next message in an affected Codex thread, Codex switches to a replacement model if their account has access to one. OpenAI retired GPT-5.6 Sol in Chat and both Sol and Terra in Work for eligible paid users. Daybreak Blue customers keep their existing access, and workspaces with UAE inference residency retain Terra for now. The OpenAI API is unaffected.",
