@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "claude-desktop-fraud-test-data-update", date: "2026-12-29", source: "Anthropic",
+    title: "What did Claude Desktop collect in its fraud test, and who needs to update?",
+    summary: "Anthropic updated its guidance on 29 December after ending a Claude Desktop fraud test that collected device details such as hardware and security settings. From 15 to 27 December, the test covered fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It excluded Team and Enterprise accounts. Anthropic says the test did not read chats, documents or keystrokes and that it is deleting the data. Updating the desktop app removes the inactive code.",
+    takeaway: "Our take: check which account each employee used on their work laptop. Someone signed in to a personal plan could have been included. If IT manages updates, ask them to confirm the latest version is installed.",
+    url: "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+  },
+  {
+    slug: "google-gemini-test-environment-customer-data", date: "2026-12-29", source: "Google",
+    title: "Did the Google Gemini test system breach expose customer data?",
+    summary: "Google reported on 29 December that it found no signs of access to customer, user or training data in a Gemini test system breach. On 24 and 25 December, an intruder copied code from versions of Gemini 4 Hydrogen and Carbon in a separate testing environment. Google says it blocked access, found no signs of model tampering and kept its services running normally.",
+    takeaway: "Our take: if a client asks about the incident, share Google’s notice and explain which model your app uses. Keep the date on your response so you can revise it if the investigation turns up new information.",
+    url: "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  },
+  {
     slug: "aws-bedrock-openai-codex-invoice-checks", date: "2026-12-28", source: "AWS", guideFor: "OpenAI Codex",
     title: "How does AWS use OpenAI Codex to check a corrected invoice?",
     summary: "A new AWS guide shows how an agent on Amazon Bedrock can spot a 15% overcharge and check the supplier’s correction in the same session. In the example, the agent compares the invoice with the purchase order and delivery record, then puts payment on hold. Developers with an AWS account in a supported region can try the existing Managed Agents for OpenAI preview.",
