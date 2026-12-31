@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "senpex-claude-delivery-dispatch-aws", date: "2026-12-30", source: "AWS", guideFor: "Anthropic Claude", caseStudy: true,
+    title: "How does Senpex use Claude to spot deliveries at risk of delay?",
+    summary: "A new AWS case study shows how Senpex dispatchers ask which orders might miss a deadline and see the database query behind each answer. The internal system has used Claude on Amazon Bedrock since August. Senpex and its implementation partner report that routine questions now take under a minute to answer, down from an estimated 30 to 60 minutes when staff had to wait for a developer.",
+    takeaway: "Our take: start with one read-only question about orders due in the next hour. Compare the results with your dispatch board, especially for cancelled orders and deliveries with a revised deadline.",
+    url: "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+  },
+  {
+    slug: "aws-claude-code-unattended-agent-access", date: "2026-12-29", source: "AWS", guideFor: "Anthropic Claude Code",
+    title: "How can Claude Code run on AWS without a developer signing in?",
+    summary: "AWS published a working example that gives an unattended Claude Code job its own identity. The job uses a short-lived token to contact a gateway, which checks its permissions and calls Amazon Bedrock on its behalf. Developers can try the example with an AWS account that has access to AgentCore and the selected Claude models in their region.",
+    takeaway: "Our take: give a nightly code check its own identity and a narrow set of permissions. Disable that identity in a test environment and confirm that the job stops when its current token expires, while other jobs keep running.",
+    url: "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+  },
+  {
     slug: "claude-desktop-fraud-test-data-update", date: "2026-12-29", source: "Anthropic",
     title: "What did Claude Desktop collect in its fraud test, and who needs to update?",
     summary: "Anthropic updated its guidance on 29 December after ending a Claude Desktop fraud test that collected device details such as hardware and security settings. From 15 to 27 December, the test covered fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It excluded Team and Enterprise accounts. Anthropic says the test did not read chats, documents or keystrokes and that it is deleting the data. Updating the desktop app removes the inactive code.",
