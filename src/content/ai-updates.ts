@@ -1,5 +1,19 @@
 export const AI_UPDATES = [
   {
+    slug: "google-cloud-gemini-flash-pricing-january-2027", date: "2027-01-01", source: "Google Cloud", pricing: true,
+    title: "How much do Gemini 3.6, 3.7 and 3.8 Flash cost on Google Cloud in January?",
+    summary: "Google Cloud’s standard global token rates for Gemini 3.6, 3.7 and 3.8 Flash double on 1 January 2027 as introductory pricing ends. For developers using these models, a million uncached input tokens now cost $1.50, up from $0.75. A million text output tokens, including reasoning, cost $7.50, up from $3.75.",
+    takeaway: "Our take: check your app’s actual token counts before revising your budget. A chatbot using 10 million uncached input tokens and 2 million text output tokens would cost $30 at the new rates, up from $15 for the same usage. Calculate cached and batch traffic separately.",
+    url: "https://cloud.google.com/model-garden/pricing",
+  },
+  {
+    slug: "samsung-account-claude-production-approval", date: "2026-12-31", source: "AWS", guideFor: "Anthropic Claude", caseStudy: true,
+    title: "Who approves changes that Claude proposes for Samsung Account?",
+    summary: "An AWS case study shows how Samsung Account engineers keep control of production changes while Claude agents investigate alerts. The team’s internal agents can propose a change but lack permission to apply it directly. An engineer reviews the exact commands or code before a separate scheduler runs the approved instructions.",
+    takeaway: "Our take: try this on a staging site with a routine restart. Approve one plan, then change the target service. Check that the revised plan needs fresh approval before anything runs.",
+    url: "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+  },
+  {
     slug: "senpex-claude-delivery-dispatch-aws", date: "2026-12-30", source: "AWS", guideFor: "Anthropic Claude", caseStudy: true,
     title: "How does Senpex use Claude to spot deliveries at risk of delay?",
     summary: "A new AWS case study shows how Senpex dispatchers ask which orders might miss a deadline and see the database query behind each answer. The internal system has used Claude on Amazon Bedrock since August. Senpex and its implementation partner report that routine questions now take under a minute to answer, down from an estimated 30 to 60 minutes when staff had to wait for a developer.",
