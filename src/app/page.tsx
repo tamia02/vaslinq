@@ -133,11 +133,23 @@ export default function Home() {
     description: "Custom ERP, CRM, mobile apps and web software for Indian manufacturers, contractors and service businesses.",
   };
 
+  // FAQPage mirrors the questions answered in the visible FAQ section below.
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
       <link rel="preload" as="image" media="(max-width: 480px)" href="/3d/vaslix-prism-540.webp" fetchPriority="high" />
       <link rel="preload" as="image" media="(width > 480px)" imageSrcSet="/3d/vaslix-prism-540.webp 540w, /3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" imageSizes="(max-width: 640px) 92vw, 820px" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <section className="studio-hero" aria-labelledby="studio-heading">
         <div className="studio-intro">
@@ -258,5 +270,4 @@ export default function Home() {
     </>
   );
 }
-
 
