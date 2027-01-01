@@ -427,3 +427,14 @@ html[data-intro="seen"] .vx-preloader { display: none; }
   .studio-page { animation:page-entry .32s ease-out; }
   @keyframes page-entry { from { opacity: .65; } }
 }
+
+/* Keep long sections in the HTML but lay them out when approaching the
+   viewport. Reserve their measured phone heights until actual sizes are known. */
+@media screen and (max-width: 639px) {
+  .lux > footer { content-visibility: auto; contain-intrinsic-block-size: auto 2626px; }
+  .studio-page > .studio-process { content-visibility: auto; contain-intrinsic-block-size: auto 1040px; }
+  .studio-page > .studio-local { content-visibility: auto; contain-intrinsic-block-size: auto 414px; }
+  .studio-page > .studio-hero ~ #free-tools { content-visibility: auto; contain-intrinsic-block-size: auto 818px; }
+  .studio-page > .studio-hero ~ #faq { content-visibility: auto; contain-intrinsic-block-size: auto 699px; }
+  .studio-page > .studio-hero ~ #contact { content-visibility: auto; contain-intrinsic-block-size: auto 1691px; }
+}

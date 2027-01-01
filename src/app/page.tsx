@@ -136,7 +136,8 @@ export default function Home() {
 
   return (
     <>
-      <link rel="preload" as="image" imageSrcSet="/3d/vaslix-prism-540.webp 540w, /3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" imageSizes="(max-width: 640px) 92vw, 820px" fetchPriority="high" />
+      <link rel="preload" as="image" media="(max-width: 480px)" href="/3d/vaslix-prism-540.webp" fetchPriority="high" />
+      <link rel="preload" as="image" media="(width > 480px)" imageSrcSet="/3d/vaslix-prism-540.webp 540w, /3d/vaslix-prism-small.webp 760w, /3d/vaslix-prism.webp 1300w" imageSizes="(max-width: 640px) 92vw, 820px" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <section className="studio-hero" aria-labelledby="studio-heading">
@@ -186,7 +187,7 @@ export default function Home() {
       <Showreel />
 
       {/* ─────────── Process ─────────── */}
-      <section className="mx-auto max-w-6xl px-6 pt-20 sm:px-8 lg:pt-28">
+      <section className="studio-process mx-auto max-w-6xl px-6 pt-20 sm:px-8 lg:pt-28">
         <SectionHead eyebrow="How we work" lines={["From first call", <span key="launch">to <span className="serif-accent">live product.</span></span>]} />
         <FadeIn className="mt-14">
           <StepTabs steps={PROCESS} />
