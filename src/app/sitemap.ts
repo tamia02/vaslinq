@@ -33,8 +33,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ARTICLES.map((a) => `/insights/${a.slug}`)
   ]
 
+  // Use the dates recorded in the articles. Leave undated pages alone so
+  // deploying the app does not tell crawlers that every URL changed.
+  const dates = new Map<string, string>()
+  for (const a of ARTICLES) dates.set('/insights/' + a.slug, a.modified ?? a.published)
+  for (const u of AI_UPDATES) dates.set('/ai-updates/' + u.slug, u.date)
+  for (const prefix of ['/insights', '/ai-updates']) {
+    const latest = [...dates].filter(([path]) => path.startsWith(prefix + '/'))
+      .map(([, date]) => date).sort().at(-1)
+    if (latest) dates.set(prefix, latest)
+  }
   return [...new Set(routes)].map((route) => ({
     url: `${baseUrl}${route}`,
+    lastModified: dates.get(route),
     changeFrequency: 'weekly',
     priority: route === '' ? 1 : 0.8,
   }))

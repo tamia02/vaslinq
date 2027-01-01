@@ -13,8 +13,25 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   const [featured] = ARTICLES;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url: SITE_URL + "/insights",
+    name: metadata.title,
+    description: metadata.description,
+    isPartOf: { "@id": SITE_URL + "/#website" },
+    publisher: { "@id": SITE_URL + "/#organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: ARTICLES.map((a, index) => ({
+        "@type": "ListItem", position: index + 1, name: a.title,
+        url: SITE_URL + "/insights/" + a.slug,
+      })),
+    },
+  };
   return (
     <div className="studio-frame journal">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className="journal-title">
         <div>
           <p className="lux-eyebrow">Vaslix Insights</p>

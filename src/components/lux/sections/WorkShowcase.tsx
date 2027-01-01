@@ -21,6 +21,7 @@ export default function WorkShowcase({ standalone = false }: { standalone?: bool
   const project = projects[index];
 
   useEffect(() => {
+    if (!near) return;
     const section = track.current!;
     const stage = section.firstElementChild as HTMLElement;
     const slides = section.querySelectorAll<HTMLElement>(".reel-slide");
@@ -68,7 +69,7 @@ export default function WorkShowcase({ standalone = false }: { standalone?: bool
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [reduced]);
+  }, [near, reduced]);
 
   return (
     <section ref={track} id="work" className="work-reel" aria-label="Selected work" aria-roledescription="carousel">

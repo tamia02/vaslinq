@@ -45,3 +45,20 @@ test("reject invalid numbers and protect spreadsheet descriptions", () => {
   assert.ok(calculate("boq-generator", [], [{ ...samples[0], qty: "0" }]).error);
   assert.equal(csv([["=A3", "@demo", 'part "A"']]), '\uFEFF"\'=A3","\'@demo","part ""A"""');
 });
+
+test("each published change of assumptions reproduces the comparison result", () => {
+  const scenarios = {
+    "contractor-billing-calculator": [1, 420, "₹1,29,200"],
+    "boq-generator": [null, 180, "₹8,27,000"],
+    "construction-cost-calculator": [2, 0, "₹29,70,000"],
+    "erp-cost-calculator": [2, 30, "₹5,90,000"],
+    "manufacturing-inventory-calculator": [4, 0, "90"],
+    "crm-roi-calculator": [2, 6, "-20%"],
+  };
+  for (const { slug, fields } of worksheets) {
+    const [index, change, expected] = scenarios[slug];
+    const input = fields.map(([, value], i) => (i === index ? change : value));
+    const lines = index === null ? [samples[0], { ...samples[1], qty: String(change) }] : samples;
+    assert.equal(calculate(slug, input, lines).values.at(-1)[1], expected, slug);
+  }
+});

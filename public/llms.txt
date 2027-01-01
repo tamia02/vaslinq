@@ -18,6 +18,25 @@
 - [Automation](https://www.vaslix.com/automation): business and CRM automation, follow-up systems, lead generation and AI content systems, integrated with tools like WhatsApp, Gmail, Google Calendar and Sheets.
 - [Custom Software](https://www.vaslix.com/software): SaaS platforms, marketplaces, custom e-commerce, internal tools, CRMs and interactive 3D websites.
 
+## ERP and CRM worksheets
+- [Cold storage ERP](https://www.vaslix.com/software/cold-storage-erp) covers inbound lots, chamber transfers and customer rent.
+- [ERP budget](https://www.vaslix.com/tools/erp-cost-calculator) separates one-time costs from monthly operations.
+- [Bill of quantities](https://www.vaslix.com/tools/boq-generator) totals quantities and rates by line item.
+- [Contractor RA bill](https://www.vaslix.com/tools/contractor-billing-calculator) compares verified work with previous bills.
+- [Construction budget](https://www.vaslix.com/tools/construction-cost-calculator) estimates a project from area and allowances.
+- [Manufacturing inventory](https://www.vaslix.com/tools/manufacturing-inventory-calculator) checks shortages before releasing a batch.
+- [CRM ROI](https://www.vaslix.com/tools/crm-roi-calculator) models costs and possible returns using the visitor's assumptions.
+
+## Worked examples
+- [BOQ and running account billing](https://www.vaslix.com/insights/boq-ra-billing-contractors)
+- [Comparing construction ERP quotes](https://www.vaslix.com/insights/construction-erp-cost-india)
+- [Manufacturing ERP for small factories](https://www.vaslix.com/insights/erp-small-manufacturers-india)
+- [Kanpur footwear job work](https://www.vaslix.com/insights/manufacturing-erp-kanpur-job-work)
+- [Custom ERP and TallyPrime](https://www.vaslix.com/insights/custom-erp-vs-tally-manufacturing)
+- [Cold storage management](https://www.vaslix.com/insights/cold-storage-management-software-india)
+- [CRM development costs](https://www.vaslix.com/insights/crm-development-cost-india)
+- Examples are illustrative. They are not customer results or binding quotes.
+
 ## Selected work
 - launchOS (AI SaaS for founders): https://www.launchos.co.in
 - Software Hub (digital-goods marketplace with escrow): https://pool.softwarehub.tech/market

@@ -14,7 +14,7 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
   useEffect(() => {
     const node = canvas.current;
     const card = node?.closest("a");
-    if (!node || !card || reduced) return;
+    if (!near || !node || !card || reduced) return;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
     if (nav.connection?.saveData || (nav.deviceMemory ?? 8) < 4 || navigator.hardwareConcurrency < 4) return;
     // Mobile WebKit can display the same WebGL frame on all three tiles.
@@ -98,7 +98,7 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
       node.classList.remove("painted");
       scene?.dispose();
     };
-  }, [shape, reduced, index]);
+  }, [shape, reduced, index, near]);
 
   return (
     <div className="service-object" aria-hidden="true">

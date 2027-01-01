@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { loadPrism } from "./loadPrism";
 import type { PrismShape } from "./prism";
-import "./prism.css";
 
 const labels = {
   mark: "The Vaslix V assembled from violet and mint glass tiles",

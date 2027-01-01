@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { loadPrism } from "../loadPrism";
 import { Wordmark } from "../Logo";
-import "./opening.css";
 
 const ease = (v: number) => {
   const t = Math.min(1, Math.max(0, v));
@@ -40,9 +39,12 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
     // A native, contained scroll surface lets a swipe accelerate the timeline
     // without eating the first screen of the homepage or changing scrollY.
     let position = 0, previous = start;
+    let scroll = screen.scrollTop;
+    const onScroll = () => { scroll = screen.scrollTop; };
+    screen.addEventListener("scroll", onScroll, { passive: true });
     function animate(now: number) {
       const elapsed = Math.max(0, now - start);
-      const target = Math.min(1, elapsed / 4650 + screen.scrollTop / height);
+      const target = Math.min(1, elapsed / 4650 + scroll / height);
       const maxStep = Math.max(0, Math.min(.1, (now - previous) / 650));
       previous = now;
       position += Math.max(-maxStep, Math.min(maxStep, target - position));
@@ -78,6 +80,7 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
       disposed = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("keydown", keyboard);
+      screen.removeEventListener("scroll", onScroll);
       observer.disconnect();
       scene?.dispose();
     };

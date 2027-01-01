@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useReducedMotion } from "@/components/lux/motion/useReducedMotion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export type Step = { icon: string; title: string; desc: string; preview: ReactNode };
 
@@ -13,6 +13,7 @@ const DURATION = 5500;
 // clicking a step takes over. Active step gets a sliding violet bar.
 export default function StepTabs({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const id = useId();
   const inView = useInView(ref, { amount: 0.4 });
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -26,11 +27,11 @@ export default function StepTabs({ steps }: { steps: Step[] }) {
 
   return (
     <div ref={ref} className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <ul className="lg:col-span-5" role="tablist" aria-orientation="vertical">
+      <ul className="lg:col-span-5" role="tablist" aria-label="Project steps" aria-orientation="vertical">
         {steps.map((s, i) => {
           const on = i === active;
           return (
-            <li key={s.title} className="relative border-b border-line last:border-0">
+            <li role="presentation" key={s.title} className="relative border-b border-line last:border-0">
               {on && (
                 <motion.span
                   layoutId="step-bar"
@@ -41,7 +42,24 @@ export default function StepTabs({ steps }: { steps: Step[] }) {
               <button
                 type="button"
                 role="tab"
+                id={`${id}-step-${i}`}
                 aria-selected={on}
+                aria-controls={`${id}-preview`}
+                tabIndex={on ? 0 : -1}
+                onFocus={() => setAuto(false)}
+                onKeyDown={(event) => {
+                  const next = {
+                    ArrowDown: (i + 1) % steps.length,
+                    ArrowUp: (i + steps.length - 1) % steps.length,
+                    Home: 0,
+                    End: steps.length - 1,
+                  }[event.key];
+                  if (next === undefined) return;
+                  event.preventDefault();
+                  setAuto(false);
+                  setActive(next);
+                  document.getElementById(`${id}-step-${next}`)?.focus();
+                }}
                 onClick={() => {
                   setActive(i);
                   setAuto(false);
@@ -92,7 +110,7 @@ export default function StepTabs({ steps }: { steps: Step[] }) {
         })}
       </ul>
 
-      <div className="relative overflow-hidden rounded-[32px] border border-white bg-gradient-to-br from-[#e9f7f1] via-lilac to-[#e4ebff] p-6 sm:p-10 lg:col-span-7">
+      <div role="tabpanel" id={`${id}-preview`} aria-labelledby={`${id}-step-${active}`} tabIndex={0} className="relative overflow-hidden rounded-[32px] border border-white bg-gradient-to-br from-[#e9f7f1] via-lilac to-[#e4ebff] p-6 sm:p-10 lg:col-span-7">
         <div aria-hidden="true" className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.35)_0,rgba(255,255,255,0.35)_1px,transparent_1px,transparent_80px)]" />
         <div className="relative grid min-h-[420px] place-items-center rounded-[24px] border border-white/60 bg-white/45 p-6">
           <AnimatePresence mode="wait">

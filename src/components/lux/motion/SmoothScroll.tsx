@@ -1,6 +1,6 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -17,17 +17,21 @@ export default function SmoothScroll() {
       !window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches
     )
       return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -90 } });
-    lenisRef.current = lenis;
-    let raf = 0;
-    const loop = (t: number) => {
-      lenis.raf(t);
+    let disposed = false, raf = 0;
+    void import("lenis").then(({ default: Lenis }) => {
+      if (disposed) return;
+      const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -90 } });
+      lenisRef.current = lenis;
+      const loop = (t: number) => {
+        lenis.raf(t);
+        raf = requestAnimationFrame(loop);
+      };
       raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    }).catch(() => { /* Native scrolling still works offline. */ });
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);

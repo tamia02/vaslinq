@@ -32,7 +32,7 @@ export const solutions: Solution[] = [
     questions: [
       ["Do we need custom ERP or an existing package?", "If a standard package already handles your process, configuration may be enough. A custom build is worth exploring when exceptions, approval limits or integrations repeatedly force people back into spreadsheets."],
       ["Can we keep our accounting software?", "Often, yes. We first check supported exports, API access and which system owns each record. A reconciliation report can help the accounts team compare totals before a wider rollout."],
-      ["What affects ERP development cost?", "The main variables are modules, sites, permissions, historical data, reports and integrations. We scope a first release and list migration, training and support separately in the proposal."],
+      ["What affects ERP development cost?", "Compare the same modules, users, sites and integrations over twelve months. In our ERP calculator example, ₹3.5 lakh upfront plus ₹15,000 monthly comes to ₹5.3 lakh in year one. Ask which data migration, training and support costs are included. This example is for comparison, not a quote."],
     ],
     related: ["manufacturing-erp", "construction-erp", "cold-storage-erp", "uttar-pradesh"],
   },
@@ -75,7 +75,7 @@ export const solutions: Solution[] = [
     pilot: "Pick one product family. Share a sample bill of materials, a job card and a stock ledger with private data removed. Test an order with scrap, rework and a partial dispatch against the numbers your team already trusts.",
     questions: [
       ["Can we test a Kanpur job-work order first?", "Yes. Pick one style, one vendor and a closed week of issue and return slips. We can check the outstanding balance by size and compare accepted pairs with your dispatch sheet before adding another department."],
-      ["Can the ERP handle size, colour and batch variants?", "We can model stock by variant, location and batch. We agree which combinations need labels, separate costs or traceability before designing the item master."],
+      ["Can the ERP handle size, colour and batch variants?", "We can model stock by variant, location and batch. In a demo, reserve 20 size-eight soles for another job and check that the new order can only allocate the remaining size-eight stock. We agree which combinations need labels, separate costs or traceability before designing the item master."],
       ["How do we account for outsourced production?", "An issue register can track material sent to each vendor, the quantity returned, accepted wastage and outstanding work. Your team decides who can close a discrepancy."],
       ["Can we migrate from Zoho or a set of spreadsheets?", "Often. We start by listing the records that matter, item master, open orders, stock and outstanding job work, then map and import them. Differences are listed for your team rather than silently merged."],
       ["Can a factory start without barcode scanners?", "Yes. We can start with manual entries on a phone or workstation and assess barcode labels later. The pilot should test connectivity on the shop floor and the devices operators actually use."],

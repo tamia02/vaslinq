@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import PrismStage from "@/components/lux/PrismStage";
 import ServiceSculpture from "@/components/lux/ServiceSculpture";
-import "./studio.css";
 import FadeIn from "@/components/lux/FadeIn";
 import ContactForm from "@/components/lux/ContactForm";
 import WorkShowcase from "@/components/lux/sections/WorkShowcase";

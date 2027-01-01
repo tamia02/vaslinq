@@ -35,7 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function SolutionPage(props: Props) {
   const { page, url } = await getPage(props);
   const construction = page.slug === "construction-erp";
-  const resources = [...worksheets.filter(t => t.service === page.slug).map(t => ({href: "/tools/"+t.slug, label:t.name})), ...businessGuides.filter(a => a.cta.href === "/software/"+page.slug).map(a => ({href:"/insights/"+a.slug,label:a.title}))];
+  const resources = [...worksheets.filter(t => t.service === page.slug || (construction && t.slug === "erp-cost-calculator")).map(t => ({href: "/tools/"+t.slug, label:t.name})), ...businessGuides.filter(a => a.cta.href === "/software/"+page.slug).map(a => ({href:"/insights/"+a.slug,label:a.title}))];
   const related = page.related.map(slug => solutions.find(item => item.slug === slug)!);
   const schema = {
     "@context": "https://schema.org",
@@ -48,6 +48,13 @@ export default async function SolutionPage(props: Props) {
           { "@type": "AdministrativeArea", name: "Uttar Pradesh" },
           { "@type": "City", name: "Kanpur" },
         ],
+      },
+      {
+        "@type": "FAQPage", "@id": url + "#faq", url,
+        about: { "@id": url + "#service" },
+        mainEntity: page.questions.map(([name, text]) => ({
+          "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+        })),
       },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
@@ -88,7 +95,7 @@ export default async function SolutionPage(props: Props) {
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{page.pilot}</p>
         <Link className="lux-btn lux-btn-primary mt-6" href={construction ? "/contact" : "/#contact"}>{construction ? "Discuss my billing workflow ↗" : "Request a project plan ↗"}</Link>
       </section>
-      <section className="my-16 grid gap-9 lg:grid-cols-[1fr_2fr]">
+      <section id="faq" className="my-16 grid gap-9 lg:grid-cols-[1fr_2fr]">
         <h2 className="display text-3xl font-semibold">Planning questions</h2>
         <div className="divide-y divide-line border-y border-line">{page.questions.map(([q,a]) =>
           <details key={q} className="group py-5">
