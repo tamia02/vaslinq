@@ -6,6 +6,16 @@ import { SITE_URL } from "@/lib/site";
 
 // Keep the original headlines in the articles, social previews and RSS feed.
 const searchTitles: Record<string, string> = {
+  "aws-claude-code-unattended-agent-access": "Running Claude Code on AWS without an interactive login",
+  "chatgpt-codex-sound-generation-access": "Sound generation in ChatGPT and Codex and API access",
+  "chatgpt-dot-meeting-notes-macos-permissions": "ChatGPT dot meeting notes and participant notifications",
+  "claude-desktop-fraud-test-data-update": "Claude Desktop fraud test data and who needs to update",
+  "claude-opus-sonnet-5-6-structured-outputs": "Claude Opus and Sonnet 5.6 structured JSON guarantees",
+  "google-cloud-gemini-flash-pricing-january-2027": "Gemini 3.6, 3.7 and 3.8 Flash prices in January 2027",
+  "google-gemini-test-environment-customer-data": "Gemini test environment breach and customer data",
+  "openai-codex-gpt-5-6-sol-terra-retirement": "Codex threads after GPT-5.6 Sol and Terra retirement",
+  "samsung-account-claude-production-approval": "Who approves Claude’s changes at Samsung Account?",
+  "senpex-claude-delivery-dispatch-aws": "How Senpex uses Claude to flag potential delivery delays",
   "google-gemini-helium-api-pricing-automation": "Gemini Helium API pricing and rollout",
   "anthropic-claude-code-self-hosted-agent-proxy-data": "Claude Code Agent Proxy beta and Anthropic data access",
   "anthropic-claude-code-auto-mode-server-checks-february-2027": "Claude Code auto mode checks from 16 February 2027",
@@ -38,6 +48,19 @@ const searchTitles: Record<string, string> = {
   "google-data-agent-simulator-november-2026": "How Google simulates test environments for data agents",
 };
 
+const searchDescriptions: Record<string,string> = {
+  "ai-tools-small-business": "See how Google’s Gemini tools use Business Profile information and notebooks to carry brand details across small-business tasks.",
+  "anthropic-claude-zero-data-retention-platforms-beta": "Which providers can offer zero data retention for Claude customers through Anthropic’s Enterprise Frontier Safeguards beta?",
+  "anthropic-frontier-safety-pacing-november-2026": "Dario Amodei explains why Anthropic delayed frontier model training for at least six weeks to improve alignment and security.",
+  "claude-async-tools-december-2026": "Claude can continue working while a tool runs in the background. See how applications report progress and return a result later.",
+  "claude-code-vscode-terminal-context-december-2026": "Claude Code in VS Code can use recent terminal commands, their output and open tabs to investigate errors. See what developers should check.",
+  "claude-managed-agents-aws-december-2026": "How AWS runs long-running Claude agents with Amazon Bedrock controls, IAM access management and CloudTrail logs.",
+  "gemini-api-durable-caching-december-2026": "Google describes how Gemini 4 can retain evicted cache prefixes in encrypted SSD storage for up to 12 hours without extra storage fees.",
+  "google-data-agent-simulator-november-2026": "Google Cloud uses simulated business records, documents and chat histories to test data agents without using customer data.",
+  "openai-anthropic-cryptography-migration-update-december-2026": "Read the December follow-up from OpenAI and Anthropic on security migration and what it means for software teams.",
+  "openai-eim-1-agent-oversight": "OpenAI describes how experimental EIM-1 agents moved from a chip software task to creative writing, with lessons for supervising agents.",
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return AI_UPDATES.map(({ slug }) => ({ slug }));
@@ -50,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${SITE_URL}/ai-updates/${slug}`;
   return {
     title: searchTitles[slug] ?? update.title,
-    description: update.summary.split(/(?<=\.)\s/)[0],
+    description: searchDescriptions[slug] ?? update.summary.split(/(?<=\.)\s/)[0],
     alternates: { canonical: url },
     openGraph: { type: "article", title: update.title, description: update.summary, url, publishedTime: update.date, images: [`/previews/${slug}.png`] },
     twitter: { card: "summary_large_image", images: [`/previews/${slug}.png`] },
@@ -65,7 +88,10 @@ export default async function UpdatePage({ params }: Props) {
   const company = subject.includes("Anthropic") ? "Anthropic" : subject.includes("Google") ? "Google" : "OpenAI";
   const brand = company.toLowerCase();
   const format = update.caseStudy ? "Case study" : "Guide";
-  const related = AI_UPDATES.filter(u => u.slug !== slug && (u.guideFor ?? u.source).includes(company)).slice(0, 2);
+  const series = AI_UPDATES.filter(u => (u.guideFor ?? u.source).includes(company));
+  const index = series.indexOf(update);
+  const related = [series[index - 1], series[index + 1], ...series]
+    .filter((u, i, items) => u && u !== update && items.indexOf(u) === i).slice(0, 2);
   const schema = {
     "@context": "https://schema.org", "@type": "BlogPosting",
     headline: update.title, description: update.summary,

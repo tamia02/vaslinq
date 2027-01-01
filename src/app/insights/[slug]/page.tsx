@@ -18,6 +18,11 @@ function preview(slug:string) {
 
 // Search labels stay concise without changing the visible headlines.
 const searchTitles: Record<string, string> = {
+  "student-resume-format-2027": "Student Resume Format 2027 and Section Order",
+  "how-to-list-certifications-on-a-resume": "How to List Certifications on a Resume",
+  "free-resume-builders-2027-what-free-means": "Free Resume Builders in 2027 and Hidden Download Fees",
+  "how-to-list-freelance-work-on-a-resume": "How to Show Freelance Work on Your Resume",
+  "action-verbs-for-resume": "Action Verbs for Stronger Resume Bullets",
   "resume-for-freshers-no-work-experience": "Resume for Freshers Without Work Experience",
   "cold-email-that-gets-a-reply": "Cold Email Examples That Give People a Reason to Reply",
   "find-keywords-in-job-description": "How to Find Keywords in a Job Description",
@@ -38,6 +43,24 @@ const searchTitles: Record<string, string> = {
   "cover-letter-with-no-experience-what-to-write": "How to Write a Cover Letter With No Experience"
 };
 
+const searchDescriptions: Record<string,string> = {
+  "ai-voice-agent-vs-human-receptionist": "Compare an AI voice agent with a human receptionist for common enquiries, complex calls and handoffs at clinics, schools and agencies.",
+  "can-ai-search-read-your-website-robots-txt": "Check robots.txt and page access for AI crawlers. Learn how to spot blocked pages and keep private content out of search.",
+  "chatgpt-tailor-resume-job-description": "Use ChatGPT to compare a job description with your resume. Check every proposed change against your real work before applying.",
+  "cold-email-that-gets-a-reply": "Draft a short sales email with an honest opening, a clear question and two useful follow-ups. Includes a free browser tool.",
+  "find-keywords-in-job-description": "Identify required skills, repeated phrases and tools in a job description. Use a free keyword finder to check your resume.",
+  "free-resume-builders-2027-what-free-means": "Check watermark rules, account requirements and PDF download fees before choosing a free resume builder in 2027.",
+  "freelancer-invoice-india-gst-fields": "Review dates, invoice numbers, GST fields and payment details on a sample Indian freelancer invoice. Create a PDF without signing up.",
+  "how-to-list-college-projects-on-resume": "Show college projects on your resume with five examples, a clear bullet structure and tips for describing your part in group work.",
+  "resume-for-freshers-no-work-experience": "Write your first resume with projects, internships and coursework. Check your skills against a job post with a free tool.",
+  "resume-hiring-job-market-statistics-2027": "Explore 12 sourced statistics on resume length, screening software, US job openings and youth unemployment in India.",
+  "should-a-resume-have-a-photo": "Should you include a resume photo? Compare hiring conventions by country and see how to lay out a resume without a headshot.",
+  "student-resume-format-2027": "Choose section order, margins and type for a student resume. Run three checks before sending your application.",
+  "tailor-resume-to-job-post-worked-example": "Follow a fictional digital marketing applicant from job post to tailored resume. Use a free keyword finder to spot relevant skills.",
+  "website-design-proposal-template": "Adapt a worked website proposal with five pages, a 14-day schedule, itemised pricing, deposit terms and revision limits.",
+  "what-to-put-on-a-resume-with-no-experience": "Use education, projects, volunteering and activities to demonstrate job skills. Includes a free student resume builder.",
+};
+
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -51,7 +74,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const url = `${SITE_URL}/insights/${a.slug}`;
   return {
     title: searchTitles[slug] ?? a.title,
-    description: a.description,
+    description: searchDescriptions[slug] ?? a.description,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
@@ -87,9 +110,10 @@ export default async function ArticlePage({ params }: Params) {
   const a = getArticle(slug);
   if (!a) notFound();
   const url = `${SITE_URL}/insights/${a.slug}`;
-  const related = ARTICLES.filter(x => x.slug !== a.slug && guideTopic(x.slug) === guideTopic(a.slug))
-    .sort((x,y) => Number(y.cta.href === a.cta.href) - Number(x.cta.href === a.cta.href))
-    .slice(0,2);
+  const topic = ARTICLES.filter(x => guideTopic(x.slug) === guideTopic(a.slug));
+  const index = topic.indexOf(a);
+  const related = [topic[index+1], topic[index-1], ...topic.filter(x => x.cta.href === a.cta.href), ...topic]
+    .filter((x,i,items) => x && x !== a && items.indexOf(x) === i).slice(0,2);
 
   const jsonLd = {
     "@context": "https://schema.org",

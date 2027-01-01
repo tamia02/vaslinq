@@ -113,7 +113,7 @@ const fragmentShader = `#version 300 es
     outputColor=vec4(color,1.);
   }`;
 
-export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot") {
+export function createPrism(canvas: HTMLCanvasElement | OffscreenCanvas, shape: PrismShape = "knot") {
   const renderer = prismRenderer(canvas, vertexShader, fragmentShader);
   const knot = transform();
   const mesh = (geometry: THREE.BufferGeometry, tint: number) => ({ ...transform(), geometry, tint });
@@ -143,8 +143,9 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
       }
     });
   } else if (shape === "block") {
+    const layerShape = new RoundedBoxGeometry(4.65, .82, 4.65, 9, .38);
     for (const i of [-1,0,1]) {
-      const layer = part(new RoundedBoxGeometry(4.65, .82, 4.65, 9, .38), i === 0 ? 2 : 1);
+      const layer = part(layerShape, i === 0 ? 2 : 1);
       layer.position.y = i * 1.26;
       layer.rotation.y = i * .08;
     }
@@ -154,8 +155,9 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
       bar.position.x = (i - 3) * 1.03;
     });
   } else if (shape === "ring") {
+    const torus = new THREE.TorusGeometry(1.78,.65,72,140);
     for (const i of [-1,1]) {
-      const link = part(new THREE.TorusGeometry(1.78,.65,72,140),i === 1 ? 2 : 1);
+      const link = part(torus,i === 1 ? 2 : 1);
       link.position.x = i * 1.28;
       link.rotation.x = i * .69;
     }
@@ -202,7 +204,7 @@ export function createPrism(canvas: HTMLCanvasElement, shape: PrismShape = "knot
       for (const bead of beads) renderer.draw(bead, false, false);
     },
     dispose(){
-      for (const mesh of parts) mesh.geometry.dispose();
+      for (const geometry of new Set(parts.map(part => part.geometry))) geometry.dispose();
       sphere.dispose();
       renderer.dispose();
     }

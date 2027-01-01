@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { loadPrism } from "./loadPrism";
 import type { PrismShape } from "./prism";
 import "./prism.css";
 
@@ -29,9 +30,9 @@ export default function PrismStage({ shape = "knot" }: { shape?: PrismShape }) {
     let disposed = false;
     let cleanup: (() => void) | undefined;
     async function start(node: HTMLCanvasElement) {
-      const { createPrism } = await import("./prism");
-      if (disposed) return;
-      const scene = createPrism(node, shape);
+      const loaded = await loadPrism(node, shape, () => !disposed, () => setReady(true));
+      if (!loaded || disposed) { loaded?.dispose(); return; }
+      const scene = loaded;
       let x = 0, y = 0, time = 0, frame = 0, last = 0;
       let dragging = false, visible = true, startX = 0, startY = 0;
       let scrollAngle = 0;
@@ -113,7 +114,6 @@ export default function PrismStage({ shape = "knot" }: { shape?: PrismShape }) {
       };
       preference();
       resize();
-      setReady(true);
     }
     // Keep the static hero ready underneath the curtain. Delay its WebGL
     // context until the opening has finished using the GPU.

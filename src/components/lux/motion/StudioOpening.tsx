@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { loadPrism } from "../loadPrism";
 import { Wordmark } from "../Logo";
 import "./opening.css";
 
@@ -26,13 +27,14 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
     const resize = () => scene?.resize(Math.min(960, Math.round(node.clientWidth * Math.min(2, devicePixelRatio))));
     if (!nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 4 && navigator.hardwareConcurrency >= 4) {
-      import("../prism").then(({ createPrism }) => {
-        if (disposed || performance.now() - start > 2800) return;
-        scene = createPrism(node, "mark");
+      loadPrism(node, "mark", () => !disposed, () => node.classList.add("painted")).then(loaded => {
+        if (disposed || performance.now() - start > 2800) { loaded?.dispose(); return; }
+        scene = loaded;
         resize();
       }).catch(() => { /* The rendered still also follows the opening choreography. */ });
     }
-    const observer = new ResizeObserver(resize);
+    let height = screen.clientHeight || 1;
+    const observer = new ResizeObserver(() => { height = screen.clientHeight || 1; resize(); });
     observer.observe(node);
 
     // A native, contained scroll surface lets a swipe accelerate the timeline
@@ -40,7 +42,7 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
     let position = 0, previous = start;
     function animate(now: number) {
       const elapsed = Math.max(0, now - start);
-      const target = Math.min(1, elapsed / 4650 + screen.scrollTop / screen.clientHeight);
+      const target = Math.min(1, elapsed / 4650 + screen.scrollTop / height);
       const maxStep = Math.max(0, Math.min(.1, (now - previous) / 650));
       previous = now;
       position += Math.max(-maxStep, Math.min(maxStep, target - position));
@@ -59,7 +61,7 @@ export default function StudioOpening({ onDone }: { onDone: () => void }) {
         lastDraw = now;
         scene.draw(position * 7, (assemble - 1) * 1.15 + rise * .72 + leave * 1.5,
           (1 - assemble) * .45 - rise * .24, Math.sin(rise * Math.PI) * .24, { opening: position });
-        node.classList.add("painted");
+
       }
       frame = requestAnimationFrame(animate);
     }

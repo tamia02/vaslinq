@@ -3,7 +3,7 @@ import LocalServicePage, { type LocalServiceContent } from "@/components/lux/Loc
 import { SITE_URL } from "@/lib/site";
 
 const title = "Website Design in Uttar Pradesh";
-const description = "Website design and development for businesses across Uttar Pradesh. Work remotely with Kanpur-based Vaslix on business sites, e-commerce and custom integrations.";
+const description = "Plan a website for your business in Uttar Pradesh. Work online with Vaslix in Kanpur on e-commerce, service pages and custom integrations.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: `${SITE_URL}/website-design-uttar-pradesh` },
   openGraph: { title: `${title} | Vaslix`, description, url: `${SITE_URL}/website-design-uttar-pradesh`, images: ["/og.png"] },

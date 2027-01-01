@@ -8,7 +8,7 @@ type Pose = ReturnType<typeof transform>;
 
 // The glass scenes share a single shader and a fixed orthographic camera.
 // Keep Three's geometry and transforms without shipping a general-purpose renderer.
-export function prismRenderer(canvas: HTMLCanvasElement, vertex: string, fragment: string) {
+export function prismRenderer(canvas: HTMLCanvasElement | OffscreenCanvas, vertex: string, fragment: string) {
   const context = canvas.getContext("webgl2", { antialias: true, alpha: true });
   if (!context) throw new Error("WebGL unavailable");
   const gl = context;

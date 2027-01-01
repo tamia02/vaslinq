@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { loadPrism } from "./loadPrism";
 import { useNearViewport } from "./motion/useNearViewport";
 import { useReducedMotion } from "./motion/useReducedMotion";
 
@@ -38,7 +39,7 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
         focus += (over - focus) * .15;
         const activity = .24 + .23 * Math.sin(time * 2 + index + travel * 7) + .52 * focus;
         scene.draw(time, angle + x, y - angle * .24, 0, { activity });
-        node!.classList.add("painted");
+
       }
       if (now < until) frame = requestAnimationFrame(tick);
     }
@@ -67,9 +68,9 @@ export default function ServiceSculpture({ shape, index }: { shape: ServiceShape
       if (scene) return play(3200);
       if (loading) return;
       loading = true;
-      import("./prism").then(({createPrism}) => {
-        if (disposed) return;
-        scene = createPrism(node, shape);
+      loadPrism(node, shape, () => !disposed, () => node.classList.add("painted")).then(loaded => {
+        if (disposed) { loaded?.dispose(); return; }
+        scene = loaded;
         resize();
         play(3800);
       }).catch(() => { /* Keep the matching WebP if WebGL is unavailable. */ });
