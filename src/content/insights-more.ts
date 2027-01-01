@@ -255,6 +255,7 @@ export const MORE_ARTICLES: Article[] = [
         paragraphs: [
           "Open the exported PDF and copy a heading, employer, dates and first bullet together. Paste into a plain text editor on your device. Read the result from top to bottom. A sample entry should keep Operations Intern, the company name, June to August 2026 and the description together.",
           "If a date appears inside another role, move it into the same text block as its employer and export again. If nothing copies, go back to the original document and export selectable text. This check helps you spot errors. Follow the employer’s requested file format.",
+          "Try the [sample resume in plain text](https://www.vaslix.com/downloads/vaslix-one-page-resume.txt) as a reference. If your copied PDF puts the Skills section between the job title and its first bullet, try one column. [Greenhouse documents column layouts](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse) as one cause of parsing problems. A successful copy test cannot predict how every applicant tracking system (ATS) will read a file.",
         ],
       },
       {
@@ -318,7 +319,7 @@ export const MORE_ARTICLES: Article[] = [
     category: "Careers",
     excerpt: "One page fits most resumes. Here is the simple rule for freshers and experienced professionals, what to cut when you run over, and what deserves the space.",
     description:
-      "See how a fresher can turn a two-page draft into a one-page resume. Compare a worked example and decide which projects, skills and roles to keep.",
+      "Choose one or two pages for your resume. Download a free one-page template and see which lines a fresher can cut without losing evidence of skills.",
     published: "2026-12-06",
     modified: "2027-01-01",
     readMins: 4,
@@ -335,6 +336,7 @@ export const MORE_ARTICLES: Article[] = [
         paragraphs: [
           "Consider a sample graduate applying for an operations role. Page one has a four-line objective, full postal address, school history and a long skills list. Page two contains the only evidence of stock reconciliation, buried under a description of the employer.",
           "Move the internship directly below your name, city and contact details. Replace the objective and generic skills with the example below. Keep one relevant project, your latest qualification and the tools you actually used. Check the exported PDF at a readable font size.",
+          "[Download the one-page resume template (TXT)](https://www.vaslix.com/downloads/vaslix-one-page-resume.txt). Paste it into your document editor and replace every sample date, skill and project with your own. [Macalester College’s career guide](https://www.macalester.edu/career-exploration/writing-resumes-and-cover-letters/) also recommends a single page for most recent graduates.",
         ],
         bullets: [
           "Before — Responsible for various tasks in the operations department, including administrative duties and maintaining data.",

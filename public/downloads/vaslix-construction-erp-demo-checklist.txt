@@ -1,0 +1,35 @@
+VASLIX   /   CONSTRUCTION ERP DEMO CHECKLIST
+Supplier __________________  Date __________  Reviewer __________________
+Site ______________________  Product / version __________________________
+
+Use a test project and fictional figures. Ask the supplier to enter the
+measurements live. Mark each result Pass, Fail or Untested and save evidence.
+
+01   RUN A BILL
+[   ] Create BOQ item FL-01 for 1,000 m² at INR 800 per m².
+[   ] Import the last approved bill for 250 m². Report 420 m² to date.
+[   ] Approve 400 m². Send the remaining 20 m² for rework with a reason.
+[   ] Confirm new quantity 150 m² and gross INR 120,000.
+[   ] Hold 5% retention of INR 6,000. Expect INR 114,000 before other
+      deductions and taxes. Reconcile cumulative gross to INR 320,000.
+Evidence ________________________________________________________________
+
+02   TRY TO BREAK THE BILL
+[   ] Submit the same measurement twice. Confirm no duplicate payment.
+[   ] Ask the site engineer to approve their own entry. Check permissions.
+[   ] Attempt a quantity over 1,000 m². Check the variation approval route.
+[   ] Approve the reworked 20 m² in the next period. Only INR 16,000 gross
+      and INR 15,200 after retention should be added. Preserve the old bill.
+[   ] Export both bills. Check BOQ ID, dates, approver and revision history.
+Evidence ________________________________________________________________
+
+03   ADD ANOTHER SITE
+[   ] If offline work is needed, save a record offline and reconnect twice.
+      Verify one record and a visible warning for conflicting edits.
+[   ] Quote the same pilot for 20 users, then 30 across two sites.
+[   ] Confirm migration, support hours, data export and exit fees in writing.
+Included _____________________ Extra cost _______________________________
+Open issue ___________________ Owner __________________ Due _____________
+
+Calculate the sample at https://www.vaslix.com/tools/contractor-billing-calculator
+Compare bids at https://www.vaslix.com/insights/construction-erp-cost-india

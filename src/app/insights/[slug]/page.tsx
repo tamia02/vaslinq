@@ -26,10 +26,10 @@ const searchTitles: Record<string, string> = {
   "resume-for-freshers-no-work-experience": "Resume for Freshers Without Work Experience",
   "cold-email-that-gets-a-reply": "Cold Email Examples That Give People a Reason to Reply",
   "find-keywords-in-job-description": "How to Find Keywords in a Job Description",
-  "how-long-should-a-resume-be": "How Long Should a Resume Be? One-Page Example",
+  "how-long-should-a-resume-be": "How Long Should a Resume Be? Free 1-Page Template",
   "freelancer-invoice-india-gst-fields": "Freelancer Invoice Fields in India With and Without GST",
   "can-ai-search-read-your-website-robots-txt": "Can AI Search Read Your Site? Check robots.txt",
-  "save-resume-as-pdf-ats-readable": "How to Save a Resume as a PDF and Test the Text",
+  "save-resume-as-pdf-ats-readable": "How to Save a Resume as a PDF and Check ATS Readability",
   "what-to-put-on-a-resume-with-no-experience": "What to Put on a Student Resume in 2027",
   "website-design-proposal-template": "Free Website Design Proposal Template and Example",
   "resume-hiring-job-market-statistics-2027": "Resume and Hiring Statistics for 2027 With Sources",
@@ -40,7 +40,7 @@ const searchTitles: Record<string, string> = {
   "should-a-resume-have-a-photo": "Should Your Resume Have a Photo? A Country Guide",
   "how-to-email-a-resume-to-an-employer": "How to Email a Resume to an Employer",
   "skills-to-put-on-a-resume-for-freshers": "Skills to List on a Fresher Resume With Examples",
-  "cover-letter-with-no-experience-what-to-write": "How to Write a Cover Letter With No Experience"
+  "cover-letter-with-no-experience-what-to-write": "Cover Letter With No Experience | Free Template"
 };
 
 const searchDescriptions: Record<string,string> = {
@@ -98,7 +98,7 @@ function linkify(p: string) {
     const g = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
     if (!g) return part;
     return (
-      <a key={i} href={g[2]} className="font-semibold text-violet underline decoration-violet/40 underline-offset-4 hover:decoration-violet">
+      <a key={i} href={g[2]} download={g[2].startsWith(SITE_URL + "/downloads/") || undefined} className="font-semibold text-violet underline decoration-violet/40 underline-offset-4 hover:decoration-violet">
         {g[1]}
       </a>
     );

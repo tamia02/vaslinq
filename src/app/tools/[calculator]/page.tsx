@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
+import ErpDownloads from "@/components/ErpDownloads";
 import Worksheet from "@/components/Worksheet";
 import { worksheets } from "@/content/worksheets";
 import { businessGuides } from "@/content/business-guides";
@@ -71,6 +72,7 @@ export default async function CalculatorPage(props: Props) {
       <h1 className="display max-w-4xl text-[clamp(34px,5vw,64px)] font-bold">{tool.title}</h1>
       <p className="mb-9 mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{tool.description}</p>
       <Worksheet slug={tool.slug} />
+      {tool.slug === "erp-cost-calculator" && <ErpDownloads />}
       <section className="my-12 max-w-3xl">
         <h2 className="display text-3xl font-bold">How the example works</h2>
         <p className="mt-4 leading-relaxed text-ink-soft">{tool.method}</p>

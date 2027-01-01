@@ -1,0 +1,20 @@
+[Full name]
+[City] | [Phone] | [Email] | [Relevant portfolio link]
+
+EXPERIENCE
+Operations Intern | [Employer] | June - August 2026
+- Matched dispatch slips to the stock sheet in Excel and flagged missing
+  item codes for the store manager.
+- [Describe another responsibility and who used your work.]
+
+PROJECTS
+Inventory review | [Course or organisation] | [Month Year]
+- Compared opening stock, receipts and issues against a physical count.
+- Created a list of differences for the team to investigate before ordering.
+
+EDUCATION
+[Degree or qualification] | [Institution] | [Graduation month and year]
+[Relevant coursework or award, if useful]
+
+SKILLS
+Excel (filters, formulas and lookup tables), inventory reconciliation

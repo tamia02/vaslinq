@@ -1,34 +1,38 @@
 export const LATEST_ARTICLES = [
   {
     slug: "cover-letter-with-no-experience-what-to-write",
-    title: "Most cover letters get skimmed. Here is the one paragraph that gets read.",
+    title: "How to write a cover letter with no experience",
     category: "Resume & Job Search",
-    excerpt: "A fresher's cover letter does not need three paragraphs of enthusiasm. It needs one paragraph that answers the question the resume cannot: why this job, and why you can do it without experience. With examples.",
-    description: "A cover letter with no experience: the one paragraph that gets read, what to cut, and three examples for freshers. Plus when not to send one at all.",
+    excerpt: "A college project can give you enough material for a first cover letter. See a complete example for an operations assistant and adapt the template to your job advert.",
+    description: "Write a cover letter with no experience using a college project. Read a complete example for a fresher and download a free editable template.",
     published: "2026-12-20",
+    modified: "2027-01-01",
     readMins: 6,
     icon: "assignment",
     takeaways: [
-      "A recruiter reads the first two lines of a cover letter and stops. Put the reason you fit in those two lines.",
-      "One paragraph of evidence beats three of enthusiasm. Name the role, one thing you did, and what it proves.",
-      "Write it for the specific advert. A letter that could be sent to fifty companies reads like one that was.",
-      "If the advert does not ask for a cover letter, a short email is enough. Sending one anyway is not a mistake, but a bad one is.",
+      "Choose one task in the job advert and explain when you did something similar.",
+      "Use a project, club activity or volunteer role if you have never held a paid job.",
+      "Follow the employer’s instructions for attachments and file types.",
     ],
     sections: [
       {
         id: "who-reads-it",
-        heading: "What actually gets read",
+        heading: "What does a first cover letter look like?",
         paragraphs: [
-          "A cover letter is usually skimmed, not read. The reader has your resume open in another tab and forty more to get through. They look at the first two lines, decide whether you understood the role, and move on.",
-          "That is not laziness. It is the only way to get through the pile. So the letter has one job: in the first two lines, show that you read this advert and that there is a reason to look at the rest.",
-          "If your opening is \"I am writing to apply for the position of...\", you have spent your two lines on something the subject line already said.",
+          "In this fictional example, a campus bookstore needs an operations assistant to check stock deliveries. The applicant draws on a student book drive.",
+          "Dear Bookstore Hiring Team,",
+          "Your operations assistant role caught my attention because it combines checking deliveries with helping students find their books. I handled both tasks during our department’s book drive.",
+          "I logged donated books by title and edition in a spreadsheet. When two classes requested the same textbook, I noticed our list combined different editions. I added an edition column and checked each copy against the reading lists so volunteers could set aside the right books.",
+          "I would welcome the chance to discuss how I could help check incoming shipments at the start of term. Thank you for considering my application.",
+          "Best regards, Priya Sharma",
+          "[Download the editable cover letter template (TXT)](https://www.vaslix.com/downloads/vaslix-cover-letter-template.txt). Replace the prompts with your own details. For more help with the greeting and layout, see the [University of Texas at Dallas career guide](https://career.utdallas.edu/career-resource-library/resume-and-cover-letter/).",
         ],
       },
       {
         id: "one-paragraph",
         heading: "The one paragraph that carries it",
         paragraphs: [
-          "Most freshers write three paragraphs: enthusiasm, education, and a polite close. The version that works is one paragraph of evidence plus a short close.",
+          "For an email application, you can fit the same idea into one paragraph.",
           "The pattern: the role and where you saw it, one concrete thing you did that maps to the work, and one line about what you can start on. Then stop.",
           "An example for a marketing internship:",
           "\"I am applying for the marketing internship advertised on your careers page. Last semester I ran the Instagram account for our college fest: eleven posts over three weeks, about 1,800 new followers, and two sponsors who found us through it. I would like to do the same work with a proper budget and a team. My resume is attached, and I can start in the first week of January.\"",
@@ -39,7 +43,7 @@ export const LATEST_ARTICLES = [
         id: "what-to-cut",
         heading: "What to cut",
         paragraphs: [
-          "Almost every cover letter from a fresher is too long, and the length is made of the same four things.",
+          "If your draft runs long, look for these four things first.",
         ],
         bullets: [
           "The sentence that repeats the role title back. The reader knows which job they are hiring for.",
@@ -52,8 +56,8 @@ export const LATEST_ARTICLES = [
         id: "when-no-letter",
         heading: "When not to send one",
         paragraphs: [
-          "If the advert asks for a resume only, or says apply through the portal, do not attach a cover letter file. Put the four lines you would have written into the email body instead, and send the resume.",
-          "If the advert explicitly says no cover letters, believe it. Some teams get too many and filter on the instruction being followed.",
+          "If the advert asks for a resume only, send just that. If it directs you to a portal, use the fields and attachments it requests.",
+          "If a letter is optional, include one when it explains a relevant project or motivation missing from your resume.",
           "If you have nothing specific to say about this role, a generic letter is worse than none: it tells the reader you are applying everywhere. Our guide on [finding the keywords in a job description](https://www.vaslix.com/insights/find-keywords-in-job-description) is a fast way to find the one thing worth writing about.",
         ],
       },
@@ -61,8 +65,8 @@ export const LATEST_ARTICLES = [
         id: "structure-and-length",
         heading: "Length, format, file name",
         paragraphs: [
-          "Half a page. One paragraph of evidence, two lines of close, your name. If it spills onto a second page, the reader has already stopped.",
-          "Same file rules as the resume: a PDF, named with your name and the role, no spaces and no version numbers. If you are attaching both, name them so they sort together: Priya-Sharma-Cover-Letter.pdf and Priya-Sharma-Resume.pdf.",
+          "Aim for half a page. Include one specific example, a brief close and your name.",
+          "If the employer accepts PDFs, give the two files matching names such as Priya-Sharma-Cover-Letter.pdf and Priya-Sharma-Resume.pdf.",
           "Do not repeat the resume line by line. The letter exists to say the thing a resume cannot: why this job, in your own voice.",
         ],
       },

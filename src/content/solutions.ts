@@ -85,10 +85,10 @@ export const solutions: Solution[] = [
   {
     slug: "construction-erp",
     name: "Construction ERP",
-    title: "Construction ERP Software India | BOQ & RA Billing",
-    description: "See a sample RA bill for 150 m² of flooring. Check BOQ quantities and contractor bills with a free calculator, then plan a custom ERP for your sites.",
+    title: "Construction ERP Software in India | Compare Quotes",
+    description: "Buying construction ERP software in India? Compare two quotes in a free Excel sheet, test BOQ and RA billing, and plan a custom pilot for your sites.",
     heading: ["Construction ERP", "for contractors"],
-    intro: "Track site costs, materials and contractor bills across India. Try a running account (RA) bill with your own quantities, then plan a custom ERP with our team in Kanpur.",
+    intro: "We build custom ERP for contractors across India. Test a running account (RA) bill, compare two quotes in Excel and plan a pilot with our Kanpur team.",
     shape: "block",
     situation: "How much work is ready to bill this month?",
     stages: [

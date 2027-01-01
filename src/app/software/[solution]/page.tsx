@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ErpDownloads from "@/components/ErpDownloads";
 import Worksheet from "@/components/Worksheet";
 import { worksheets } from "@/content/worksheets";
 import { businessGuides } from "@/content/business-guides";
@@ -93,6 +94,7 @@ export default async function SolutionPage(props: Props) {
       <section className="rounded-[28px] bg-lilac p-7 sm:p-12">
         <h2 className="display text-3xl font-semibold">What would a first pilot include?</h2>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{page.pilot}</p>
+        {(construction || page.slug === "erp-development") && <ErpDownloads construction={construction} />}
         <Link className="lux-btn lux-btn-primary mt-6" href={construction ? "/contact" : "/#contact"}>{construction ? "Discuss my billing workflow ↗" : "Request a project plan ↗"}</Link>
       </section>
       <section id="faq" className="my-16 grid gap-9 lg:grid-cols-[1fr_2fr]">

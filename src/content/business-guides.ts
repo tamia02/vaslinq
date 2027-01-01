@@ -65,7 +65,7 @@ export const businessGuides: Article[] = [
   guide(
     "construction-erp-cost-india",
     "What does construction ERP cost in India?",
-    "Compare two illustrative ERP proposals for an Indian contractor, including migration, site users, support and the cost of adding a second site.",
+    "Download a free Excel comparison of two sample construction ERP quotes in India. See how adding ten users changes the first-year cost by ₹30,000.",
     "Pricing & ROI",
     "construction-erp",
     "Plan a construction ERP pilot",
@@ -86,11 +86,12 @@ export const businessGuides: Article[] = [
         "What would 20 users cost in year one?",
         "Here is a budgeting exercise using fictional bids. Proposal A includes ₹3,00,000 for setup and ₹50,000 for migration and training. Twenty users at ₹500 per month plus ₹5,000 monthly hosting and support add ₹1,80,000 a year. Total before tax is ₹5,30,000.",
         "Proposal B includes migration in a ₹4,00,000 setup fee and charges a flat ₹12,000 a month for up to 30 users. At ₹5,44,000 in year one it costs ₹14,000 more. Add ten users for the last six months and A rises by ₹30,000 to ₹5,60,000. B stays at ₹5,44,000 if the extra site is included. Confirm that condition in writing.",
+        "When does B become cheaper? Each month with ten extra users adds ₹5,000 to A. Two months still leave A cheaper by ₹4,000. At three months B costs ₹1,000 less. [Download the Excel quote comparison](https://www.vaslix.com/downloads/vaslix-erp-quote-comparison.xlsx) and change the months in cell B6 to test your opening date.",
       ),
       section(
         "pilot",
         "Which costs can wait?",
-        "Ask both teams to price a pilot using one completed bill and one correction. Leave older projects read-only until you know which records the team actually needs. Record who will validate migrated balances and what a second import costs.",
+        "Ask both teams to price a pilot using one completed bill and one correction. Leave older projects read-only until you know which records the team actually needs. Record who will validate migrated balances and what a second import costs. Use the [construction ERP demo checklist (TXT)](https://www.vaslix.com/downloads/vaslix-construction-erp-demo-checklist.txt) to record which billing tests each supplier passes.",
         "Run each bid through the [ERP cost calculator](https://www.vaslix.com/tools/erp-cost-calculator) and save the assumptions. For physical building work, use a separate [construction cost estimate](https://www.vaslix.com/tools/construction-cost-calculator). These examples are planning inputs, not supplier quotes.",
       ),
     ],
