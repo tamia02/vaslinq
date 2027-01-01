@@ -167,6 +167,7 @@ export default function SoftwarePage() {
       </section>
 
       <nav aria-label="More development services" className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 px-6 pb-12 font-semibold text-violet sm:px-8">
+        <Link href="/software/cold-storage-erp">Cold storage ERP ↗</Link>
         <Link href="/software/uttar-pradesh">Software across Uttar Pradesh ↗</Link>
         <Link href="/website-design-kanpur">Website design in Kanpur ↗</Link>
         <Link href="/website-design-uttar-pradesh">Websites across Uttar Pradesh ↗</Link>
@@ -225,7 +226,7 @@ export default function SoftwarePage() {
           <FadeIn className="md:col-span-7">
             <article className="lux-card group h-full overflow-hidden">
               <div className="h-64 overflow-hidden">
-                <img src="/ads.webp" alt="AI-generated ad creatives" loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
+                <img width={1024} height={1024} src="/ads.webp" alt="AI-generated ad creatives" loading="lazy" className="lux-tint h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
               </div>
               <div className="p-8 sm:p-9">
                 <h3 className="text-[22px] font-bold tracking-[-0.02em]">High-converting ad infrastructure</h3>

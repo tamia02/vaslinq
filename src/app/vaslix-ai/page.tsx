@@ -40,7 +40,7 @@ export default function VaslixAiPage() {
 
       <section className="mx-auto max-w-6xl px-6 py-24 sm:px-8 lg:py-32">
         <FadeIn>
-          <img src="/brand/vaslix-ai-logo.svg" alt="Vaslix AI" className="mb-8 h-10 w-auto" />
+          <img width={214} height={48} src="/brand/vaslix-ai-logo.svg" alt="Vaslix AI" className="mb-8 h-10 w-auto" />
         </FadeIn>
         <SectionHead eyebrow="What we do" lines={["Everything we build,", <><span key="a" className="serif-accent">for your business.</span></>]} />
         <ul className="mt-14 grid gap-6 md:grid-cols-3">

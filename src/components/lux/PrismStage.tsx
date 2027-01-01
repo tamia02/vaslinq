@@ -117,7 +117,13 @@ export default function PrismStage({ shape = "knot" }: { shape?: PrismShape }) {
     }
     // Keep the static hero ready underneath the curtain. Delay its WebGL
     // context until the opening has finished using the GPU.
-    const mount = () => start(el).catch(() => setReady(false));
+    // Keep the poster while the sculpture is below the fold on small screens.
+    const near = new IntersectionObserver(entries => {
+      if (disposed || !entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect();
+      start(el).catch(() => { if (!disposed) setReady(false); });
+    }, { rootMargin:"160px" });
+    const mount = () => near.observe(el);
     const opening = document.querySelector(".vx-opening");
     let curtain: MutationObserver | undefined;
     if (opening?.clientHeight) {
@@ -128,7 +134,7 @@ export default function PrismStage({ shape = "knot" }: { shape?: PrismShape }) {
       });
       curtain.observe(document.documentElement, {attributes:true, attributeFilter:["data-intro"]});
     } else mount();
-    return () => { disposed = true; curtain?.disconnect(); cleanup?.(); };
+    return () => { disposed = true; near.disconnect(); curtain?.disconnect(); cleanup?.(); };
   }, [shape]);
 
   return (

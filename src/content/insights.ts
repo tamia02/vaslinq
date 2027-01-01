@@ -1,3 +1,5 @@
+import { businessGuides } from "./business-guides";
+
 export type Section = { id: string; heading: string; paragraphs: string[]; bullets?: string[] };
 
 export type Article = {
@@ -16,6 +18,7 @@ export type Article = {
 };
 
 export const ARTICLES: Article[] = [
+  ...businessGuides,
   {
     slug: "ai-whatsapp-chatbot-cost-india",
     title: "What an AI WhatsApp chatbot really costs",

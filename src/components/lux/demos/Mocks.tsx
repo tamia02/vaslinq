@@ -143,7 +143,7 @@ export function MockShot({ src, alt, url }: { src: string; alt: string; url: str
         <span className="h-2 w-2 rounded-full bg-[#28c840]" />
         <span className="ml-2 truncate rounded-full bg-pearl px-2.5 py-0.5 text-[10px] text-ink-mute">{url}</span>
       </div>
-      <img src={src} alt={alt} loading="lazy" className="aspect-[16/10] w-full rounded-[14px] object-cover object-top" />
+      <img src={src} width={1440} height={900} alt={alt} loading="lazy" className="aspect-[16/10] w-full rounded-[14px] object-cover object-top" />
     </div>
   );
 }

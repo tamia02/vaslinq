@@ -6,8 +6,8 @@ import { ARTICLES } from "@/content/insights";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Business, AI and Career Guides",
-  description: "Explore business and AI guides, from chatbot pricing to proposals, or find practical resume, cover letter and job application examples for your next role.",
+  title: "ERP, Business Software, AI and Career Guides",
+  description: "Compare ERP and CRM costs, check construction bills and trace factory orders. Explore worked examples for business, AI and careers.",
   alternates: { canonical: `${SITE_URL}/insights` },
 };
 

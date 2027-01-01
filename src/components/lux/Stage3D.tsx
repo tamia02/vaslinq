@@ -58,6 +58,9 @@ export default function Stage3D({ scene, className = "", label, shape = "knot" }
       <motion.div className="absolute inset-0" style={reduced ? undefined : { rotate, scale }}>
         <img
           src={src}
+          width={scene === "orbs" ? 900 : 779}
+          height={scene === "orbs" ? 680 : 623}
+          loading={scene === "orbs" ? "lazy" : "eager"}
           alt=""
           decoding="async"
           fetchPriority={scene === "hero" ? "high" : "auto"}

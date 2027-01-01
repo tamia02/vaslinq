@@ -118,6 +118,8 @@ export default function WorkPage() {
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[22px]">
                   <img
                     src={p.image}
+                    width={p.image.endsWith("gharleads-preview.png") ? 1876 : 1440}
+                    height={p.image.endsWith("gharleads-preview.png") ? 876 : 900}
                     alt={`${p.name} — ${p.kind} by Vaslix`}
                     loading="lazy"
                     className="h-full w-full object-cover object-top transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
@@ -157,7 +159,7 @@ export default function WorkPage() {
               <FadeIn key={p.slug} delay={(i % 2) * 90}>
                 <a href={p.url} target="_blank" rel="noopener noreferrer" className="lux-card group flex h-full flex-col overflow-hidden !bg-pearl">
                   <div className="aspect-[16/9] overflow-hidden">
-                    <img src={p.image} alt={`${p.name} by Vaslix`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-[1.2s] group-hover:scale-105" />
+                    <img width={1440} height={p.image.endsWith("kusho.jpg") ? 850 : 900} src={p.image} alt={`${p.name} by Vaslix`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-[1.2s] group-hover:scale-105" />
                   </div>
                   <div className="flex flex-1 flex-col p-7">
                     <div className="flex items-start justify-between gap-4">

@@ -238,8 +238,9 @@ export const MORE_ARTICLES: Article[] = [
     category: "Careers",
     excerpt: "A resume can look fine and still be hard for software to read. Here is how to save a PDF with real text, and a short check to run before you apply.",
     description:
-      "How to save a resume as a PDF with real, selectable text. Plain steps for the print box settings, what to avoid in the layout, and a free resume maker with 10 single-column templates. No sign-up.",
+      "Save your resume as a PDF and check the reading order with a quick copy-and-paste test. Fix missing text or scrambled dates before applying.",
     published: "2026-12-05",
+    modified: "2027-01-01",
     readMins: 5,
     icon: "picture_as_pdf",
     takeaways: [
@@ -248,6 +249,14 @@ export const MORE_ARTICLES: Article[] = [
       "No format can promise to pass an employer's screening. Each employer sets up their own software.",
     ],
     sections: [
+      {
+        id: "test-reading-order",
+        heading: "Can you copy a complete job entry?",
+        paragraphs: [
+          "Open the exported PDF and copy a heading, employer, dates and first bullet together. Paste into a plain text editor on your device. Read the result from top to bottom. A sample entry should keep Operations Intern, the company name, June to August 2026 and the description together.",
+          "If a date appears inside another role, move it into the same text block as its employer and export again. If nothing copies, go back to the original document and export selectable text. This check helps you spot errors. Follow the employer’s requested file format.",
+        ],
+      },
       {
         id: "why-pdf-text",
         heading: "Why the text inside the PDF matters",
@@ -309,8 +318,9 @@ export const MORE_ARTICLES: Article[] = [
     category: "Careers",
     excerpt: "One page fits most resumes. Here is the simple rule for freshers and experienced professionals, what to cut when you run over, and what deserves the space.",
     description:
-      "How long a resume should be: the one-page rule for freshers, when two pages make sense, what to cut, what to keep, and a free resume maker with 10 templates and no sign-up.",
+      "See how a fresher can turn a two-page draft into a one-page resume. Compare a worked example and decide which projects, skills and roles to keep.",
     published: "2026-12-06",
+    modified: "2027-01-01",
     readMins: 4,
     icon: "description",
     takeaways: [
@@ -319,6 +329,19 @@ export const MORE_ARTICLES: Article[] = [
       "No length rule wins an interview. Relevance decides; length only keeps the resume readable.",
     ],
     sections: [
+      {
+        id: "one-page-example",
+        heading: "How can a two-page draft fit on one page?",
+        paragraphs: [
+          "Consider a sample graduate applying for an operations role. Page one has a four-line objective, full postal address, school history and a long skills list. Page two contains the only evidence of stock reconciliation, buried under a description of the employer.",
+          "Move the internship directly below your name, city and contact details. Replace the objective and generic skills with the example below. Keep one relevant project, your latest qualification and the tools you actually used. Check the exported PDF at a readable font size.",
+        ],
+        bullets: [
+          "Before — Responsible for various tasks in the operations department, including administrative duties and maintaining data.",
+          "After — Matched dispatch slips to the stock sheet in Excel and flagged missing item codes for the store manager.",
+          "One-page order — Contact details, internship, inventory project, education and skills. Substitute your own experience and remove claims you cannot support.",
+        ],
+      },
       {
         id: "why-length",
         heading: "Why length matters at all",

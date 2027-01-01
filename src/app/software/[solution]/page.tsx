@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Worksheet from "@/components/Worksheet";
+import { worksheets } from "@/content/worksheets";
+import { businessGuides } from "@/content/business-guides";
 import PageHero from "@/components/lux/sections/PageHero";
 import FadeIn from "@/components/lux/FadeIn";
 import { solutions } from "@/content/solutions";
@@ -25,12 +28,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
-    openGraph: { title: page.title + " | Vaslix", description: page.description, url, images: ["/og.png"] },
+    openGraph: { title: page.title + " | Vaslix", description: page.description, url, images: [page.slug === "construction-erp" ? "/previews/boq-ra-billing-contractors.png" : "/og.png"] },
   };
 }
 
 export default async function SolutionPage(props: Props) {
   const { page, url } = await getPage(props);
+  const construction = page.slug === "construction-erp";
+  const resources = [...worksheets.filter(t => t.service === page.slug).map(t => ({href: "/tools/"+t.slug, label:t.name})), ...businessGuides.filter(a => a.cta.href === "/software/"+page.slug).map(a => ({href:"/insights/"+a.slug,label:a.title}))];
   const related = page.related.map(slug => solutions.find(item => item.slug === slug)!);
   const schema = {
     "@context": "https://schema.org",
@@ -57,7 +62,7 @@ export default async function SolutionPage(props: Props) {
       lines={[page.heading[0], <span key="focus" className="serif-accent">{page.heading[1]}</span>]} sub={page.intro}>
       <div className="flex flex-wrap gap-3">
         <Link href="/contact" className="lux-btn lux-btn-primary">Discuss your project ↗</Link>
-        <a href="#example" className="lux-btn lux-btn-ghost">See an example ↓</a>
+        <a href={construction ? "#worksheet" : "#example"} className="lux-btn lux-btn-ghost">{construction ? "See a sample RA bill ↓" : "See an example ↓"}</a>
       </div>
     </PageHero>
     <div className="mx-auto max-w-6xl px-6 pb-24 sm:px-8">
@@ -76,11 +81,12 @@ export default async function SolutionPage(props: Props) {
             </article>
           </FadeIn>)}
         </ol>
+        {construction && <div className="mt-8"><Worksheet slug="contractor-billing-calculator" /></div>}
       </section>
       <section className="rounded-[28px] bg-lilac p-7 sm:p-12">
         <h2 className="display text-3xl font-semibold">What would a first pilot include?</h2>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{page.pilot}</p>
-        <Link className="lux-btn lux-btn-primary mt-6" href="/#contact">Request a project plan ↗</Link>
+        <Link className="lux-btn lux-btn-primary mt-6" href={construction ? "/contact" : "/#contact"}>{construction ? "Discuss my billing workflow ↗" : "Request a project plan ↗"}</Link>
       </section>
       <section className="my-16 grid gap-9 lg:grid-cols-[1fr_2fr]">
         <h2 className="display text-3xl font-semibold">Planning questions</h2>
@@ -90,6 +96,14 @@ export default async function SolutionPage(props: Props) {
             <p className="mt-3 leading-relaxed text-ink-soft">{a}</p>
           </details>)}</div>
       </section>
+      {resources.length > 0 && <nav aria-label="Project resources" className="mb-14">
+        <h2 className="lux-eyebrow">Free tools and guides</h2>
+        <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
+          {resources.map(r => <li className="border-b border-line" key={r.href}>
+            <Link href={r.href} className="block py-4 font-semibold hover:text-violet">{r.label} ↗</Link>
+          </li>)}
+        </ul>
+      </nav>}
       <nav aria-label="Related services">
         <h2 className="lux-eyebrow">Related services</h2>
         <div className="mt-5 flex flex-wrap gap-3">{related.map(x =>

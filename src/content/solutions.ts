@@ -34,7 +34,7 @@ export const solutions: Solution[] = [
       ["Can we keep our accounting software?", "Often, yes. We first check supported exports, API access and which system owns each record. A reconciliation report can help the accounts team compare totals before a wider rollout."],
       ["What affects ERP development cost?", "The main variables are modules, sites, permissions, historical data, reports and integrations. We scope a first release and list migration, training and support separately in the proposal."],
     ],
-    related: ["manufacturing-erp", "construction-erp", "uttar-pradesh"],
+    related: ["manufacturing-erp", "construction-erp", "cold-storage-erp", "uttar-pradesh"],
   },
   {
     slug: "cold-storage-erp",
@@ -74,6 +74,7 @@ export const solutions: Solution[] = [
     ],
     pilot: "Pick one product family. Share a sample bill of materials, a job card and a stock ledger with private data removed. Test an order with scrap, rework and a partial dispatch against the numbers your team already trusts.",
     questions: [
+      ["Can we test a Kanpur job-work order first?", "Yes. Pick one style, one vendor and a closed week of issue and return slips. We can check the outstanding balance by size and compare accepted pairs with your dispatch sheet before adding another department."],
       ["Can the ERP handle size, colour and batch variants?", "We can model stock by variant, location and batch. We agree which combinations need labels, separate costs or traceability before designing the item master."],
       ["How do we account for outsourced production?", "An issue register can track material sent to each vendor, the quantity returned, accepted wastage and outstanding work. Your team decides who can close a discrepancy."],
       ["Can we migrate from Zoho or a set of spreadsheets?", "Often. We start by listing the records that matter, item master, open orders, stock and outstanding job work, then map and import them. Differences are listed for your team rather than silently merged."],
@@ -84,10 +85,10 @@ export const solutions: Solution[] = [
   {
     slug: "construction-erp",
     name: "Construction ERP",
-    title: "Construction ERP Software for Contractors in India",
-    description: "Custom construction ERP for Indian contractors. Track BOQ quantities, site purchases, material transfers, progress and subcontractor bills across projects.",
+    title: "Construction ERP Software India | BOQ & RA Billing",
+    description: "See a sample RA bill for 150 m² of flooring. Check BOQ quantities, site costs and contractor bills with a free calculator, then plan a custom ERP for your sites.",
     heading: ["Construction ERP", "for contractors"],
-    intro: "Compare the budget with what each site actually uses. We build project software that connects site engineers, purchasing teams and accounts across Uttar Pradesh and India.",
+    intro: "Track site costs, materials and contractor bills across India. Try a running account (RA) bill with your own quantities, then plan a custom ERP with our team in Kanpur.",
     shape: "block",
     situation: "How much work is ready to bill this month?",
     stages: [
@@ -97,6 +98,8 @@ export const solutions: Solution[] = [
     ],
     pilot: "Start with one active project and one subcontract. Bring a redacted BOQ, a measurement sheet and a previous bill. Compare a trial running bill with the calculation approved by your accounts team.",
     questions: [
+      ["What should I check before buying construction ERP software?", "Try one closed project with your own BOQ, a disputed measurement and a partial payment. Check that the site engineer can record progress, the manager can return a line for correction and accounts can export the approved bill with its revision history."],
+      ["How do I compare the cost of two proposals?", "Ask each supplier to quote the same number of users and sites. Add setup, migration and training to a full year of licences, hosting and support. Check what changes if you add a site mid-year."],
       ["Can we track transfers between construction sites?", "We can record the issuing site, receiving site, item, quantity and acknowledgement. Unconfirmed deliveries can stay in transit until the receiving store verifies them."],
       ["Can work continue when a site has poor internet?", "An offline-capable site app can queue selected records and photos. We define what staff can edit offline and how conflicting changes should be reviewed after synchronisation."],
       ["Can the system handle different contract terms?", "We scope retention, variations, approval limits and measurement units by contract. Your authorised reviewer checks the billing rules and exceptions before production use."],
@@ -167,6 +170,6 @@ export const solutions: Solution[] = [
       ["Can a small business start with a single module?", "Yes. Start with a clear bottleneck such as pending purchase approvals or overdue quotations. Other modules can follow once the first one is working for your team."],
       ["What should a software proposal include?", "Ask for the first release, exclusions, migration plan, test cases, hosting arrangements and support terms in writing. Identify the person responsible for each approval."],
     ],
-    related: ["manufacturing-erp", "construction-erp", "custom-crm"],
+    related: ["manufacturing-erp", "construction-erp", "cold-storage-erp", "custom-crm"],
   },
 ];

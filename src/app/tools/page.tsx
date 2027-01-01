@@ -1,3 +1,4 @@
+import { worksheets } from "@/content/worksheets";
 import { Metadata } from "next";
 import PageHero from "@/components/lux/sections/PageHero";
 import CtaBand from "@/components/lux/sections/CtaBand";
@@ -5,9 +6,9 @@ import FadeIn from "@/components/lux/FadeIn";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Free Tools for Resumes, SEO, Content & Business",
+  title: "Free ERP, BOQ, CRM, Resume and SEO Tools",
   description:
-    "Explore Vaslix tools for resume building, SEO checks, invoices, sales messages and creative work. Free, browser-based and built around one task each.",
+    "Create a BOQ, check contractor bills, plan ERP costs or estimate inventory and CRM returns. Explore free resume, SEO and creative tools from Vaslix.",
   alternates: { canonical: `${SITE_URL}/tools` },
 };
 
@@ -15,6 +16,7 @@ type Tool = { name: string; href: string; desc: string; extra?: { label: string;
 
 // Descriptions recovered from the previously live /tools page (Google crawl, 25 Nov 2026).
 const GROUPS: { title: string; tools: Tool[] }[] = [
+  { title: "Construction, ERP and CRM", tools: worksheets.map(t => ({ name:t.name, href:"/tools/"+t.slug, desc:t.description })) },
   {
     title: "Careers",
     tools: [
@@ -68,7 +70,7 @@ export default function ToolsPage() {
       <PageHero
         eyebrow="The Vaslix toolkit"
         lines={["Small tools.", <span key="a" className="serif-accent">Useful head starts.</span>]}
-        sub="Build a resume, review a draft or prepare your next business document. Explore our free browser-based tools, each designed around a specific task."
+        sub="Check a running bill, budget for software or build a resume. Explore our free browser-based tools, each designed around a specific task."
       />
 
       <section className="mx-auto max-w-6xl px-6 pt-12 sm:px-8">

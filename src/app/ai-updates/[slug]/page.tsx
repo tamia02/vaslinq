@@ -52,7 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: searchTitles[slug] ?? update.title,
     description: update.summary.split(/(?<=\.)\s/)[0],
     alternates: { canonical: url },
-    openGraph: { type: "article", title: update.title, description: update.summary, url, publishedTime: update.date, images: ["/og.png"] },
+    openGraph: { type: "article", title: update.title, description: update.summary, url, publishedTime: update.date, images: [`/previews/${slug}.png`] },
+    twitter: { card: "summary_large_image", images: [`/previews/${slug}.png`] },
   };
 }
 
@@ -72,10 +73,18 @@ export default async function UpdatePage({ params }: Props) {
     mainEntityOfPage: `${SITE_URL}/ai-updates/${slug}`,
     author: { "@type": "Organization", name: "Vaslix", url: `${SITE_URL}/about` },
     publisher: { "@id": `${SITE_URL}/#organization` },
+    image: SITE_URL + "/previews/" + slug + ".png",
     citation: update.url,
   };
+  const trail = { "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement: [
+      { "@type":"ListItem", position:1, name:"Home", item:SITE_URL+"/" },
+      { "@type":"ListItem", position:2, name:"AI updates", item:SITE_URL+"/ai-updates" },
+      { "@type":"ListItem", position:3, name:update.title, item:schema.mainEntityOfPage },
+    ],
+  };
   return <article className="mx-auto max-w-3xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema,trail]) }} />
     <Link href="/ai-updates" className="inline-flex min-h-11 items-center font-semibold text-violet">← All AI updates</Link>
     <header className="mt-8 border-b border-line pb-8">
       <div className="flex items-center gap-3"><img src={`/news-brands/${brand}.ico`} alt={`${company} logo`} width={40} height={40} /><span className="text-sm font-semibold text-ink-soft">{update.guideFor ? `${subject} · ${format} by ${update.source}` : update.source}</span></div>

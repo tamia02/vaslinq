@@ -64,7 +64,7 @@ export default function PillTabs({ tabs }: { tabs: TabItem[] }) {
             </a>
           </div>
           <a href={t.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[24px] border border-white bg-white p-1.5 shadow-[0_30px_60px_-30px_rgba(58,34,199,0.4)]">
-            <img src={t.image} alt={`${t.title} screenshot`} loading="lazy" className="aspect-[16/10] w-full rounded-[18px] object-cover object-top transition-transform duration-[1.2s] group-hover:scale-[1.03]" />
+            <img width={1440} height={900} src={t.image} alt={`${t.title} screenshot`} loading="lazy" className="aspect-[16/10] w-full rounded-[18px] object-cover object-top transition-transform duration-[1.2s] group-hover:scale-[1.03]" />
           </a>
           <dl className="grid grid-cols-3 gap-6 border-t border-ink/10 pt-6 lg:col-span-2">
             {t.facts.map((f) => (

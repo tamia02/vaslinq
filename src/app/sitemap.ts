@@ -1,3 +1,4 @@
+import { worksheets } from '@/content/worksheets'
 import { MetadataRoute } from 'next'
 import { ARTICLES } from '@/content/insights'
 import { AI_UPDATES } from '@/content/ai-updates'
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/website-design-kanpur',
     '/website-design-uttar-pradesh',
     '/tools',
+    ...worksheets.map(t => '/tools/' + t.slug),
     '/tools/job-description-keyword-extractor',
     '/tools/free-resume-builder-without-signup',
     '/tools/free-resume-builder-for-students',

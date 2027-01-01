@@ -5,20 +5,26 @@ import FadeIn from "@/components/lux/FadeIn";
 import RevealLines from "@/components/lux/motion/RevealLines";
 import CtaBand from "@/components/lux/sections/CtaBand";
 import ArticleToc from "@/components/lux/sections/ArticleToc";
+import { businessGuides } from "@/content/business-guides";
 import { guideTopic } from "@/content/guideTopic";
 import GuideCover from "@/components/lux/GuideCover";
 import { ARTICLES, getArticle } from "@/content/insights";
 import { BUSINESS, SITE_URL } from "@/lib/site";
+
+const isBusinessGuide = (slug:string) => businessGuides.some(g => g.slug === slug);
+function preview(slug:string) {
+  return isBusinessGuide(slug) ? "/previews/"+slug+".png" : "/insights/"+slug+"-og.jpg";
+}
 
 // Search labels stay concise without changing the visible headlines.
 const searchTitles: Record<string, string> = {
   "resume-for-freshers-no-work-experience": "Resume for Freshers Without Work Experience",
   "cold-email-that-gets-a-reply": "Cold Email Examples That Give People a Reason to Reply",
   "find-keywords-in-job-description": "How to Find Keywords in a Job Description",
-  "how-long-should-a-resume-be": "How Long Should a Resume Be? One Page or Two?",
+  "how-long-should-a-resume-be": "How Long Should a Resume Be? One-Page Example",
   "freelancer-invoice-india-gst-fields": "Freelancer Invoice Fields in India With and Without GST",
   "can-ai-search-read-your-website-robots-txt": "Can AI Search Read Your Site? Check robots.txt",
-  "save-resume-as-pdf-ats-readable": "How to Save a Resume as an ATS-Readable PDF",
+  "save-resume-as-pdf-ats-readable": "How to Save a Resume as a PDF and Test the Text",
   "what-to-put-on-a-resume-with-no-experience": "What to Put on a Student Resume in 2027",
   "website-design-proposal-template": "Free Website Design Proposal Template and Example",
   "resume-hiring-job-market-statistics-2027": "Resume and Hiring Statistics for 2027 With Sources",
@@ -54,10 +60,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url,
       publishedTime: a.published,
       modifiedTime: a.modified,
-      authors: [BUSINESS.founder],
-      images: [`/insights/${a.slug}-og.jpg`],
+      authors: [isBusinessGuide(slug) ? "Vaslix" : BUSINESS.founder],
+      images: [preview(a.slug)],
     },
-    twitter: { card: "summary_large_image", images: [`/insights/${a.slug}-og.jpg`] },
+    twitter: { card: "summary_large_image", images: [preview(a.slug)] },
   };
 }
 
@@ -81,7 +87,9 @@ export default async function ArticlePage({ params }: Params) {
   const a = getArticle(slug);
   if (!a) notFound();
   const url = `${SITE_URL}/insights/${a.slug}`;
-  const related = ARTICLES.filter((x) => x.slug !== a.slug && guideTopic(x.slug) === guideTopic(a.slug)).slice(0,2);
+  const related = ARTICLES.filter(x => x.slug !== a.slug && guideTopic(x.slug) === guideTopic(a.slug))
+    .sort((x,y) => Number(y.cta.href === a.cta.href) - Number(x.cta.href === a.cta.href))
+    .slice(0,2);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -90,10 +98,10 @@ export default async function ArticlePage({ params }: Params) {
         "@type": "Article",
         headline: a.title,
         description: a.description,
-        image: `${SITE_URL}/insights/${a.slug}-og.jpg`,
+        image: SITE_URL+preview(a.slug),
         datePublished: a.published,
         dateModified: a.modified ?? a.published,
-        author: { "@type": "Person", name: BUSINESS.founder },
+        author: isBusinessGuide(slug) ? { "@type":"Organization", name:"Vaslix", url:SITE_URL+"/about" } : { "@type": "Person", name: BUSINESS.founder },
         publisher: { "@id": `${SITE_URL}/#organization` },
         mainEntityOfPage: url,
       },
@@ -125,8 +133,8 @@ export default async function ArticlePage({ params }: Params) {
           <FadeIn hero delay={200}>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-ink-mute">
               <span className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">TS</span>
-                <span className="font-semibold text-ink">{BUSINESS.founder}</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[12px] font-bold text-white">{isBusinessGuide(slug) ? "V" : "TS"}</span>
+                <span className="font-semibold text-ink">{isBusinessGuide(slug) ? "Vaslix" : BUSINESS.founder}</span>
               </span>
               <time dateTime={a.published}>{fmt(a.published)}</time>
               <span>{a.readMins} min read</span>
