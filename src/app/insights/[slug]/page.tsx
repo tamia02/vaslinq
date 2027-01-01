@@ -18,6 +18,7 @@ function preview(slug:string) {
 
 // Search labels stay concise without changing the visible headlines.
 const searchTitles: Record<string, string> = {
+  "temporary-jobs-on-a-resume": "Short jobs on a resume are not a red flag",
   "student-resume-format-2027": "Student Resume Format 2027 and Section Order",
   "how-to-list-certifications-on-a-resume": "How to List Certifications on a Resume",
   "free-resume-builders-2027-what-free-means": "Free Resume Builders in 2027 and Hidden Download Fees",
@@ -263,4 +264,3 @@ export default async function ArticlePage({ params }: Params) {
     </>
   );
 }
-
