@@ -6,6 +6,8 @@ import { SITE_URL } from "@/lib/site";
 
 // Keep the original headlines in the articles, social previews and RSS feed.
 const searchTitles: Record<string, string> = {
+  "aws-bedrock-openai-codex-invoice-checks": "How AWS uses OpenAI Codex to check invoices",
+  "claude-projects-messaging-permissions": "Can Claude Projects message each other?",
   "aws-claude-code-unattended-agent-access": "Running Claude Code on AWS without an interactive login",
   "chatgpt-codex-sound-generation-access": "Sound generation in ChatGPT and Codex and API access",
   "chatgpt-dot-meeting-notes-macos-permissions": "ChatGPT dot meeting notes and participant notifications",
