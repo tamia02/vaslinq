@@ -1,5 +1,12 @@
 export const AI_UPDATES = [
   {
+    slug: "google-gemini-robotics-er-2-api-pricing", date: "2027-01-01", source: "Google AI Studio", pricing: true,
+    title: "What does Gemini Robotics ER 2 cost on Google’s API?",
+    summary: "Google doubled paid Standard rates for Gemini Robotics ER 2 and its Streaming preview on 1 January 2027. Developers using either preview on the Gemini API now pay $2 per million input tokens and $10 per million output tokens. For work that can wait, the non-streaming model’s Batch rates are $1 and $5 respectively.",
+    takeaway: "Our take: separate live camera tasks from overnight reviews. For example, checking saved warehouse images with 1 million uncached input tokens and 100,000 output tokens would cost $1.50 in Batch or $3 on Standard. Test a sample to see whether results arrive before the next shift.",
+    url: "https://aistudio.google.com/docs/pricing#gemini-robotics-er-2",
+  },
+  {
     slug: "google-cloud-gemini-flash-pricing-january-2027", date: "2027-01-01", source: "Google Cloud", pricing: true,
     title: "How much do Gemini 3.6, 3.7 and 3.8 Flash cost on Google Cloud in January?",
     summary: "Google Cloud’s standard global token rates for Gemini 3.6, 3.7 and 3.8 Flash double on 1 January 2027 as introductory pricing ends. For developers using these models, a million uncached input tokens now cost $1.50, up from $0.75. A million text output tokens, including reasoning, cost $7.50, up from $3.75.",

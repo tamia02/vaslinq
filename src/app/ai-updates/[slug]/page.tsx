@@ -119,7 +119,7 @@ export default async function UpdatePage({ params }: Props) {
     </header>
     <section className="mt-8"><h2 className="text-2xl font-bold">What changed?</h2><p className="mt-4 text-lg leading-relaxed text-ink-soft [overflow-wrap:anywhere]">{update.summary}</p></section>
     <section className="mt-8 rounded-3xl bg-pearl p-6 sm:p-8"><h2 className="text-xl font-bold">What does this mean for your business?</h2><p className="mt-4 text-base leading-relaxed text-ink-soft">{update.takeaway}</p></section>
-    <a href={update.url} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-ghost mt-8">{update.pricing ? "Check Google Cloud pricing" : update.guideFor ? `Read the ${update.source} ${format.toLowerCase()}` : "Read the official announcement"} ↗</a>
+    <a href={update.url} target="_blank" rel="noopener noreferrer" className="lux-btn lux-btn-ghost mt-8">{update.pricing ? `Check ${update.source} pricing` : update.guideFor ? `Read the ${update.source} ${format.toLowerCase()}` : "Read the official announcement"} ↗</a>
     <p className="mt-5 text-sm leading-relaxed text-ink-mute">AI-assisted briefing based on the linked source. Our take is editorial perspective, not a product test. Independent coverage; no company affiliation.</p>
     {related.length > 0 && <section className="mt-12 border-t border-line pt-8"><h2 className="text-xl font-bold">Related updates</h2><ul className="mt-4 space-y-4">{related.map(u => <li key={u.slug}><Link href={`/ai-updates/${u.slug}`} className="text-lg font-semibold text-violet">{u.title} →</Link></li>)}</ul></section>}
   </article>;
